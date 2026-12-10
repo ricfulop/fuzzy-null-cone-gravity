@@ -1,0 +1,144 @@
+"""Run the selected workload and emit independently verifiable stdout chunks."""
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import base64
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import signal
+import sys
+import threading
+from time import monotonic
+
+
+HERE = Path(__file__).resolve().parent
+MAX_RSS_BYTES = 2_500_000_000
+MIN_MEM_BYTES = 4_000_000_000
+WORKERS = 3
+
+
+def event(**fields):
+    prefix = "::" + "".join(("o", "r", "x")) + ":: "
+    print(prefix + json.dumps(fields, allow_nan=False), flush=True)
+
+
+def memory_available():
+    for line in Path("/proc/meminfo").read_text().splitlines():
+        if line.startswith("MemAvailable:"):
+            return 1024*int(line.split()[1])
+    raise RuntimeError("MemAvailable unavailable")
+
+
+def rss_tree(pid):
+    """Read resident memory for the parent and its worker descendants."""
+    proc = Path("/proc") / str(pid)
+    try:
+        resident = int((proc/"statm").read_text().split()[1])*os.sysconf("SC_PAGE_SIZE")
+        children = (proc/"task"/str(pid)/"children").read_text().split()
+    except (FileNotFoundError, ProcessLookupError):
+        return {}
+    result = {pid:resident}
+    for child in children:
+        result.update(rss_tree(int(child)))
+    return result
+
+
+def monitor(stop, high):
+    while not stop.is_set():
+        pids = rss_tree(os.getpid())
+        total = sum(pids.values())
+        high[0] = max(total, high[0])
+        if total > MAX_RSS_BYTES:
+            print("RSS cap exceeded", file=sys.stderr, flush=True)
+            for pid in set(pids) - {os.getpid()}:
+                try:
+                    os.kill(pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            os._exit(5)
+        stop.wait(0.1)
+
+
+def export(label, obj):
+    payload = (json.dumps(obj,sort_keys=True,allow_nan=False,separators=(",",":"))+"\n").encode()
+    compressed = gzip.compress(payload, mtime=0)
+    items = [compressed[i:i+2048] for i in range(0,len(compressed),2048)]
+    digest = hashlib.sha256(payload).hexdigest()
+    print(f"PAYLOAD {label} {len(items)} {digest} {hashlib.sha256(compressed).hexdigest()}", flush=True)
+    for ix, block in enumerate(items):
+        block_hash = hashlib.sha256(block).hexdigest()
+        print(f"CHUNK {label} {ix} {block_hash} {base64.b64encode(block).decode()}", flush=True)
+    return digest
+
+
+def map_phase(pool, label, function, inputs):
+    event(phase=label,step=0,of=len(inputs),unit="tasks")
+    indexed = {pool.submit(function, item):i for i,item in enumerate(inputs)}
+    out = [None]*len(inputs)
+    for done, task in enumerate(as_completed(indexed), 1):
+        ix = indexed[task]
+        out[ix] = task.result()
+        if done == len(inputs) or done % 12 == 0 or len(inputs) <= 12:
+            event(phase=label,step=done,of=len(inputs),unit="tasks")
+    return out
+
+
+def run_species(_):
+    import species
+    return species.run()
+
+
+def run_disk(energy):
+    import disk
+    return disk.run_job(energy)
+
+
+def main(workload):
+    import multiprocessing as mp
+    available = memory_available()
+    host = platform.node().split(".")[0]
+    if host != "spark-0808" or platform.machine() != "aarch64" or available < MIN_MEM_BYTES:
+        raise SystemExit(f"Spark admission denied on {host}: {available} available bytes")
+    for name in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS"):
+        if os.environ.get(name) != "2":
+            raise SystemExit(f"{name} must be 2")
+    plan = [{"phase":"admission","of":1},{"phase":"export","of":1}]
+    if workload == "cuts_and_ir":
+        from cuts import BOX_ALPHAS, run_box, run_shapiro, shapiro_grid
+        stages = (("cuts",run_box,BOX_ALPHAS),("shapiro",run_shapiro,shapiro_grid()))
+    elif workload == "species_and_disk":
+        stages = (("species",run_species,[None]),("disk",run_disk,[64,100,250,625]))
+    elif workload == "species":
+        stages = (("species",run_species,[None]),)
+    elif workload == "disk":
+        stages = (("disk",run_disk,[64,100,250,625]),)
+    else:
+        raise ValueError(f"Unknown workload {workload}")
+    plan[1:1] = [{"phase":name,"of":len(values),"unit":"tasks"} for name,_,values in stages]
+    event(plan=plan)
+    event(phase="admission",step=1,of=1,spend=0)
+    start = monotonic()
+    peak = [0]
+    stop = threading.Event()
+    watcher = threading.Thread(target=monitor,args=(stop,peak),daemon=True)
+    watcher.start()
+    digests = {}
+    try:
+        with ProcessPoolExecutor(max_workers=WORKERS,mp_context=mp.get_context("spawn")) as pool:
+            for label, function, inputs in stages:
+                data = map_phase(pool,label,function,inputs)
+                digests[label] = export(label,data)
+    finally:
+        stop.set()
+        watcher.join()
+    event(phase="export",step=1,of=1,spend=0)
+    print("COMPLETE " + json.dumps(dict(host=host, mem_available_bytes=available,
+          rss_peak_bytes=peak[0], max_workers=WORKERS, spend_usd=0,
+          runtime_seconds=monotonic()-start, digests=digests, workload=workload,
+          threads={"OMP_NUM_THREADS":2,"OPENBLAS_NUM_THREADS":2}),sort_keys=True),flush=True)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
