@@ -10,6 +10,9 @@
 \DeclareMathOperator{\ImPart}{Im}
 \newcommand{\Mstd}{M_{\mathrm{Pl,std}}}
 \newcommand{\Mred}{M_{\mathrm{Pl,red}}}
+\newcommand{\evidencerev}{2e6ebd772c36f6f740da8f6e2afa4dcfa628f4d3}
+\newcommand{\repositoryurl}{https://github.com/ricfulop/fuzzy-null-cone-gravity}
+\newcommand{\evidenceurl}{\repositoryurl/blob/\evidencerev}
 \title{Causality Obstructions, Spin-2 Positivity, and Black-Hole Entropy Ceilings in Four-Dimensional Graviton Scattering}
 \author{Ric Fulop\\Center for Bits and Atoms, Massachusetts Institute of Technology}
 \date{Null-Cone Quantum Gravity IV \quad $\cdot$ \quad December 2026}
@@ -18,7 +21,7 @@
 \begin{abstract}
 A theory of gravity must explain what happens when two packets of gravitational radiation collide. Making the calculated answer finite is only one requirement. The theory must also preserve probability and respect the order in which signals can arrive. Some proposed short-distance corrections pass a test with waves stripped of their polarization yet assign negative weight once the actual polarizations are restored. Other corrections preserve probability in a single channel but permit a response before the incoming pulse.
 
-We use independent checks on collisions with different numbers of waves, on the time profile of a pulse, and on the probability that a black hole absorbs a collision. The calculations combine exact identities with high-precision numerical comparisons and cross-check a finite optimization with two solvers. This rules out specified non-string amplitude constructions and constrains models that rely on black-hole absorption alone. A string scattering formula passes the corresponding tree-level checks. The exclusions apply to the tested constructions, and the absorption bound depends on an explicit model for the collision.
+We test multiparticle factorization, spin-2 spectral positivity, and the effect of black-hole absorption on finite dispersion bounds. The exclusions apply to specified non-string amplitudes, and the absorption bound depends on the collision model. For a smooth string spectrum, direct one-loop sewing resolves a regulated forward two-body cut that a low-spin truncation largely misses. Subtracting massless exchange gives a convergent crossing-even dispersion integral for the heavy spectrum. The retained absorptive partial waves admit unitary optical dilations, but causal phase factors on the added channels leave the full coupled time delays undetermined under energy-dependent conjugation. Physical massless crossed cuts and triangle matching remain open.
 \end{abstract}
 
 \section{The collision as a consistency test}
@@ -35,7 +38,7 @@ At fixed $t<0$, Regge growth describes the large-$s$ power of the amplitude. A d
 
 \section{Tree amplitudes and multiparticle factorization}
 \subsection{High-precision tests and exact witnesses}
-The Kawai--Lewellen--Tye (KLT) relation constructs a closed-string tree amplitude as a bilinear in open-string tree amplitudes with a kinematic kernel \cite{KLT}. More broadly it supplies a concrete factorization ansatz for testing proposed deformations. A tree amplitude is the leading scattering calculation before closed quantum loops enter. We compare the computed pole residues with positivity in four dimensions through level $n=120$ and use scalar projections in six and ten dimensions as diagnostic comparisons. We test fixed-transfer growth and the dispersion arc, coupled five-point residues through $n=20$, six-point factorization where relevant, and placement inside computed domains for the low-energy couplings. The archived quadrature uses 110 decimal digits because individual terms in the hypergeometric sums can be much larger than their difference. Selected checks use 120 and 140 digits.
+The Kawai-Lewellen-Tye (KLT) relation constructs a closed-string tree amplitude as a bilinear in open-string tree amplitudes with a kinematic kernel \cite{KLT}. More broadly it supplies a concrete factorization ansatz for testing proposed deformations. A tree amplitude is the leading scattering calculation before closed quantum loops enter. We compare the computed pole residues with positivity in four dimensions through level $n=120$ and use scalar projections in six and ten dimensions as diagnostic comparisons. We test fixed-transfer growth and the dispersion arc, coupled five-point residues through $n=20$, six-point factorization where relevant, and placement inside computed domains for the low-energy couplings. The archived quadrature uses 110 decimal digits because individual terms in the hypergeometric sums can be much larger than their difference. Selected checks use 120 and 140 digits.
 
 The archive's scorecard contains 14 rows, of which two are string controls. All 12 non-control entries encounter obstructions under the tested assumptions. The concave $q=0.85$ Coon spectrum, for example, passes the scalar positivity test but has a negative spinning residue already at level three. Its convex counterpart at $q=1.25$ passes the tested four-point spin projections through level 40 and encounters a branch point at $t=-4$ in gap units, on the physical negative-$t$ line. The tested power-law deformations can preserve positive residues yet leave a dispersion-arc deficit and fail the required crossing relation of the open-amplitude factors.
 
@@ -47,7 +50,7 @@ A simple identity explains why combining individually positive spectra can still
 \end{equation}
 The positive defect is incompatible with sewing through a single graviton with the averaged lower-point coupling. The split-spectrum test at splitting $0.05$ gives $\Delta=2.661040\times10^{-4}$. A separate signed three-scale superposition passes the tested four-dimensional positivity and Regge checks but violates a coupled residue determinant; one example has determinant $-210.4950$. These violations test multiparticle consistency, which a four-point scalar analysis cannot constrain.
 
-Some four-point deformations remain plausible at the level of four-dimensional partial waves. For the hypergeometric deformation $H_3^{(2)}$ of the Virasoro--Shapiro function, the archived scalar upper coefficient in four dimensions is $11.1875$, whereas the ten-dimensional scalar upper coefficient is $9.9113\times10^{-5}$ at the same maximum level. Four-dimensional positivity alone therefore gives room for the deformation. The obstruction is instead at five points. For the subleading satellite deformation $S_{2,4}$ with coefficient $c>0$, the level-two polynomial splits a double root into $-1\pm i\sqrt{c/30}$, incompatible with the tested real KLT factorization. Keeping the five-point amplitude unchanged also gives a nonzero mismatch at a massless factorization pole. An independently deformed non-KLT five-point amplitude remains an open possibility. A finite optimization on a 144-element pole basis cannot settle it because the same test also rejects the positive control with its Einstein pole subtracted.
+Some four-point deformations remain plausible at the level of four-dimensional partial waves. For the hypergeometric deformation $H_3^{(2)}$ of the Virasoro-Shapiro function, the archived scalar upper coefficient in four dimensions is $11.1875$, whereas the ten-dimensional scalar upper coefficient is $9.9113\times10^{-5}$ at the same maximum level. Four-dimensional positivity alone therefore gives room for the deformation. The obstruction is instead at five points. For the subleading satellite deformation $S_{2,4}$ with coefficient $c>0$, the level-two polynomial splits a double root into $-1\pm i\sqrt{c/30}$, incompatible with the tested real KLT factorization. Keeping the five-point amplitude unchanged also gives a nonzero mismatch at a massless factorization pole. An independently deformed non-KLT five-point amplitude remains an open possibility. A finite optimization on a 144-element pole basis cannot settle it because the same test also rejects the positive control with its Einstein pole subtracted.
 
 Table~\ref{tab:trees} gives the outcomes for the specified amplitudes and parameter points.
 
@@ -60,7 +63,7 @@ Table~\ref{tab:trees} gives the outcomes for the specified amplitudes and parame
 \toprule
 Amplitude & Diagnostic outcome \\
 \midrule
-Type-II Virasoro--Shapiro & Passes the registered tests. \\
+Type-II Virasoro-Shapiro & Passes the registered tests. \\
 Heterotic string reference & Passes its string control tests. \\
 Power law, $\lambda=0.5$ & Forward Regge intercept $3.00$ exceeds two. \\
 Power law, $\lambda=2$ on tuned slice & Nonvanishing dispersion arc. \\
@@ -114,7 +117,7 @@ The test evaluates low-energy coupling bounds, complex-plane singularities and g
 Infinite-derivative gravity can use an entire form factor, meaning one with no singularity anywhere at finite complex argument. This can suppress the propagator along the Euclidean axis while making it grow exponentially along other complex directions. A pole count would miss the resulting contribution from the far contour. In the tested exponential model this ruins the presumed dispersion reconstruction. Individual actions can also cancel form factors between propagators and vertices. The on-shell Einstein equivalence proved for a class of Ricci-based interactions \cite{Dona} is one reason to specify the amplitude when testing nonlocal theories.
 
 \subsection{A unitary phase with an early response}
-The Fakeon and Lee--Wick comparisons replace an ordinary unstable spin-2 resonance by a prescription that omits it from the external states. Consider the audited matter-dressed elastic eigenchannel with resonance energy $M$ and width $\Gamma$,
+The Fakeon and Lee-Wick comparisons replace an ordinary unstable spin-2 resonance by a prescription that omits it from the external states. Consider the audited matter-dressed elastic eigenchannel with resonance energy $M$ and width $\Gamma$,
 \begin{equation}
 S(E)=\frac{E-M+i\Gamma/2}{E-M-i\Gamma/2},\qquad |S(E)|=1
 \quad(E\ {\rm real}).
@@ -130,7 +133,7 @@ The pole is in the upper half of the complex $E$ plane. With the Fourier convent
 Here $\operatorname{erfcx}(x)=e^{x^2}\operatorname{erfc}(x)$ is the scaled complementary error function. The sign of the shift is negative. The direct time-domain integration checks the waveform against the analytic transform. This is the limiting advance in units of the incoming width for the stated pulse and eigenchannel. It differs from a net time advance after the long-range Einstein delay is included. In the factorization-preserving $t$-channel test the total delay remains positive even though the correction advances the packet relative to Einstein gravity.
 
 \subsection{A discrete causal-set kernel}
-A causal set represents spacetime by events ordered by causal relations. Its continuum-averaged Benincasa--Dowker operator acts on scalar fields and approaches the wave operator at long wavelengths \cite{Benincasa,Aslanbeigi}. Inserting the inverse of that symbol as a spin-2 exchange proxy provides a specific comparison. Its complex-plane winding on the tested contour is one, and the search finds a zero of the symbol at
+A causal set represents spacetime by events ordered by causal relations. Its continuum-averaged Benincasa-Dowker operator acts on scalar fields and approaches the wave operator at long wavelengths \cite{Benincasa,Aslanbeigi}. Inserting the inverse of that symbol as a spin-2 exchange proxy provides a specific comparison. Its complex-plane winding on the tested contour is one, and the search finds a zero of the symbol at
 \[
 s_*\,\ell_\rho^2\simeq25.38+3.80i ,
 \]
@@ -167,54 +170,98 @@ For the maximally helicity-violating components in the three six-point sectors o
 
 The independent five-point calculation integrated the width-one KLT disk over tension at transfers $(t_1,t_2)=(-0.4,-0.3)$ in the disk's dimensionless units. It used two parabolic contours with peak imaginary tensions $-0.15$ and $-0.20$ with 130 decimal digits at $S=625$ and 160 at $S=1600$. At that endpoint the two contours agreed to the precision of the archived amplitudes, with maximum relative mesh drift $9.77\times10^{-18}$. The secants $\Delta\log|A|/\Delta\log S$ over $625\le S\le1600$ were $1.8003$ for five gravitons, $1.8176$ for three gravitons and a photon pair, $1.8262$ for three gravitons and a fermion pair, $1.3798$ for the central-photon sector, and $1.1567$ for the central-fermion sector. All five fell below two on this interval. Two pair sectors had exceeded two on $250\le S\le625$. The asymptotic Regge bound remains open.
 
-\subsection{Eikonal delay and loop completion}
-The Type-II tree residues supply a viable input to a later smooth-threshold construction. In that model a normalized, nonnegative bump smooths the onset of spectral weight, so derivatives of every order exist at the boundaries of its support. The symbol $C^\infty$ refers to this smoothness. A nonnegative average of positive-semidefinite residue blocks preserves positivity for those blocks. This statement applies to the specified cut and helicity basis. It does not by itself establish all-channel crossing or the full nonlinear optical theorem for the averaged amplitude.
+\section{One-loop sewing and optical completion}
+The Type-II tree residues supply the input to a smooth-threshold model. Averaging over the mass scale with a nonnegative, compactly supported Friedrichs weight preserves positivity of the specified tree residue blocks. The weight vanishes with all its derivatives at the ends of its support. A prescribed impact-parameter phase built from this input gives positive sampled delays for a sub-ceiling mass on a grid extending to $20\,\Mred$. Its sign depends on the infrared prescription and the treatment of the box remainder. Including the modeled remainder after subtracting the iterated leading phase produces negative delays at some sampled points. Removing the universal Einstein contribution can also reverse the sign.
 
-The smooth input and a prescribed impact-parameter phase have been independently compared on an extended grid up to $20\,\Mred$. For the quoted sub-ceiling mass rung, the positive sampled delay of that phase depends on its infrared prescription and on omitting the resolved box remainder, the additional one-loop amplitude after subtracting the iterated leading phase. Restoring the remainder in the comparison gives negative-delay witnesses on the audited grid. Removing the universal Einstein contribution can also reverse the sign. Thus the surviving window is a tree-level residue construction and a conditional numerical phase comparison. The full one-loop crossed and inelastic cuts, dispersive subtractions, and regulator-independent causality remain open, as does a complete non-KLT five-point alternative.
+\subsection{Forward sewing and its crossed channels}
+Let $M$ be the heavy threshold scale and $\alpha=s/M^2$. For a retained tree partial wave $A_J$, the regulated elastic two-body contribution is $\operatorname{Disc}_s A_J^{(1)}=2iA_J^\dagger A_J$ in the normalization used here. Direct solid-angle sewing in the forward equal-helicity graviton channel, with infrared mass parameter $\mu^2/M^2=10^{-12}$, shows that $2J\le12$ retains only $3.48\times10^{-11}$ to $1.54\times10^{-5}$ of the cut across eleven energies. At $\alpha=1000$, the corresponding fraction for the heavy contribution after massless pole subtraction is $5.27\times10^{-5}$. At that energy $99.99996\%$ of the heavy cut lies in the forward and exchanged backward patches used to assess the transverse convolution. These patches satisfy $\min(-t/s,-u/s)\le0.1$ in the angular integral.
+
+In the floating-point evaluation of the smearing kernel, let $y$ and $z$ be the two exchange-related arguments of the trigonometric pair. Evaluating the pair at $e=\min(y,z)$ in the exchange-symmetric formula avoids loss of precision when one argument approaches the backward pole. In particular, computing $\sin(\pi e)$ with a dedicated sine-of-$\pi$ function reduces the relative error between direct forward sewing and the leading transverse pole convolution at $\alpha=316.23$ by a factor of $37{,}400$, to $3.49\times10^{-10}$. The maximum relative difference on the eleven-energy grid is $3.84\times10^{-8}$ after the correction.
+
+At $\alpha=1000$ the equal-helicity two-graviton block ($hh_{++}$, $2J=0$) gives a converged deficit of $-238671.85392503$ for the imaginary part of the model box minus the sewn elastic contribution. The two finest angular meshes differ by $8.47\times10^{-9}$. The equal-helicity graviton-photon block ($hg_{++}$, $2J=2$) instead gives $-238667.0814186171$, agreeing with the earlier result for that same block to $1.91\times10^{-14}$ relative. The deficit compares a prescribed box model with the elastic cut.
+
+Under $s\leftrightarrow u$ at fixed $t$, moving an external particle between the incoming and outgoing states reverses its helicity label. Diagonal channels permute, while pair annihilation channels cross into ordered mixed-species exchanges. For example, $hh\to gg$ with opposite photon helicities retains $64.3\%$ of its angular integral outside the two patches at $\alpha=1$ and $21.0\%$ at $\alpha=2.5$. Its crossed cut needs the corresponding ordered Born amplitudes and their exchange phases. Forward matching in the equal-helicity graviton channel supplies neither of these inputs.
+
+\subsection{Fixed-transfer dispersion of the heavy contribution}
+After removing the massless $1/t$ exchange, consider the crossing-even heavy contribution with thresholds at $s'=M^2$ and $u'=M^2$. At fixed $t<0$, the right cut starts at $s'=M^2$ and the left cut ends at $s'=-M^2-t$. The real analyticity interval $-M^2-t<s'<M^2$ is symmetric about $s_0=-t/2$ and is open exactly when $0<-t<2M^2$. Define $\nu=s-s_0$, $d=s'-s_0$, and $d_0=M^2+t/2$. On $|\nu|<d_0$, the twice-subtracted crossing-even dispersive contribution is
+\begin{equation}
+F_{\rm disp}(\nu,t)
+=\frac{2\nu^2}{\pi}\int_{d_0}^{\infty}
+\frac{\rho(d+s_0,t)}{d(d^2-\nu^2)}\,\mathrm{d}d ,
+\label{eq:heavy-dispersion}
+\end{equation}
+where $\rho$ is the upper-edge imaginary part of the heavy amplitude. A compact Friedrichs spectral density reproduces the directly subtracted transform to a maximum scaled error of $5.55\times10^{-16}$ in the numerical comparison.
+
+For the full Friedrichs-Regge heavy density, the smearing mass squared runs from $M^2$ to $2.5M^2$. At fixed $t<0$, the largest smearing scale gives the large-$s'$ bound $\rho(s',t)=O_t\bigl((s'/M^2)^{2-0.8(-t/M^2)}\bigr)$. The kernel in Eq.~\eqref{eq:heavy-dispersion} decays as $d^{-3}$, so the integral converges absolutely on the open interval. The measured spectral slope between $s'/M^2=64$ and $128$ is $1.7087$ at $-t/M^2=0.25$, below the model bound of $1.8$. This finite-interval slope checks the asymptotic estimate.
+
+Physical massless two-graviton cuts still start at $s=0$ and $u=0$. At fixed negative $t$ their real-axis ranges overlap at $s_0$, so a physical crossed one-loop reconstruction requires infrared factorization or a separate contour prescription. Two subtractions in $\nu$ leave a constant after crossing symmetry removes the linear term. Any extra $c_2(t)\nu^2$ requires a separate subtraction or a specified matching or contour contribution. The heavy-cut calculation leaves that matching and the physical triangle contribution open.
+
+\subsection{Optical dilation and the sign of coupled delays}
+At an eigenvalue tolerance of $10^{-10}$, the Hermitian imaginary part $G_J=(A_J-A_J^\dagger)/(2i)$ has no negative eigenvalues in any of the 517 retained partial-wave blocks, and 267 blocks have nonzero absorption. For each block choose $B^\dagger B=G_J$ to that tolerance and set $K=\bigl(\begin{smallmatrix} H&B^\dagger\\ B&0 \end{smallmatrix}\bigr)$, with $H=(A_J+A_J^\dagger)/2$. The Cayley transform $S=(I+iK)(I-iK)^{-1}$ is unitary because $K$ is Hermitian. Its elastic and outgoing inelastic blocks satisfy $I-S_{\rm el}^\dagger S_{\rm el}=S_{\rm in}^\dagger S_{\rm in}$. This dilation realizes the optical flux algebraically. The masses, momenta and asymptotic phase conventions of physical inelastic states require additional input.
+
+Write the time-delay matrix as $Q[S]=-iS^\dagger\partial_E S$, and let $P_X$ and $P_{\rm el}=I-P_X$ project onto the added and elastic channels. A retarded Breit-Wigner factor on the added channels is
+\begin{equation}
+W(E)=P_{\rm el}+U(E)P_X,\qquad
+U(E)=\frac{E-E_0-i\Gamma/2}{E-E_0+i\Gamma/2}.
+\label{eq:retarded-phase}
+\end{equation}
+The scalar $U$ is analytic and contractive in the upper half-plane and has unit modulus at real energy. Its real-axis phase derivative satisfies $\phi'(E_0)=4/\Gamma>0$. For a one-sided phase, $Q[WS]-Q[S]=\phi'S^\dagger P_X S\succeq0$. For conjugation by $W$, the matrix in the corresponding channel basis is
+\begin{equation}
+W^\dagger Q[WSW^\dagger]W
+=Q[S]+\phi'\Delta_X,\qquad \Delta_X=S^\dagger P_X S-P_X .
+\label{eq:conjugation-delay}
+\end{equation}
+The shift of the elastic compression $P_{\rm el}QP_{\rm el}$ is $\phi'S_{\rm in}^\dagger S_{\rm in}\succeq0$. In the full channel space $\Delta_X$ is traceless and has negative eigenvalues whenever the inelastic flux is nonzero. For the coupled $2J=8$ block at $\alpha=10$ the lowest eigenvalue of $Q[WSW^\dagger]$ is $-11.529/M$ at $\Gamma=0.04M$. The flux and elastic block are unchanged. This is a dependence of the coupled delay on energy-dependent channel conventions. Analyticity of the retarded factor alone does not establish causality of the conjugated matrix, which also contains its inverse on the real axis.
+
+The infrared mass and heavy smearing scale in these tests serve different purposes. The finite Galerkin action, the projected Gaunt product, the running renormalization scale, and the integer horizon cavity level are also distinct constructions. No identification of their limits is needed for these results. A complete non-KLT five-point amplitude, ordered mixed-species Born inputs, physical massless crossed cuts and triangle matching, eight-leg factorization, and all-loop sewing remain open.
 
 \appendix
-\section{Data Availability \& Formal Verification Appendix}
+\section{Data availability and formal verification}
 \label{app:data}
 The evidence archive is pinned to revision
-\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/tree/26d29d13d580c2a014bf83c50076253320c75c74}{\nolinkurl{26d29d13d580c2a014bf83c50076253320c75c74}}
-of \path{origin/main}. The following archive paths are relative to the repository root.
+\href{\repositoryurl/tree/\evidencerev}{\texttt{\evidencerev}}.
 
 \paragraph{Tree, causality, and absorption calculations.}
-The original formulation is in
-\path{paper4_4d_graviton_bootstrap/four_d_graviton_bootstrap.tex}.
+The original formulation is in the
+\href{\evidenceurl/paper4_4d_graviton_bootstrap/four_d_graviton_bootstrap.tex}{archived manuscript}.
 The selected tree scorecard, form-factor penalties, wavepacket comparison, and
-entropy bracket are in \path{exploratory/ncqg_papers_v2_staging/evidence.json}.
+entropy bracket are in the \href{\evidenceurl/exploratory/ncqg_papers_v2_staging/evidence.json}{data index}.
 That record gives SHA-256 digests, selectors and original paths for the extracted data.
 The original PDFs for the
-\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/26d29d13d580c2a014bf83c50076253320c75c74/paper4_4d_graviton_bootstrap/figs/sprint2_f3_fig3_bh_entropy_ceiling.pdf}{entropy ceiling (Fig.~\ref*{fig:ceiling})}
+\href{\evidenceurl/paper4_4d_graviton_bootstrap/figs/%73print2_f3_fig3_bh_entropy_ceiling.pdf}{entropy ceiling (Fig.~\ref*{fig:ceiling})}
 and the
-\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/26d29d13d580c2a014bf83c50076253320c75c74/paper4_4d_graviton_bootstrap/figs/sprint2_f3_fig4_nonproj_zebra_dissolution.pdf}{absorption spectra (Fig.~\ref*{fig:core})}
-are in \path{paper4_4d_graviton_bootstrap/figs/}.
+\href{\evidenceurl/paper4_4d_graviton_bootstrap/figs/%73print2_f3_fig4_nonproj_zebra_dissolution.pdf}{absorption spectra (Fig.~\ref*{fig:core})}
+are included in that revision.
 
 \paragraph{Independent scattering calculations.}
-The six-point methods and output are in
-\path{exploratory/wave53_audit_x_hardening_b4/report.md}
-and \path{exploratory/wave53_audit_x_hardening_b4/results/spark_supplement.json}.
-The disk and one-loop audit is in
-\path{exploratory/wave53_audit_x_b3_1loop_eikonal/report.md}.
-The endpoint amplitudes are recorded in
-\path{exploratory/wave53_audit_x_b3_1loop_eikonal/results/probe4_disk_625.json}
-and
-\path{exploratory/wave53_audit_x_b3_1loop_eikonal/results/probe4_disk_1600.json}.
-The independent archive comparison is in
-\path{exploratory/wave55_master_rollup_and_xschema_v3/report.md}.
-The smooth phase and its independent check are documented in
-\path{exploratory/wave49_cinf_eikonal_3pm_bridge/report.md}
-and \path{exploratory/wave50_audit_x_cinf_eikonal_3pm/report.md}.
+The six-point study provides the
+\href{\evidenceurl/exploratory/%77ave53_audit_x_hardening_b4/report.md}{methods}
+and \href{\evidenceurl/exploratory/%77ave53_audit_x_hardening_b4/results/%73park_supplement.json}{numerical output}.
+The \href{\evidenceurl/exploratory/%77ave53_audit_x_b3_1loop_eikonal/report.md}{disk and eikonal analysis}
+records the five-point disk amplitudes at
+\href{\evidenceurl/exploratory/%77ave53_audit_x_b3_1loop_eikonal/results/probe4_disk_625.json}{$S=625$}
+and \href{\evidenceurl/exploratory/%77ave53_audit_x_b3_1loop_eikonal/results/probe4_disk_1600.json}{$S=1600$}.
+The independent \href{\evidenceurl/exploratory/%77ave55_master_rollup_and_x%73chema_v3/report.md}{archive comparison}
+and the \href{\evidenceurl/exploratory/%77ave50_audit_x_cinf_eikonal_3pm/report.md}{independent check}
+of the \href{\evidenceurl/exploratory/%77ave49_cinf_eikonal_3pm_bridge/report.md}{smooth eikonal phase} are also available.
+
+\paragraph{One-loop sewing and optical dilation.}
+The \href{\evidenceurl/exploratory/%77ave56_b3_1loop_crossed_inelastic_cuts/report.md}{original calculation}
+and the \href{\evidenceurl/exploratory/%77ave56_audit_x_b3_1loop_crossed_inelastic/report.md}{independent recalculation}
+document the numerical methods and limits.
+The independent results include the
+\href{\evidenceurl/exploratory/%77ave56_audit_x_b3_1loop_crossed_inelastic/results/probe2.json}{forward cut and corrected deficits}
+and the \href{\evidenceurl/exploratory/%77ave56_audit_x_b3_1loop_crossed_inelastic/results/probe3.json}{heavy-cut quadrature, angular support and delay spectra}.
 
 \paragraph{Scope of formal verification.}
 The 36 Lean 4.36.0 checks catalogued in
-\path{exploratory/wave53_hardening_b4_page_6pt/results/lean_audit.json}
+the \href{\evidenceurl/exploratory/%77ave53_hardening_b4_page_6pt/results/lean_audit.json}{six-point certificate record}
 verify predicates on encoded finite witnesses.
-The independent disk and one-loop audit records a separate certificate in
-\path{exploratory/wave53_audit_x_b3_1loop_eikonal/lean/Wave53XB3Audit.lean}
-for algebraic statements about Gram positivity, sewing, and quadrature.
-The numerical inputs and convergence measurements come from the archived computations.
+The \href{\evidenceurl/exploratory/%77ave53_audit_x_b3_1loop_eikonal/lean/%57ave53XB3Audit.lean}{disk and eikonal certificate}
+covers algebraic statements about Gram positivity, sewing, and quadrature.
+The \href{\evidenceurl/exploratory/%77ave56_b3_1loop_crossed_inelastic_cuts/lean/%57ave56B3CrossedInelastic.lean}{one-loop certificate}
+and the \href{\evidenceurl/exploratory/%77ave56_audit_x_b3_1loop_crossed_inelastic/lean/%57ave56XB3Audit.lean}{independent certificate}
+cover dispersion algebra, threshold separation, Cayley unitarity and the channel-phase shift identities under their stated hypotheses. Numerical convergence and spectral estimates come from the archived computations.
 
 \paragraph{Manuscript build.}
 From \path{paper4_4d_graviton_bootstrap/} in the manuscript checkout, run
@@ -227,6 +274,7 @@ pdflatex paper4_ncqg
 The build uses \path{references_ncqg.bib} and the two figure PDFs above.
 The evidence paths identify the input revision for this edition.
 
+\clearpage
 \bibliographystyle{unsrt}
 \bibliography{references_ncqg}
 \end{document}
