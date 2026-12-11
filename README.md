@@ -2,7 +2,9 @@
 
 **Author:** Ric Fulop, Center for Bits and Atoms, Massachusetts Institute of Technology.
 
-This repository presents the complete **Null-Cone Quantum Gravity (NCQG)** research series (`Paper 0` through `Paper VI`, `62` pages across the concise review manuscripts) alongside its 36-page [Master Technical Supplementary Reference](supplement/ncqg_technical_supplementary.pdf) (`98` pages combined across all eight canonical PDFs), preserved first-edition drafts (`228` archive pages), formal Lean `4.36.0` proofs, curated empirical datasets, and reproducible local CPU verification suites.
+Most approaches to quantum gravity split into two camps. String theory obtains clean graviton scattering by adding extra spatial dimensions and supersymmetry, at the cost of a vast space of competing vacua. Loop Quantum Gravity quantizes spatial geometry directly in four dimensions, but struggles to recover flat-space graviton scattering and Standard Model particle physics. **Null-Cone Quantum Gravity (NCQG)** takes a distinct third route that starts directly in four-dimensional Lorentzian spacetime and ties horizon quantum geometry, graviton scattering, and particle cosmology onto one falsifiable parameter point.
+
+This repository presents the complete **Null-Cone Quantum Gravity (NCQG)** research series (`Paper 0` through `Paper VI`, `62` pages across the concise review manuscripts) alongside its 37-page [Master Technical Supplementary Reference](supplement/ncqg_technical_supplementary.pdf) (`99` pages combined across all eight canonical PDFs), preserved first-edition drafts (`228` archive pages), formal Lean `4.36.0` proofs, curated empirical datasets, and reproducible local CPU verification suites.
 
 Across `55` falsification-first inquiry cycles, verified artifacts on `main` establish **9,361 merged Pure-`Init` Lean `4.36.0` source declarations** (`9,379` under the historical ledger tally with 18 unmerged early entries, zero `sorry`, zero extra axioms), **137/137 fail-closed verifier checks**, **12/12 read-only GigaLean pins** covering `320` indexed declarations (`0` VBM writes), **38,703,313,479 audited multi-model I/O tokens** across `469` sessions, **40 published empirical datasets** spanning `0.25 GeV` confinement scales to the cosmic horizon, a live zero-credential AWS S3 audit of NASA's public December 2026 **Roman Space Telescope** commissioning catalog (`830,952` listed objects, `0` body bytes downloaded), and **`$0` remote cloud GPU spend** across the final `46` cycles.
 
@@ -20,7 +22,7 @@ Across `55` falsification-first inquiry cycles, verified artifacts on `main` est
 
 ---
 
-## Complete Series Overview (8 Canonical Documents, 98 Pages)
+## Complete Series Overview (8 Canonical Documents, 99 Pages)
 
 | Document | Title | Folder | Primary PDF | Length | Key Scope & Verified Results |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -31,7 +33,7 @@ Across `55` falsification-first inquiry cycles, verified artifacts on `main` est
 | **Paper IV** | *Causality Obstructions, Spin-2 Positivity, and Black-Hole Entropy Ceilings in Four-Dimensional Graviton Scattering* | [`paper4_4d_graviton_bootstrap/`](paper4_4d_graviton_bootstrap/README.md) | [Read PDF](paper4_4d_graviton_bootstrap/paper4_ncqg.pdf) | `9p` | Spin-2 Stieltjes positivity, Fakeon/Lee-Wick/causal-set obstructions, audited 6-pt rational Ward/factorization, `192/192` dressed Regge `< 2`, `160`-dps disk secants (`S <= 1600`), entropy ceiling |
 | **Paper V** | *Matter, Scattering, and Horizons in Regions Bounded by Light* | [`paper5/`](paper5/README.md) | [Read PDF](paper5/paper5_ncqg.pdf) | `14p` | Shared benchmark across `40` datasets (`6` Arial vector figures), `9,361` Lean census, full-precision BLAS bounds, live Roman S3 commissioning audit (`830,952` objects), 2026 to 2030 falsification tables |
 | **Paper VI** | *Null-Cone Quantum Gravity VI: An Exact Partial-Trace Obstruction to Finite-Shell Lorentz Covariance with Matter Back-Reaction* | [`paper6_finite_lorentz_obstruction/`](paper6_finite_lorentz_obstruction/README.md) | [Read PDF](paper6_finite_lorentz_obstruction/paper6_ncqg.pdf) | `7p` | Exact partial-trace identity `Tr_G R_xy = -i D_G lambda_eff T`, top-shell split (`1.40e-12` interior vs `164.95`), `2.77e19x` coarse-area conditioning sensitivity, `R1` to `R4` theorem, `19/19` tests |
-| **Technical Supplement** | *Null-Cone Quantum Gravity: Complete Mathematical Derivations, Archived Diagnostics, and Verification Protocol* | [`supplement/`](supplement/README.md) | [Read PDF](supplement/ncqg_technical_supplementary.pdf) | `36p` | Unified derivations, retired drafts from Papers I to IV, full Paper VI proof, cosmology/RGE equations, `40`-dataset table, live Roman S3 protocol, fail-closed `9,361`-decl Lean & replay spec |
+| **Technical Supplement** | *Null-Cone Quantum Gravity: Complete Mathematical Derivations, Archived Diagnostics, and Verification Protocol* | [`supplement/`](supplement/README.md) | [Read PDF](supplement/ncqg_technical_supplementary.pdf) | `37p` | Unified derivations, retired drafts from Papers I to IV, full Paper VI proof, cosmology/RGE equations, `40`-dataset table, live Roman S3 protocol, fail-closed `9,361`-decl Lean & replay spec |
 
 ---
 
@@ -93,7 +95,7 @@ All commands below run offline on local CPU without launching remote GPUs or per
 # Paper VI (7p theorem letter, exact partial-trace checks, 2 Arial figures, 19/19 tests)
 (cd paper6_finite_lorentz_obstruction && PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider tests/test_paper6.py && python3 -B reproduce.py --check)
 
-# Technical Supplementary (36p reference, parity & algebraic checks, 6/6 tests)
+# Technical Supplementary (37p reference, parity & algebraic checks, 6/6 tests)
 (cd supplement && PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider tests/test_supplement.py && python3 -B reproduce.py --check)
 
 # Schema v5 v4 Verifier & Waves 1-55 Reconciled Master Ledger (13/13 tests)
