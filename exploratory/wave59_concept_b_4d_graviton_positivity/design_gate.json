@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "baseline": "dcb589b52578da2f167aea38dc118fdf794c2d74",
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "normalization": {"M": 1, "W": 411, "regulators": ["R1", "R2", "R3", "R4"]},
+  "sample": {
+    "minimum_even_spin_cap": 60,
+    "minimum_mp_digits": 45,
+    "width_over_M": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+    "onset_over_M": [1, 1.25, 1.5, 2, 3, 4],
+    "mIR_over_M": [0.01, 0.0001, 0.000001, 0.00000001]
+  },
+  "policy": {
+    "sampled_primal_feasibility_is_a_relaxation": true,
+    "large_spin_fixed_b_samples_are_diagnostics": true,
+    "positive_smearing_does_not_remove_internal_soft_divergence": true,
+    "subtraction_bounds_require_matching_or_a_full_amplitude_arc": true,
+    "finite_spin_exclusion_requires_Pole_matching": true,
+    "c2_reference_interval_is_a_scan": true
+  },
+  "thresholds": {
+    "relative_cut_crosscheck": 1e-7,
+    "maximum_null_residual": 1e-8,
+    "minimum_strict_margin": 1e-8,
+    "minimum_lean_axiom_free": 24,
+    "minimum_lean_mutations": 24,
+    "minimum_gigalean_pins": 4
+  },
+  "decisions": {
+    "CONCEPT_B_4D_ENTROPIC_POSITIVITY_ALLOWED": "Certified both-sided physical helicity bounds with continuum and all-spin control, all benchmark gates, and a fully specified pole-free Concept B witness.",
+    "CONCEPT_B_BROAD_ENTROPIC_OBSTRUCTED": "The same certified positivity engine and a strict separation certificate for the complete specified Concept B class.",
+    "CONCEPT_B_PARTIALLY_CONSTRAINED": "Any other well-formed evidence. Reduced, sampled and regulator-dependent calculations retain their scope.",
+    "malformed": "Raise ValueError. The evidence classifier is deterministic and does not read files, run solvers or repair inputs."
+  }
+}

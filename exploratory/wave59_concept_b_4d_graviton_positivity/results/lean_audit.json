@@ -1,0 +1,145 @@
+{
+  "axioms": 0,
+  "file_sha256": "b4ed5b43d51589929d54a5da1f433e37f05ab76d86fe806c13cdaab3198eed70",
+  "mutations": [
+    {
+      "new": "w * b \u2264 w * a",
+      "old": "w * a \u2264 w * b",
+      "theorem": "dualScale"
+    },
+    {
+      "new": "b + d \u2264 a + c",
+      "old": "a + c \u2264 b + d",
+      "theorem": "dualAdd"
+    },
+    {
+      "new": "v * b + w * d \u2264 v * a + w * c",
+      "old": "v * a + w * c \u2264 v * b + w * d",
+      "theorem": "dualTwoColumns"
+    },
+    {
+      "new": "b + k < a + k",
+      "old": "a + k < b + k",
+      "theorem": "dualStrictOffset"
+    },
+    {
+      "new": "obj + slack \u2264 obj",
+      "old": "obj \u2264 obj + slack",
+      "theorem": "dualPrimalObjective"
+    },
+    {
+      "new": "a + b < 0",
+      "old": "0 < a + b",
+      "theorem": "dualAggregateSlack"
+    },
+    {
+      "new": "p * q < 0",
+      "old": "0 < p * q",
+      "theorem": "smearPositive"
+    },
+    {
+      "new": "(q * k) * 0 = 1",
+      "old": "(q * k) * 0 = 0",
+      "theorem": "smearEndpointZero"
+    },
+    {
+      "new": "p * p * p < 0",
+      "old": "0 < p * p * p",
+      "theorem": "smearCubicPositive"
+    },
+    {
+      "new": "r + p * q < r",
+      "old": "r < r + p * q",
+      "theorem": "smearWeightedSum"
+    },
+    {
+      "new": "q * q \u2264 p * p",
+      "old": "p * p \u2264 q * q",
+      "theorem": "smearPowerOrdering"
+    },
+    {
+      "new": "= x * y + y",
+      "old": "= x * y + x",
+      "theorem": "smearPoleCancel"
+    },
+    {
+      "new": "k * (k + 1) \u2264 j * (j + 1)",
+      "old": "j * (j + 1) \u2264 k * (k + 1)",
+      "theorem": "spinCasimirMonotone"
+    },
+    {
+      "new": "2*k < 2*j",
+      "old": "2*j < 2*k",
+      "theorem": "spinResolutionMonotone"
+    },
+    {
+      "new": "n*m \u2264 n*(2*j)",
+      "old": "n*(2*j) \u2264 n*m",
+      "theorem": "impactThresholdScaled"
+    },
+    {
+      "new": "j*j \u2264 6*j",
+      "old": "6*j \u2264 j*j",
+      "theorem": "spinSameHelicityNull"
+    },
+    {
+      "new": "j + 4 \u2264 j",
+      "old": "j \u2264 j + 4",
+      "theorem": "spinShiftLower"
+    },
+    {
+      "new": "m*(m*w) \u2264 g*(m*w)",
+      "old": "g*(m*w) \u2264 m*(m*w)",
+      "theorem": "spinGapMoment"
+    },
+    {
+      "new": ": u \u2264 l",
+      "old": ": l \u2264 u",
+      "theorem": "intervalNonempty"
+    },
+    {
+      "new": ": x = l + 1",
+      "old": ": x = l",
+      "theorem": "intervalUnique"
+    },
+    {
+      "new": "x + k \u2264 l + k \u2227 x + k \u2264 u + k",
+      "old": "l + k \u2264 x + k \u2227 x + k \u2264 u + k",
+      "theorem": "intervalTranslate"
+    },
+    {
+      "new": ": b \u2264 x \u2227 x \u2264 a",
+      "old": ": a \u2264 x \u2227 x \u2264 b",
+      "theorem": "intervalIntersect"
+    },
+    {
+      "new": "p + q \u2264 p - q",
+      "old": "p - q \u2264 p + q",
+      "theorem": "intervalAbsForward"
+    },
+    {
+      "new": ": m = false",
+      "old": ": m = true",
+      "theorem": "verifyMass"
+    },
+    {
+      "new": ": s = false",
+      "old": ": s = true",
+      "theorem": "verifySpin"
+    },
+    {
+      "new": ": c = false",
+      "old": ": c = true",
+      "theorem": "verifyCrossing"
+    },
+    {
+      "new": "certified m s false = true",
+      "old": "certified m s false = false",
+      "theorem": "verifyFailClosed"
+    }
+  ],
+  "mutations_killed": 27,
+  "theorems": 27,
+  "version": "4.36.0",
+  "warnings": 0
+}
