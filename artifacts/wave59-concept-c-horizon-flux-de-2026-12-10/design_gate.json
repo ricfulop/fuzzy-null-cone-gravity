@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "models": ["LCDM", "CPL", "C-I", "C-II", "C-III"],
+  "samples": ["DESY5", "PantheonPlus", "Union3"],
+  "modes": ["background", "joint"],
+  "scopes": ["full_rsd_window_likelihood", "cmb_compression_validated", "local_completion", "radiation_hierarchy", "cpl_crossing_closure"],
+  "thresholds": {
+    "beta_abs_min": 0.0001,
+    "beta_abs_max": 0.5,
+    "transition_z": [0.3, 1.0],
+    "gsl_floor": 0.0,
+    "density_min": 0.0,
+    "constraint_max": 0.0001,
+    "refinement_max": 0.003,
+    "growth_ratio_max": 20.0,
+    "doom_min_positive_exponent": 20.0,
+    "doom_min_log_gain": 20.0,
+    "doom_exponent_relative_error_max": 0.05,
+    "competitive_delta_chi2_max": 6.0,
+    "full_delta_aic_vs_lcdm_max": -2.0,
+    "full_delta_bic_vs_lcdm_max": 0.0
+  },
+  "panel": "Background = full SN covariance and DESI DR2 BAO with free drag ruler. Joint = same data, Wave 58 CMB compression and a separate stated RSD likelihood. AIC and BIC count the profiled SN magnitude.",
+  "policy": "Invalid or incomplete evidence is obstructed. Full requires one nonzero model competitive with both controls in all panels, preferred over LCDM in all joint panels, and all scope checks. Partial requires one nonzero model passing the physical diagnostic gates and competitive with LCDM on all joint samples. CPL competition is separately reported for partial. No relabeling the nested zero-coupling limit as a detection. The nonzero representative may be the predeclared constrained profile at abs(beta) >= threshold. An obstruction applies to the specified experiment, not to all covariant dark-sector completions."
+}
