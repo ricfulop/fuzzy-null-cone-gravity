@@ -1,0 +1,112 @@
+{
+  "allowed_verdicts": [
+    "MASTER_HOLST_R3_R4_BRIDGE_VERIFIED",
+    "MASTER_HOLST_PARTIALLY_BRIDGED",
+    "MASTER_HOLST_OBSTRUCTED",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "baseline_commit": "8c06633efdd9e9850d80b80a9e7e0f14db56069e",
+  "baseline_pr": 139,
+  "c1a_n1_invariants": {
+    "B": 39,
+    "F": 168,
+    "N_D": 42,
+    "N_S": 15,
+    "N_V": 12,
+    "N_W": 84,
+    "SM48_W": 292,
+    "W": 411,
+    "gstar_UV": 186,
+    "supertrace_UV": -129
+  },
+  "canonical_gamma_values": {
+    "SU2": 0.27406739773282,
+    "U1": 0.23753295796592
+  },
+  "compute_policy": {
+    "max_paid_usd": 0,
+    "max_spark_launches": 0,
+    "max_vbm_writes": 0
+  },
+  "ewpo_lambda_bound_TeV": 15.0,
+  "figures": {
+    "font_family": "Arial",
+    "max_count": 3,
+    "max_raster_images_in_pdf": 0,
+    "min_count": 2,
+    "required_dpi": 300,
+    "required_formats": [
+      "pdf",
+      "png",
+      "svg"
+    ]
+  },
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "forbidden_byte_sequences": [
+    [47, 85, 115, 101, 114, 115, 47],
+    [47, 117, 115, 101, 114, 115, 47],
+    [47, 104, 111, 109, 101, 47],
+    [47, 112, 114, 105, 118, 97, 116, 101, 47, 116, 109, 112, 47],
+    [47, 118, 111, 108, 117, 109, 101, 115, 47],
+    [47, 109, 110, 116, 47],
+    [111, 114, 120]
+  ],
+  "lane": "exploratory/wave57_b5_master_holst_action_frg",
+  "lhc_lambda_aa_bound_TeV": 40.0,
+  "lhc_lambda_aa_reference_band_TeV": [
+    20.0,
+    40.0
+  ],
+  "lvk_events": [
+    "GW150914",
+    "GW190521",
+    "GW250114"
+  ],
+  "minimum_gigalean_pins": 3,
+  "minimum_lean_theorems": 24,
+  "minimum_tamper_kills": 15,
+  "mirror": "artifacts/wave57-b5-master-holst-action-frg-2026-12-10",
+  "pinned_baseline_inputs": {
+    "exploratory/ncqg_experimental_data_figures/data/06_horizons_and_page_invariants.json": "ee3a5b9ff5b219da326a1ea708b09aeaf5f66d5ead63259b8d102a6d17d49694",
+    "exploratory/unified_cavity_ii1/report.md": "1fe15f43270319ff0913b48beaf05e0de481ad98a0914990fb10afcf96710d8a",
+    "exploratory/wave19_audit_x19e_kerr_port_lehmann_response/inputs/prereg_19e_2baf373.json": "4e64df40c5680e8e5849ea3293fe2b76bcc931da05a6dddc473732b5460b9142",
+    "exploratory/wave51_unified_desert_cosmo_r5/results/toe_parameter_card.json": "9cdaca711e5b3efa2c69ce7fc0624f9fe29c5085aa3fd0b28ecd648ab35a127f",
+    "exploratory/wave53_b5_regulator_dictionary/results/pillar_b5b.json": "ecc359eeb37852f61f65c9a246519fd9289b2da243c01eee9149bcecc3fd796a"
+  },
+  "policy": {
+    "INVALID_FAIL_CLOSED": "Any schema, type, exact-Decimal, duplicate-key, undeclared-key, digest, custody, Lean, GigaLean, figure, or negative-value failure rejects immediately.",
+    "MASTER_HOLST_OBSTRUCTED": "Triggered if M1 symbolic bridge fails, if C1a-N1 destabilizes the Holst FRG flow in every coupled matter scheme, if minimal canonical gamma_0 violates LHC torsion bounds or natural gamma_eta1=1 violates LVK corner-stiffness bounds, or if R1..R4 scale separation is conflated.",
+    "MASTER_HOLST_PARTIALLY_BRIDGED": "Triggered if M1 symbolic Corner-to-Bulk Palatini-Holst + C1a-N1 bridge, LHC/LVK bounds, and R1..R4 separation all pass and at least one coupled C1a-N1 FRG scheme admits a UV fixed point, while the 1-loop FRG flow sends gamma_* to 0 or +-infinity, exhibits regulator-scheme or fermionic/nonminimal threshold breakdown, or cannot uniquely fix IR gamma_0 from UV dynamics alone.",
+    "MASTER_HOLST_R3_R4_BRIDGE_VERIFIED": "Triggered only if M1 symbolic bridge is exact, the 1-loop coupled FRG flow admits a scheme-robust finite nontrivial UV fixed point (g_*, lambda_*, gamma_*) with smooth connected flow linking Lambda_sp(411) to unique finite IR gamma_0 without scheme breakdown, LHC/LVK bounds pass, R1..R4 separation holds, and all Lean/GigaLean/tamper/figure gates pass."
+  },
+  "required_frg_schemes": [
+    "pure_gravity_litim_control",
+    "pure_gravity_exp_control",
+    "sm48_litim_type_ii",
+    "c1a_n1_litim_minimal",
+    "c1a_n1_exp_minimal",
+    "c1a_n1_litim_nonminimal",
+    "c1a_n1_exp_nonminimal",
+    "holst_daum_reuter_pure",
+    "holst_harst_reuter_b1_pure",
+    "holst_benedetti_speziale_fermion"
+  ],
+  "required_r_mass_dims": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 1,
+    "R4": 0
+  },
+  "required_r_slopes": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 1,
+    "R4": -2
+  },
+  "track": "W57-B5-MASTER-HOLST-ACTION-FRG"
+}
