@@ -245,8 +245,17 @@ def test_clean_tex_rebuild(tmp_path):
 
 def test_pinned_ancestry_and_scope():
     run("git", "merge-base", "--is-ancestor", BASE, "HEAD")
-    paths = run("git", "diff", "--name-only", BASE, "HEAD").splitlines()
-    assert all(path.startswith(ROOT.name + "/") for path in paths)
+    repo = ROOT.parent
+    prefix = ROOT.name + "/"
+    commits = run("git", "log", "--full-history", "--no-merges", "--format=%H",
+                  f"{BASE}..HEAD", "--", ROOT.name, cwd=repo).splitlines()
+    assert commits
+    for commit in commits:
+        paths = run("git", "diff-tree", "--no-commit-id", "--no-renames",
+                    "--name-only", "-r", commit, cwd=repo).splitlines()
+        assert paths and all(path.startswith(prefix) for path in paths)
+    assert not run("git", "status", "--porcelain", "--untracked-files=all",
+                   "--", ROOT.name, cwd=repo)
 
     forbidden = (
         "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
