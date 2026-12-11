@@ -1,0 +1,65 @@
+{
+  "audit_gate_scenarios": {
+    "actual_audit": "AMENDED",
+    "broken_audit_lean_fails_closed": "INVALID_FAIL_CLOSED",
+    "conflated_regulators_fail_closed": "INVALID_FAIL_CLOSED",
+    "hypothetical_clean_verified": "VERIFIED",
+    "if_F0_flipped": "REFUTED",
+    "if_F123_flipped": "REFUTED",
+    "if_F1_flipped": "REFUTED",
+    "if_F2_flipped": "REFUTED",
+    "if_F3_flipped": "REFUTED",
+    "observed_F0": "AMENDED",
+    "observed_F1": "AMENDED",
+    "observed_F123": "AMENDED",
+    "observed_F2": "AMENDED",
+    "observed_F3": "AMENDED"
+  },
+  "counterfactuals": {
+    "stress_diagnostic_counterfactuals": {
+      "S_codressed_angular_wall_with_d1": "EINSTEIN_DIAMOND_PARTIALLY_CLOSED",
+      "S_d1_false_and_codressed_wall": "EINSTEIN_DIAMOND_OBSTRUCTED",
+      "S_full_j17_codressed": "EINSTEIN_DIAMOND_PARTIALLY_CLOSED",
+      "S_regulator_conflation_leak": "EINSTEIN_DIAMOND_PARTIALLY_CLOSED"
+    },
+    "substituted_blocks": {
+      "boost_factorized": {
+        "entangled": 9.766811219050745e-07,
+        "excited": 1.3682722858242154e-06,
+        "low_spin": 2.5777062878911904e-07
+      },
+      "boost_shared": {
+        "adjoint_defect": 1.0500451862475693e-16,
+        "constraint_defect": 0.0,
+        "faithful": {
+          "entangled": 165384.67158627583,
+          "excited": 205959.07405080585,
+          "low_spin": 101337.88155279378
+        },
+        "hard_baseline": 101337.88155279387,
+        "nontrivial": true,
+        "scalar_floor": 1.0,
+        "slab_dimension": 480,
+        "tapered": {
+          "entangled": 165384.6715862755,
+          "excited": 205959.07405080536,
+          "low_spin": 101337.88155279377
+        }
+      },
+      "diamond": {
+        "exact_finite_variation": false,
+        "independent_regulators": true,
+        "local_derivation": true,
+        "microscopic_tidal_correction": false
+      }
+    },
+    "target_gate_counterfactuals": {
+      "F0": "EINSTEIN_DIAMOND_PARTIALLY_CLOSED",
+      "F1": "EINSTEIN_DIAMOND_PARTIALLY_CLOSED",
+      "F123": "EINSTEIN_DIAMOND_PARTIALLY_CLOSED",
+      "F2": "EINSTEIN_DIAMOND_PARTIALLY_CLOSED",
+      "F3": "EINSTEIN_DIAMOND_PARTIALLY_CLOSED"
+    }
+  },
+  "verdict": "AMENDED"
+}

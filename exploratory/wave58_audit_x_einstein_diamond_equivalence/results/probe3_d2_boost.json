@@ -1,0 +1,491 @@
+{
+  "benchmark_128_summary": {
+    "codressed": {
+      "entangled": {
+        "adjoint": 7.312636228620075e-17,
+        "boost_action": 19.642366970760214,
+        "max_mixed": 1.3094669251463534e-09,
+        "max_raw": 1.2858602676495337e-11,
+        "max_relation": 9.766811219050745e-07,
+        "removed": 0.0
+      },
+      "excited": {
+        "adjoint": 5.594315114139762e-17,
+        "boost_action": 19.234498626702155,
+        "max_mixed": 1.6156795199118371e-09,
+        "max_raw": 1.8014139192488304e-11,
+        "max_relation": 1.3682722858242154e-06,
+        "removed": 0.0
+      },
+      "low_spin": {
+        "adjoint": 7.312636228620075e-17,
+        "boost_action": 19.128448425113234,
+        "max_mixed": 9.665295698353484e-10,
+        "max_raw": 3.393707549915971e-12,
+        "max_relation": 2.5777062878911904e-07,
+        "removed": 0.0
+      }
+    },
+    "faithful": {
+      "entangled": {
+        "adjoint": 8.91992044961712e-17,
+        "boost_action": 19.642366970760214,
+        "max_mixed": 165384.67158627583,
+        "max_raw": 2.1773900744211154,
+        "max_relation": 165384.67158627583,
+        "removed": 0.0
+      },
+      "excited": {
+        "adjoint": 6.13071990641655e-17,
+        "boost_action": 19.234498626702155,
+        "max_mixed": 205959.07405080585,
+        "max_raw": 2.7115768303911083,
+        "max_relation": 205959.07405080585,
+        "removed": 0.0
+      },
+      "low_spin": {
+        "adjoint": 8.91992044961712e-17,
+        "boost_action": 19.128448425113234,
+        "max_mixed": 101337.88155279378,
+        "max_raw": 1.3341750196045756,
+        "max_relation": 101337.88155279378,
+        "removed": 0.0
+      }
+    },
+    "hard": {
+      "entangled": {
+        "adjoint": 1.0500451862475693e-16,
+        "boost_action": 19.642366970760218,
+        "max_mixed": 165384.67158627586,
+        "max_raw": 2.177390074421116,
+        "max_relation": 165384.67158627586,
+        "removed": 3.2431885003978436e-36
+      },
+      "excited": {
+        "adjoint": 6.304950258199329e-17,
+        "boost_action": 19.23449862670216,
+        "max_mixed": 205959.0740508059,
+        "max_raw": 2.711576830391109,
+        "max_relation": 205959.0740508059,
+        "removed": 6.486377000795687e-36
+      },
+      "low_spin": {
+        "adjoint": 1.0500451862475693e-16,
+        "boost_action": 19.12844842511324,
+        "max_mixed": 101337.88155279387,
+        "max_raw": 1.3341750196045767,
+        "max_relation": 101337.88155279387,
+        "removed": 0.0
+      }
+    },
+    "tapered": {
+      "entangled": {
+        "adjoint": 5.721958498152797e-17,
+        "boost_action": 19.642366970760214,
+        "max_mixed": 165384.6715862753,
+        "max_raw": 2.1773900744211114,
+        "max_relation": 165384.6715862755,
+        "removed": 0.0
+      },
+      "excited": {
+        "adjoint": 7.703422383034161e-17,
+        "boost_action": 19.234498626702155,
+        "max_mixed": 205959.07405080518,
+        "max_raw": 2.7115768303911016,
+        "max_relation": 205959.07405080536,
+        "removed": 0.0
+      },
+      "low_spin": {
+        "adjoint": 5.594315114139762e-17,
+        "boost_action": 19.128448425113234,
+        "max_mixed": 101337.88155279373,
+        "max_raw": 1.3341750196045754,
+        "max_relation": 101337.88155279377,
+        "removed": 0.0
+      }
+    }
+  },
+  "comparison_vs_pr150": {
+    "codressed_exc_naive_sinh_rel_diff": 0.0,
+    "faithful_low_spin_raw": 1.3341750196045756,
+    "fiber_constraint_match": true,
+    "matches_pr150_algebraically": true,
+    "max_all_benchmark_rel_diff_exact_series": 5.368686836359221e-05,
+    "max_shared_benchmark_rel_diff": 7.065440207202145e-16,
+    "per_entry": {
+      "codressed.entangled": {
+        "ours": 9.766811219050745e-07,
+        "pr150": 9.766286897691668e-07,
+        "rel_diff": 5.368686836359221e-05
+      },
+      "codressed.excited": {
+        "ours": 1.3682722858242154e-06,
+        "pr150": 1.368202967781023e-06,
+        "rel_diff": 5.066356733960491e-05
+      },
+      "codressed.low_spin": {
+        "ours": 2.5777062878911904e-07,
+        "pr150": 2.5776252093004417e-07,
+        "rel_diff": 3.1454763266654924e-05
+      },
+      "faithful.entangled": {
+        "ours": 165384.67158627583,
+        "pr150": 165384.67158627577,
+        "rel_diff": 3.519531789444125e-16
+      },
+      "faithful.excited": {
+        "ours": 205959.07405080585,
+        "pr150": 205959.074050806,
+        "rel_diff": 7.065440207202129e-16
+      },
+      "faithful.low_spin": {
+        "ours": 101337.88155279378,
+        "pr150": 101337.88155279377,
+        "rel_diff": 1.4359798138059333e-16
+      },
+      "hard.entangled": {
+        "ours": 165384.67158627586,
+        "pr150": 165384.6715862758,
+        "rel_diff": 3.519531789444124e-16
+      },
+      "hard.excited": {
+        "ours": 205959.0740508059,
+        "pr150": 205959.07405080588,
+        "rel_diff": 1.4130880414404264e-16
+      },
+      "hard.low_spin": {
+        "ours": 101337.88155279387,
+        "pr150": 101337.88155279387,
+        "rel_diff": 0.0
+      },
+      "tapered.entangled": {
+        "ours": 165384.6715862755,
+        "pr150": 165384.67158627545,
+        "rel_diff": 3.5195317894441314e-16
+      },
+      "tapered.excited": {
+        "ours": 205959.07405080536,
+        "pr150": 205959.0740508055,
+        "rel_diff": 7.065440207202145e-16
+      },
+      "tapered.low_spin": {
+        "ours": 101337.88155279377,
+        "pr150": 101337.88155279377,
+        "rel_diff": 0.0
+      }
+    },
+    "scalar_floor_diff": 0.0,
+    "slab_dim_match": true,
+    "stress_max_rel_diff": 0.0,
+    "stress_min_rel_diff": 0.0
+  },
+  "page_wootters_fiber": {
+    "slice_6": {
+      "constraint_commutator": 0.0,
+      "hermiticity_error": 0.0,
+      "intertwiner_error": 0.0,
+      "physical_dim": 6
+    },
+    "slice_8": {
+      "constraint_commutator": 0.0,
+      "hermiticity_error": 0.0,
+      "intertwiner_error": 0.0,
+      "physical_dim": 8
+    }
+  },
+  "scalar_floor_control": {
+    "adjoint_residual": 0.0,
+    "block_dim": 6,
+    "operator_norm": 1.0,
+    "scalar_floor": 1.0,
+    "trace_positivity_witness": {
+      "hermitian_so31_impossible": true,
+      "tr_Kx2": 3.1999999999999993,
+      "tr_KxKy_Lz_imag": 3.2,
+      "tr_Lz2": 5.5
+    }
+  },
+  "slab": {
+    "dimension": 480,
+    "gauss_violations": 0,
+    "hamiltonian_gap": 1.1662778597289662,
+    "stress_max": 8.788626737872223,
+    "stress_min": -5.621073513994694,
+    "stress_norm": 8.788626737872223,
+    "stress_quartiles": [
+      -5.621073513994694,
+      1.8143557979996503,
+      4.418201352528186,
+      8.788626737872223
+    ]
+  },
+  "stress_a_explicit_signed_q": {
+    "bb_xy_projected_q_nonneg_shape4_j4": 1046348.1424043792,
+    "bb_xy_projected_q_nonneg_shape4_j6": 2525974.342465418,
+    "bb_xy_signed_unprojected_shape4_j4": 1.3515237269780924e-06,
+    "bb_xy_signed_unprojected_shape4_j6": 536577.0552990914,
+    "explicit_mixed_commutator_exc28_norm": 1.3790572926241456e-09,
+    "hermiticity_codressed_obs_only": 1.889215015009786e-15,
+    "hermiticity_codressed_total": 1.818360945611186e-15,
+    "negative_q_probability_exc28_j4": 1.1404025148264734e-15,
+    "negative_q_probability_lowr_shape4_j4": 0.4454446380996381,
+    "negative_q_probability_lowr_shape4_j6": 0.9574757682144316,
+    "observable_identity_rel_diff_exc28_j4": 0.09822528160649319,
+    "observable_identity_rel_diff_j6_28": 0.23092778198715533,
+    "q_deformed_truncation_audit": {
+      "abs_diff_excited": 1.1736992922082128e-07,
+      "abs_diff_low_spin": 4.1872481869353844e-08,
+      "area_sweep_sinh_and_truncation": [
+        {
+          "A": 524288,
+          "codressed_exc_exact_series_full_j17": 2.3532730624694393e-05,
+          "codressed_exc_exact_series_trunc": 2.1634414374618816e-05,
+          "codressed_exc_naive_sinh_trunc": 2.1634408599006057e-05,
+          "h": 2.396808408677383e-05,
+          "sinh_float64_rel_err": 1.0131366242028104e-06,
+          "truncation_understatement_rel": 0.08066706241406396
+        },
+        {
+          "A": 2097152,
+          "codressed_exc_exact_series_full_j17": 5.887845458471855e-06,
+          "codressed_exc_exact_series_trunc": 5.41365033870539e-06,
+          "codressed_exc_naive_sinh_trunc": 5.413652544478033e-06,
+          "h": 5.992089594670493e-06,
+          "sinh_float64_rel_err": 1.4624487713413054e-05,
+          "truncation_understatement_rel": 0.08053796980764145
+        },
+        {
+          "A": 8388608,
+          "codressed_exc_exact_series_full_j17": 1.4856422150450367e-06,
+          "codressed_exc_exact_series_trunc": 1.3682722858242154e-06,
+          "codressed_exc_naive_sinh_trunc": 1.368202967781023e-06,
+          "h": 1.4980266845399972e-06,
+          "sinh_float64_rel_err": 0.000242976396768029,
+          "truncation_understatement_rel": 0.07900282317789634
+        },
+        {
+          "A": 33554432,
+          "codressed_exc_exact_series_full_j17": 5.908029685463014e-07,
+          "codressed_exc_exact_series_trunc": 5.727907467103245e-07,
+          "codressed_exc_naive_sinh_trunc": 5.727704024435089e-07,
+          "h": 3.745069390029806e-07,
+          "sinh_float64_rel_err": 0.0026191229326514654,
+          "truncation_understatement_rel": 0.030487696905614422
+        },
+        {
+          "A": 134217728,
+          "codressed_exc_exact_series_full_j17": 1.4112014092764557e-06,
+          "codressed_exc_exact_series_trunc": 1.410731495473454e-06,
+          "codressed_exc_naive_sinh_trunc": 1.4101764339895048e-06,
+          "h": 9.362675149250895e-08,
+          "sinh_float64_rel_err": 0.08810923851312026,
+          "truncation_understatement_rel": 0.0003329884734473331
+        }
+      ],
+      "full_j17_codressed_excited": 1.4856422150450367e-06,
+      "full_j17_codressed_low_spin": 2.996431106584729e-07,
+      "max_dropped_K_entry_delta_omega_gt_2": 2.7794822661712298e-11,
+      "trunc_j6_codressed_excited": 1.3682722858242154e-06,
+      "trunc_j6_codressed_low_spin": 2.5777062878911904e-07
+    },
+    "signed_q_min": -8,
+    "signed_q_rank": 92160,
+    "so3_closure_error": 2.5222486909355497e-15
+  },
+  "stress_b_cutoffs_and_opnorm": {
+    "full_opnorm_K_secants": [
+      1.9622318155603584,
+      1.9979563102091462,
+      2.0071858436936028
+    ],
+    "full_opnorm_grows_monotonically_with_K": true,
+    "k_sweep": [
+      {
+        "A": 8388608,
+        "K": 64,
+        "benchmark_max_relations": {
+          "codressed": {
+            "entangled": 426.347498538456,
+            "excited": 383.02774592546245,
+            "low_spin": 383.027745925452
+          },
+          "faithful": {
+            "entangled": 165385.22418550856,
+            "excited": 205959.43380756714,
+            "low_spin": 101338.60845554058
+          },
+          "hard": {
+            "entangled": 165385.31935406756,
+            "excited": 205959.47825294462,
+            "low_spin": 101338.60640487912
+          },
+          "tapered": {
+            "entangled": 172677.83947761627,
+            "excited": 213522.50756582475,
+            "low_spin": 103006.30139669443
+          }
+        },
+        "full_operator_norm": {
+          "codressed_full_opnorm_norm": 525044875.94184285,
+          "codressed_full_opnorm_raw": 6912.536032125866,
+          "geom_defect_opnorm_raw": 155.90828924824615,
+          "lanczos_rel_eigen_residual": 9.931250815724046e-12,
+          "obs_defect_opnorm_norm": 513202789.6212499,
+          "obs_defect_opnorm_raw": 6756.627742877633
+        },
+        "normalization": 1.3165609929486371e-05,
+        "stress_codressed_max_relations": {
+          "angular_wall_l3_shape28": 31753262.784462325,
+          "entangled_4branch_stress_spectrum": 16093880.65258917,
+          "high_energy_shape112_j4": 57961185.66928298,
+          "high_energy_shape64_j4": 8601335.251027515,
+          "high_spin_j8_omega12_shape28": 383.0277459255088,
+          "radial_ceiling_r_K_minus_2": 78850236.84818885
+        }
+      },
+      {
+        "A": 8388608,
+        "K": 128,
+        "benchmark_max_relations": {
+          "codressed": {
+            "entangled": 9.766811219050745e-07,
+            "excited": 1.3682722858242154e-06,
+            "low_spin": 2.5777062878911904e-07
+          },
+          "faithful": {
+            "entangled": 165384.67158627583,
+            "excited": 205959.07405080585,
+            "low_spin": 101337.88155279378
+          },
+          "hard": {
+            "entangled": 165384.67158627586,
+            "excited": 205959.0740508059,
+            "low_spin": 101337.88155279387
+          },
+          "tapered": {
+            "entangled": 165384.6715862755,
+            "excited": 205959.07405080536,
+            "low_spin": 101337.88155279377
+          }
+        },
+        "full_operator_norm": {
+          "codressed_full_opnorm_norm": 2045912516.8994086,
+          "codressed_full_opnorm_raw": 26935.686147351305,
+          "geom_defect_opnorm_raw": 155.90828924824615,
+          "lanczos_rel_eigen_residual": 8.031597150404956e-12,
+          "obs_defect_opnorm_norm": 2034070430.5788145,
+          "obs_defect_opnorm_raw": 26779.777858103058
+        },
+        "normalization": 1.3165609929486371e-05,
+        "stress_codressed_max_relations": {
+          "angular_wall_l3_shape28": 31753262.75919571,
+          "entangled_4branch_stress_spectrum": 15878681.62774409,
+          "high_energy_shape112_j4": 1246421.4971937416,
+          "high_energy_shape64_j4": 0.8089950328420492,
+          "high_spin_j8_omega12_shape28": 6.4468407130690514e-06,
+          "radial_ceiling_r_K_minus_2": 316735832.6881044
+        }
+      },
+      {
+        "A": 8388608,
+        "K": 192,
+        "benchmark_max_relations": {
+          "codressed": {
+            "entangled": 9.953683990508985e-07,
+            "excited": 1.35387700703036e-06,
+            "low_spin": 2.6653970277835703e-07
+          },
+          "faithful": {
+            "entangled": 165384.67158627597,
+            "excited": 205959.07405080495,
+            "low_spin": 101337.88155279313
+          },
+          "hard": {
+            "entangled": 165384.6715862759,
+            "excited": 205959.07405080495,
+            "low_spin": 101337.88155279325
+          },
+          "tapered": {
+            "entangled": 165384.67158627597,
+            "excited": 205959.07405080495,
+            "low_spin": 101337.88155279313
+          }
+        },
+        "full_operator_norm": {
+          "codressed_full_opnorm_norm": 4599490239.323397,
+          "codressed_full_opnorm_raw": 60555.09436541175,
+          "geom_defect_opnorm_raw": 155.90828924824615,
+          "lanczos_rel_eigen_residual": 3.974359979039169e-13,
+          "obs_defect_opnorm_norm": 4587648153.002802,
+          "obs_defect_opnorm_raw": 60399.1860761635
+        },
+        "normalization": 1.3165609929486371e-05,
+        "stress_codressed_max_relations": {
+          "angular_wall_l3_shape28": 31753262.75919573,
+          "entangled_4branch_stress_spectrum": 15878681.627744101,
+          "high_energy_shape112_j4": 0.10965880730089127,
+          "high_energy_shape64_j4": 1.3680707407156613e-06,
+          "high_spin_j8_omega12_shape28": 6.428816400958905e-06,
+          "radial_ceiling_r_K_minus_2": 713749849.0517828
+        }
+      },
+      {
+        "A": 8388608,
+        "K": 256,
+        "benchmark_max_relations": {
+          "codressed": {
+            "entangled": 9.991121089586594e-07,
+            "excited": 1.328274711654062e-06,
+            "low_spin": 2.8663395644759786e-07
+          },
+          "faithful": {
+            "entangled": 165384.6715862753,
+            "excited": 205959.0740508046,
+            "low_spin": 101337.881552793
+          },
+          "hard": {
+            "entangled": 165384.6715862754,
+            "excited": 205959.0740508048,
+            "low_spin": 101337.88155279311
+          },
+          "tapered": {
+            "entangled": 165384.6715862753,
+            "excited": 205959.0740508046,
+            "low_spin": 101337.881552793
+          }
+        },
+        "full_operator_norm": {
+          "codressed_full_opnorm_norm": 8193792563.329224,
+          "codressed_full_opnorm_raw": 107876.27673191881,
+          "geom_defect_opnorm_raw": 155.90828924824615,
+          "lanczos_rel_eigen_residual": 2.4019801276197425e-11,
+          "obs_defect_opnorm_norm": 8181950477.008642,
+          "obs_defect_opnorm_raw": 107720.36844267073
+        },
+        "normalization": 1.3165609929486371e-05,
+        "stress_codressed_max_relations": {
+          "angular_wall_l3_shape28": 31753262.759195648,
+          "entangled_4branch_stress_spectrum": 15878681.627744067,
+          "high_energy_shape112_j4": 1.503088320198644e-06,
+          "high_energy_shape64_j4": 1.4463296417518329e-06,
+          "high_spin_j8_omega12_shape28": 6.396055225261879e-06,
+          "radial_ceiling_r_K_minus_2": 1269904062.8160162
+        }
+      }
+    ]
+  },
+  "stress_c_paper6_verdict": {
+    "evades_paper6": false,
+    "fails_on_4branch_entangled_at_all_K": true,
+    "fails_on_angular_wall_l3_at_all_K": true,
+    "fails_on_radial_ceiling_at_all_K": true,
+    "fixed_axis_scalar_floor_intact": true,
+    "full_operator_norm_grows_with_K": true,
+    "hermitian_trace_positivity_no_go_intact": true,
+    "k128_angular_wall_l3": 31753262.75919571,
+    "k128_entangled_4branch": 15878681.62774409,
+    "k128_high_energy_shape112": 1246421.4971937416,
+    "shifts_defect_to_redefined_observer_and_negative_q": true,
+    "summary": "Co-dressing does not evade Paper VI. On Im(V) it is unitarily equivalent to the factorized independent-clock model, eliminating the mixed commutator only by replacing the observer boost K_obs(q) with an omega-dependent operator K_obs(q + omega) whose domain spills into negative q < 0; projecting back to q >= 0 restores O(10^6) defects. Even on the full signed-q image, closure < 1e-5 holds only for low-energy interior states: high-energy radial states, the l=3 angular wall, 4-branch stress-entangled states, and the exact full operator norm (growing monotonically across K in {64, 128, 192, 256}) all violate Lorentz closure by 10 to 15 orders of magnitude, and the 1.000000 fixed-axis scalar floor and finite-dimensional Hermitian trace obstruction remain completely intact."
+  }
+}
