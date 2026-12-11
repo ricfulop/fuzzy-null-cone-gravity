@@ -1,0 +1,109 @@
+{
+  "allowed_verdicts": [
+    "EINSTEIN_1LOOP_CAUSAL_UV_VERIFIED",
+    "EINSTEIN_1LOOP_PARTIALLY_CLOSED",
+    "EINSTEIN_1LOOP_CAUSALITY_OBSTRUCTED",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "baseline_commit": "2e6ebd772c36f6f740da8f6e2afa4dcfa628f4d3",
+  "baseline_pr": 146,
+  "compute_policy": {
+    "max_paid_usd": 0,
+    "max_spark_launches": 0,
+    "max_vbm_writes": 0
+  },
+  "figures": {
+    "font_family": "Arial",
+    "max_count": 2,
+    "max_raster_images_in_pdf": 0,
+    "min_count": 2,
+    "required_dpi": 300,
+    "required_formats": [
+      "pdf",
+      "png",
+      "svg"
+    ]
+  },
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "forbidden_byte_sequences": [
+    [47, 85, 115, 101, 114, 115, 47],
+    [47, 117, 115, 101, 114, 115, 47],
+    [47, 104, 111, 109, 101, 47],
+    [47, 112, 114, 105, 118, 97, 116, 101, 47, 116, 109, 112, 47],
+    [47, 112, 114, 105, 118, 97, 116, 101, 47, 118, 97, 114, 47],
+    [47, 118, 111, 108, 117, 109, 101, 115, 47],
+    [47, 109, 110, 116, 47],
+    [111, 114, 120]
+  ],
+  "lane": "exploratory/wave58_einstein_lightbending_1loop_dispersion",
+  "minimum_gigalean_pins": 3,
+  "minimum_lean_theorems": 24,
+  "minimum_tamper_kills": 20,
+  "mirror": "artifacts/wave58-einstein-lightbending-1loop-dispersion-2026-12-10",
+  "pinned_baseline_inputs": {
+    "exploratory/wave49_cinf_eikonal_3pm_bridge/cinf_kernel.py": "f42725fe69fe00666d6e1bb5f9c5d187f1ecf30e97aa8b49f514b8f188beaa1a",
+    "exploratory/wave56_audit_x_b3_1loop_crossed_inelastic/indep_physics.py": "538e54db9a28d1894c4259641a29b0d82980ead94a0899cc5042813739f04148",
+    "exploratory/wave56_audit_x_b3_1loop_crossed_inelastic/results/probe2.json": "c19315f8c83e7cdd9ab8ff2cac799a53dc31f523155f687d128954df1b55b05a",
+    "exploratory/wave56_audit_x_b3_1loop_crossed_inelastic/results/probe3.json": "39da1f82be3ebe4c74813aa21dcffaf0351b710f62b6b35eb5993dc451823e8a",
+    "exploratory/wave56_b3_1loop_crossed_inelastic_cuts/kernel.py": "e472d929c9c8cf7810915a50057d8e71de835a327ff3592bc865ee32c0025f48",
+    "exploratory/wave56_b3_1loop_crossed_inelastic_cuts/results/blocks.csv": "34729cab5c5b7f0199c7a5f9656bed173fd054e110cc4e255d5fe0a3d013e8e1",
+    "exploratory/wave56_b3_1loop_crossed_inelastic_cuts/results/cut_controls.json": "a8673ca35eb09b2556b099b024607d3a809a3660f5896f9af2f39750c31f8ff9"
+  },
+  "policy": {
+    "EINSTEIN_1LOOP_CAUSALITY_OBSTRUCTED": "Triggered if L1 sinpi(eg) kernel fix or ordered crossed mixed-species KLT identities fail, if Einstein 1PM/2PM/Shapiro IR benchmarks fail, if the IR-subtracted heavy Friedrichs-Regge dispersion fails to converge on 0 < -t < 2 M^2, if physical gauge-invariant projected elastic (P_el Q P_el) or one-sided causal (W S) EWS observables violate Einstein causality (Delta t < 0) or unitarity (||S_el|| > 1), if R1..R4 non-conflation fails, or if open boundary items are untracked.",
+    "EINSTEIN_1LOOP_CAUSAL_UV_VERIFIED": "Triggered only if L1, L2, and L3 all pass with zero obstructions AND both the subtraction constant c_2(t) and the massless two-graviton non-factorized box-vs-triangle remainder are uniquely determined from first principles.",
+    "EINSTEIN_1LOOP_PARTIALLY_CLOSED": "Triggered if L1 (sinpi(eg)-fixed kernel + ordered crossed mixed-species KLT Born amplitudes), L2 (Einstein 1PM/2PM/Shapiro IR benchmarks + converged IR-subtracted heavy Friedrichs-Regge s+u dispersion on 0 < -t < 2 M^2 + causal unitary P_el Q P_el and W S EWS observables contrasted with unphysical W S W^dag), and L3 (R1..R4 separation, >=24 zero-axiom Lean 4.36.0 theorems + live mutations, read-only GigaLean pins, 2 Arial vector figures, honest boundary ledger) all pass while c_2(t) and/or the massless two-graviton non-factorized box-vs-triangle remainder remain explicitly open.",
+    "INVALID_FAIL_CLOSED": "Any schema, type-strictness, exact-Decimal, duplicate-key, undeclared-key, digest, custody, Lean, GigaLean, figure, tamper-count, compute-budget, or flag-vs-metric inconsistency rejects immediately."
+  },
+  "required_r_mass_dims": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 1,
+    "R4": 0
+  },
+  "required_r_slopes": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 1,
+    "R4": -2
+  },
+  "schema_version": 1,
+  "tolerances": {
+    "bare_v_sym_tol": 1e-13,
+    "cassini_vlbi_sigma_max": 2.0,
+    "compact_disp_rel_tol": 1e-12,
+    "ews_artifact_min_eig_max": -1.0,
+    "ews_delay_floor": -1e-10,
+    "ews_delta_sq_tol": 1e-13,
+    "ews_elastic_norm_max": 1.000000001,
+    "ews_shift_floor": -1e-10,
+    "ews_unitarity_tol": 1e-12,
+    "forward_buggy_min": 1e-6,
+    "forward_fixed_max": 1e-8,
+    "gamma_reflection_tol": 1e-12,
+    "heavy_regge_quad_drift_max": 1e-5,
+    "heavy_regge_slope_q2_0p25_max": 1.8,
+    "heavy_regge_slope_strip_max": 2.0,
+    "hh_pp_2j0_buggy_err_min": 1.0,
+    "hh_pp_2j0_deficit_target": -238671.85392503,
+    "hh_pp_2j0_deficit_tol": 1e-4,
+    "hh_pp_2j0_fixed_err_max": 1e-6,
+    "hg_pp_2j2_deficit_target": -238667.081418617,
+    "hg_pp_2j2_deficit_tol": 1e-4,
+    "klt_identity_tol": 1e-13,
+    "shapiro_cassini_min_us": 100.0,
+    "theta_1pm_equiv_tol": 1e-13,
+    "theta_1pm_solar_target_arcsec": 1.7512,
+    "theta_1pm_solar_tol_arcsec": 0.002,
+    "theta_2pm_coeff_target": 11.780972450961723,
+    "theta_2pm_fourier_tol": 1e-10,
+    "theta_2pm_geodesic_tol": 1e-12,
+    "uv_suppression_solar_max": 1e-50
+  },
+  "track": "W58-EINSTEIN-LIGHTBENDING-1LOOP-DISPERSION"
+}
