@@ -1,0 +1,555 @@
+{
+  "audit_lean_module": {
+    "axiom_output": [
+      "'Wave58AuditX.bianchi_unimodular_shift_identity' does not depend on any axioms",
+      "'Wave58AuditX.codressed_observer_differs_when_omega_pos' does not depend on any axioms",
+      "'Wave58AuditX.discrete_su2_centered_midpoint' does not depend on any axioms",
+      "'Wave58AuditX.entangled_four_branch_bound' does not depend on any axioms",
+      "'Wave58AuditX.finite_trace_commutator_vanishes' does not depend on any axioms",
+      "'Wave58AuditX.fixed_v4_bianchi1_aniso_coeff' does not depend on any axioms",
+      "'Wave58AuditX.fixed_v4_desitter_coeff' does not depend on any axioms",
+      "'Wave58AuditX.fixed_v4_einstein_static_coeff' does not depend on any axioms",
+      "'Wave58AuditX.gate_regulator_conjunction_strict' does not depend on any axioms",
+      "'Wave58AuditX.hermitian_so31_trace_positivity_contradiction' does not depend on any axioms",
+      "'Wave58AuditX.mixed_commutator_zero_for_product_lifts' does not depend on any axioms",
+      "'Wave58AuditX.negative_q_domain_unavoidable' does not depend on any axioms",
+      "'Wave58AuditX.nonneg_q_projection_drops_low_r' does not depend on any axioms",
+      "'Wave58AuditX.paper6_scalar_floor_strict_positive' does not depend on any axioms",
+      "'Wave58AuditX.pw_lift_preserves_commuting_pair' does not depend on any axioms",
+      "'Wave58AuditX.pw_lift_preserves_composition' does not depend on any axioms",
+      "'Wave58AuditX.regulator_kcav_kih_distinct_scale' does not depend on any axioms",
+      "'Wave58AuditX.rnc_waist_ruu_exact_cancellation' does not depend on any axioms",
+      "'Wave58AuditX.signed_add_compat' does not depend on any axioms",
+      "'Wave58AuditX.signed_balance_symm' does not depend on any axioms",
+      "'Wave58AuditX.signed_balance_trans' does not depend on any axioms",
+      "'Wave58AuditX.signed_q_isometry_injective' does not depend on any axioms",
+      "'Wave58AuditX.signed_q_shift_conserves_r' does not depend on any axioms",
+      "'Wave58AuditX.signed_scale_compat' does not depend on any axioms",
+      "'Wave58AuditX.weyl_quadratic_positive_strict' does not depend on any axioms",
+      "'Wave58AuditX.weyl_traceless_spherical_avg_zero' does not depend on any axioms"
+    ],
+    "axioms": 0,
+    "file": "Wave58AuditX.lean",
+    "ground_decide": 0,
+    "imports": 0,
+    "killed": 26,
+    "mutations": 26,
+    "records": [
+      {
+        "error_line": 39,
+        "killed": true,
+        "replace": "eqS b a",
+        "theorem": "signed_balance_symm",
+        "with": "eqS b b -> a = b"
+      },
+      {
+        "error_line": 50,
+        "killed": true,
+        "replace": "eqS a c",
+        "theorem": "signed_balance_trans",
+        "with": "eqS a b -> a = c"
+      },
+      {
+        "error_line": 55,
+        "killed": true,
+        "replace": "eqS (addS a b) (addS a' b')",
+        "theorem": "signed_add_compat",
+        "with": "eqS (addS a b) (addS a' a')"
+      },
+      {
+        "error_line": 60,
+        "killed": true,
+        "replace": "eqS (scaleS k a) (scaleS k b)",
+        "theorem": "signed_scale_compat",
+        "with": "eqS (scaleS k a) (scaleS (k + 1) b)"
+      },
+      {
+        "error_line": 65,
+        "killed": true,
+        "replace": "eqS (ruu, r + ruu) (0, r)",
+        "theorem": "rnc_waist_ruu_exact_cancellation",
+        "with": "eqS (ruu, r + ruu) (ruu, r)"
+      },
+      {
+        "error_line": 68,
+        "killed": true,
+        "replace": "3 * (4 * k)",
+        "theorem": "fixed_v4_einstein_static_coeff",
+        "with": "3 * (5 * k)"
+      },
+      {
+        "error_line": 72,
+        "killed": true,
+        "replace": "(0, 15 * k)",
+        "theorem": "fixed_v4_desitter_coeff",
+        "with": "(0, 14 * k)"
+      },
+      {
+        "error_line": 80,
+        "killed": true,
+        "replace": "(k, 0)",
+        "theorem": "fixed_v4_bianchi1_aniso_coeff",
+        "with": "(2 * k, 0)"
+      },
+      {
+        "error_line": 84,
+        "killed": true,
+        "replace": "(base, 0)",
+        "theorem": "weyl_traceless_spherical_avg_zero",
+        "with": "(base + 1, 0)"
+      },
+      {
+        "error_line": 90,
+        "killed": true,
+        "replace": "0 < e",
+        "theorem": "weyl_quadratic_positive_strict",
+        "with": "0 \u2264 e"
+      },
+      {
+        "error_line": 94,
+        "killed": true,
+        "replace": "(t + 8 * c)",
+        "theorem": "bianchi_unimodular_shift_identity",
+        "with": "(t + 6 * c)"
+      },
+      {
+        "error_line": 98,
+        "killed": true,
+        "replace": "2 * ((k + 2) * step)",
+        "theorem": "discrete_su2_centered_midpoint",
+        "with": "2 * ((k + 1) * step)"
+      },
+      {
+        "error_line": 106,
+        "killed": true,
+        "replace": "0 < k",
+        "theorem": "regulator_kcav_kih_distinct_scale",
+        "with": "0 \u2264 k"
+      },
+      {
+        "error_line": 112,
+        "killed": true,
+        "replace": "u (a (b x))",
+        "theorem": "pw_lift_preserves_composition",
+        "with": "u (b (a x))"
+      },
+      {
+        "error_line": 117,
+        "killed": true,
+        "replace": "a (b z) = b (a z)",
+        "theorem": "pw_lift_preserves_commuting_pair",
+        "with": "a (b z) = a (b z)"
+      },
+      {
+        "error_line": 123,
+        "killed": true,
+        "replace": "r1 = r2",
+        "theorem": "signed_q_isometry_injective",
+        "with": "r1 = omega"
+      },
+      {
+        "error_line": 126,
+        "killed": true,
+        "replace": "s + omega",
+        "theorem": "signed_q_shift_conserves_r",
+        "with": "s + d"
+      },
+      {
+        "error_line": 131,
+        "killed": true,
+        "replace": "0 < omega",
+        "theorem": "codressed_observer_differs_when_omega_pos",
+        "with": "0 \u2264 omega"
+      },
+      {
+        "error_line": 137,
+        "killed": true,
+        "replace": "q + omega \u2260 r",
+        "theorem": "negative_q_domain_unavoidable",
+        "with": "q + omega = r"
+      },
+      {
+        "error_line": 144,
+        "killed": true,
+        "replace": "0 < omega",
+        "theorem": "nonneg_q_projection_drops_low_r",
+        "with": "0 \u2264 omega"
+      },
+      {
+        "error_line": 151,
+        "killed": true,
+        "replace": "Prod.map id o (vinv (v (Prod.map g id (vinv (v p)))))",
+        "theorem": "mixed_commutator_zero_for_product_lifts",
+        "with": "Prod.map g id (vinv (v p))"
+      },
+      {
+        "error_line": 156,
+        "killed": true,
+        "replace": "(dim * scale, 0)",
+        "theorem": "finite_trace_commutator_vanishes",
+        "with": "(scale, 0)"
+      },
+      {
+        "error_line": 162,
+        "killed": true,
+        "replace": "0 < scale",
+        "theorem": "paper6_scalar_floor_strict_positive",
+        "with": "0 \u2264 scale"
+      },
+      {
+        "error_line": 167,
+        "killed": true,
+        "replace": "trLz2 + trKx2 \u2260 0",
+        "theorem": "hermitian_so31_trace_positivity_contradiction",
+        "with": "trLz2 + trKx2 = 0"
+      },
+      {
+        "error_line": 181,
+        "killed": true,
+        "replace": "\u2264 4 * bound",
+        "theorem": "entangled_four_branch_bound",
+        "with": "< 4 * bound"
+      },
+      {
+        "error_line": 185,
+        "killed": true,
+        "replace": "= false",
+        "theorem": "gate_regulator_conjunction_strict",
+        "with": "= true"
+      }
+    ],
+    "sorries": 0,
+    "source_sha256": "debfcb2029afd18b7ecbb989732b84797445889f450749db36e477d3da477e6c",
+    "theorems": 26,
+    "version": "4.36.0",
+    "warnings": 0
+  },
+  "lean_version_string": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "live_gigalean_pins": {
+    "gets": 4,
+    "method": "HTTPS GET",
+    "records": [
+      {
+        "archived_head": "75b21373e4186e9ba004fcd09d7dc6b23001565c",
+        "archived_sha256": "b5d1018ae233b1a6fa0d81a41e1018ab5ea40d081008c66555a5dffc2e1ce52d",
+        "axioms": 0,
+        "declaration_count": 50,
+        "declarations_sha256": "b5d1018ae233b1a6fa0d81a41e1018ab5ea40d081008c66555a5dffc2e1ce52d",
+        "http_status": 200,
+        "live_head": "75b21373e4186e9ba004fcd09d7dc6b23001565c",
+        "method": "HTTPS GET",
+        "path": "Physlib/Relativity/LorentzGroup/Basic.lean",
+        "read_only_url": "https://github.com/leanprover-community/physlib/blob/75b21373e4186e9ba004fcd09d7dc6b23001565c/Physlib/Relativity/LorentzGroup/Basic.lean",
+        "repo": "leanprover-community/physlib",
+        "sorries": 0,
+        "verified": true
+      },
+      {
+        "archived_head": "75b21373e4186e9ba004fcd09d7dc6b23001565c",
+        "archived_sha256": "2c81d61b1139b2d72d66f30e2764aebbcd3f2621c1532a9e8f46546af6518bdb",
+        "axioms": 0,
+        "declaration_count": 8,
+        "declarations_sha256": "2c81d61b1139b2d72d66f30e2764aebbcd3f2621c1532a9e8f46546af6518bdb",
+        "http_status": 200,
+        "live_head": "75b21373e4186e9ba004fcd09d7dc6b23001565c",
+        "method": "HTTPS GET",
+        "path": "Physlib/Relativity/LorentzGroup/Rotations.lean",
+        "read_only_url": "https://github.com/leanprover-community/physlib/blob/75b21373e4186e9ba004fcd09d7dc6b23001565c/Physlib/Relativity/LorentzGroup/Rotations.lean",
+        "repo": "leanprover-community/physlib",
+        "sorries": 0,
+        "verified": true
+      },
+      {
+        "archived_head": "75b21373e4186e9ba004fcd09d7dc6b23001565c",
+        "archived_sha256": "bebef30cba189521edf090b34d63aa1138bbb79654986fa02cd3d5aed3220531",
+        "axioms": 0,
+        "declaration_count": 12,
+        "declarations_sha256": "bebef30cba189521edf090b34d63aa1138bbb79654986fa02cd3d5aed3220531",
+        "http_status": 200,
+        "live_head": "75b21373e4186e9ba004fcd09d7dc6b23001565c",
+        "method": "HTTPS GET",
+        "path": "Physlib/QuantumMechanics/Operators/EssentiallySelfAdjoint.lean",
+        "read_only_url": "https://github.com/leanprover-community/physlib/blob/75b21373e4186e9ba004fcd09d7dc6b23001565c/Physlib/QuantumMechanics/Operators/EssentiallySelfAdjoint.lean",
+        "repo": "leanprover-community/physlib",
+        "sorries": 0,
+        "verified": true
+      },
+      {
+        "archived_head": "fd6b18ab4dabd8983d8c8e1adfd7fe974cef65e1",
+        "archived_sha256": "04637df82cbe1a14f484c451d4febb61a255ab0fb2ae84811f2312ce19ae459b",
+        "axioms": 0,
+        "declaration_count": 41,
+        "declarations_sha256": "04637df82cbe1a14f484c451d4febb61a255ab0fb2ae84811f2312ce19ae459b",
+        "http_status": 200,
+        "live_head": "fd6b18ab4dabd8983d8c8e1adfd7fe974cef65e1",
+        "method": "HTTPS GET",
+        "path": "TauCeti/Analysis/Matrix/SpectralMeasure/Basic.lean",
+        "read_only_url": "https://github.com/TauCetiProject/TauCeti/blob/fd6b18ab4dabd8983d8c8e1adfd7fe974cef65e1/TauCeti/Analysis/Matrix/SpectralMeasure/Basic.lean",
+        "repo": "TauCetiProject/TauCeti",
+        "sorries": 0,
+        "verified": true
+      }
+    ],
+    "total_declarations": 111,
+    "vbm_writes": 0,
+    "verified": 4
+  },
+  "pr150_claimed_mutations": 5,
+  "target_lean_30_of_30": {
+    "axiom_output": [
+      "'Wave58.bianchi_trace_cancel' does not depend on any axioms",
+      "'Wave58.cap_excludes_observer_transition' does not depend on any axioms",
+      "'Wave58.cap_geometry_invariant' does not depend on any axioms",
+      "'Wave58.cap_preserves_earlier_sample' does not depend on any axioms",
+      "'Wave58.clock_shift_adjoint' does not depend on any axioms",
+      "'Wave58.clock_shift_balance' does not depend on any axioms",
+      "'Wave58.clock_shift_composition' does not depend on any axioms",
+      "'Wave58.clock_shift_unique' does not depend on any axioms",
+      "'Wave58.codressed_observer_step' does not depend on any axioms",
+      "'Wave58.constrained_fiber_spectator' does not depend on any axioms",
+      "'Wave58.cosmological_shift_balance' does not depend on any axioms",
+      "'Wave58.entangled_two_branch_bound' does not depend on any axioms",
+      "'Wave58.factor_commutation' does not depend on any axioms",
+      "'Wave58.faithful_composition' does not depend on any axioms",
+      "'Wave58.faithful_injective' does not depend on any axioms",
+      "'Wave58.fixed_volume_add' does not depend on any axioms",
+      "'Wave58.fixed_volume_curvature_coefficients' does not depend on any axioms",
+      "'Wave58.fixed_volume_map' does not depend on any axioms",
+      "'Wave58.forbidden_unsigned_coordinate' does not depend on any axioms",
+      "'Wave58.geometric_shift_conserves_energy' does not depend on any axioms",
+      "'Wave58.log_area_two_steps' does not depend on any axioms",
+      "'Wave58.log_interval_additive' does not depend on any axioms",
+      "'Wave58.physical_clock_composition' does not depend on any axioms",
+      "'Wave58.scalar_reference_cancellation' does not depend on any axioms",
+      "'Wave58.tilted_radial_roundtrip' does not depend on any axioms",
+      "'Wave58.trace_scalar_nonzero' does not depend on any axioms",
+      "'Wave58.trace_scalar_residual' does not depend on any axioms",
+      "'Wave58.tracefree_constant_shift' does not depend on any axioms",
+      "'Wave58.volume_compensation' does not depend on any axioms",
+      "'Wave58.window_sandwich_symmetry' does not depend on any axioms"
+    ],
+    "axioms": 0,
+    "file": "Wave58.lean",
+    "ground_decide": 0,
+    "imports": 0,
+    "killed": 30,
+    "mutations": 30,
+    "records": [
+      {
+        "error_line": 27,
+        "killed": true,
+        "replace": "(2*(a+2*rho))",
+        "theorem": "volume_compensation",
+        "with": "(2*(a+3*rho))"
+      },
+      {
+        "error_line": 32,
+        "killed": true,
+        "replace": "2*a = v",
+        "theorem": "fixed_volume_map",
+        "with": "3*a = v"
+      },
+      {
+        "error_line": 36,
+        "killed": true,
+        "replace": "(fixedArea b w).1, v+w)",
+        "theorem": "fixed_volume_add",
+        "with": "(fixedArea b w).1, v)"
+      },
+      {
+        "error_line": 42,
+        "killed": true,
+        "replace": "(8*r+12*uu)",
+        "theorem": "fixed_volume_curvature_coefficients",
+        "with": "(7*r+12*uu)"
+      },
+      {
+        "error_line": 48,
+        "killed": true,
+        "replace": "(t+4*c) g).2",
+        "theorem": "tracefree_constant_shift",
+        "with": "(t+3*c) g).2"
+      },
+      {
+        "error_line": 52,
+        "killed": true,
+        "replace": "(ref+shift)",
+        "theorem": "scalar_reference_cancellation",
+        "with": "ref"
+      },
+      {
+        "error_line": 55,
+        "killed": true,
+        "replace": "r+(gt+4*s)",
+        "theorem": "cosmological_shift_balance",
+        "with": "r+(gt+3*s)"
+      },
+      {
+        "error_line": 60,
+        "killed": true,
+        "replace": "budget 0",
+        "theorem": "bianchi_trace_cancel",
+        "with": "0 0"
+      },
+      {
+        "error_line": 64,
+        "killed": true,
+        "replace": "k*step+2*step",
+        "theorem": "log_area_two_steps",
+        "with": "k*step+3*step"
+      },
+      {
+        "error_line": 67,
+        "killed": true,
+        "replace": "(width+width)*step",
+        "theorem": "log_interval_additive",
+        "with": "width*step"
+      },
+      {
+        "error_line": 72,
+        "killed": true,
+        "replace": "omega+(q+step)",
+        "theorem": "geometric_shift_conserves_energy",
+        "with": "omega+q"
+      },
+      {
+        "error_line": 76,
+        "killed": true,
+        "replace": "(clockCharge a b).1",
+        "theorem": "clock_shift_balance",
+        "with": "(clockCharge b a).1"
+      },
+      {
+        "error_line": 82,
+        "killed": true,
+        "replace": "(clockCharge a c).2",
+        "theorem": "clock_shift_composition",
+        "with": "(clockCharge c a).2"
+      },
+      {
+        "error_line": 85,
+        "killed": true,
+        "replace": "clockCharge b a",
+        "theorem": "clock_shift_adjoint",
+        "with": "clockCharge a b"
+      },
+      {
+        "error_line": 90,
+        "killed": true,
+        "replace": "balance added c a b",
+        "theorem": "clock_shift_unique",
+        "with": "balance added a c b"
+      },
+      {
+        "error_line": 95,
+        "killed": true,
+        "replace": "a+tick1 = c+tick3",
+        "theorem": "physical_clock_composition",
+        "with": "a+tick1 = b+tick3"
+      },
+      {
+        "error_line": 98,
+        "killed": true,
+        "replace": "a+b+m = c+d+m",
+        "theorem": "constrained_fiber_spectator",
+        "with": "a+b+m = c+d"
+      },
+      {
+        "error_line": 104,
+        "killed": true,
+        "replace": "cap k (omega+step) q",
+        "theorem": "cap_geometry_invariant",
+        "with": "cap k (omega+step) (q+step)"
+      },
+      {
+        "error_line": 107,
+        "killed": true,
+        "replace": "\u00ac cap k omega (q+step)",
+        "theorem": "cap_excludes_observer_transition",
+        "with": "cap k omega (q+step)"
+      },
+      {
+        "error_line": 111,
+        "killed": true,
+        "replace": "cap k omega q",
+        "theorem": "cap_preserves_earlier_sample",
+        "with": "cap k omega (higher+1)"
+      },
+      {
+        "error_line": 116,
+        "killed": true,
+        "replace": "wrapped = q",
+        "theorem": "tilted_radial_roundtrip",
+        "with": "wrapped = omega"
+      },
+      {
+        "error_line": 121,
+        "killed": true,
+        "replace": "wrapped = q+step",
+        "theorem": "codressed_observer_step",
+        "with": "wrapped = q"
+      },
+      {
+        "error_line": 125,
+        "killed": true,
+        "replace": "r \u2260 q+omega",
+        "theorem": "forbidden_unsigned_coordinate",
+        "with": "r = q+omega"
+      },
+      {
+        "error_line": 130,
+        "killed": true,
+        "replace": "w2*a*w1",
+        "theorem": "window_sandwich_symmetry",
+        "with": "w2*a*w2"
+      },
+      {
+        "error_line": 138,
+        "killed": true,
+        "replace": "(ba+dim*scale)",
+        "theorem": "trace_scalar_residual",
+        "with": "(ba+scale)"
+      },
+      {
+        "error_line": 143,
+        "killed": true,
+        "replace": "ab \u2260 ba+dim*scale",
+        "theorem": "trace_scalar_nonzero",
+        "with": "ab = ba+dim*scale"
+      },
+      {
+        "error_line": 149,
+        "killed": true,
+        "replace": "a+b \u2264 aMax+bMax",
+        "theorem": "entangled_two_branch_bound",
+        "with": "a+b < aMax+bMax"
+      },
+      {
+        "error_line": 153,
+        "killed": true,
+        "replace": "embed (f (g x))",
+        "theorem": "faithful_composition",
+        "with": "embed (g (f x))"
+      },
+      {
+        "error_line": 159,
+        "killed": true,
+        "replace": "(h : embed x = embed y)",
+        "theorem": "faithful_injective",
+        "with": "(h : embed x = embed x)"
+      },
+      {
+        "error_line": 162,
+        "killed": true,
+        "replace": "Prod.map id g (Prod.map f id (x,y))",
+        "theorem": "factor_commutation",
+        "with": "Prod.map f id (x,y)"
+      }
+    ],
+    "sorries": 0,
+    "source_sha256": "56f988aeff940e538360d5644acf818d6ab94c08bc5c8eca3a7cb9b33ba07436",
+    "theorems": 30,
+    "version": "4.36.0",
+    "warnings": 0
+  }
+}
