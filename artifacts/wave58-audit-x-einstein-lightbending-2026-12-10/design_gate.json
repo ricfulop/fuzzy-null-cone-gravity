@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "baseline": "dcb589b52578da2f167aea38dc118fdf794c2d74",
+  "forbidden": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "target": {"tests": 47, "files": 30, "lean": 26, "target_pins": 5, "target_declarations": 295},
+  "minima": {"tamper_cases": 25, "new_lean": 24, "ews_cases": 12},
+  "ranges": {
+    "symmetry": [0, 0],
+    "forward_error": [0, 1e-8],
+    "hh_deficit": [-238671.85402503, -238671.85382503],
+    "hg_deficit": [-238667.081518617, -238667.081318617],
+    "born_channels": [12, 12],
+    "klt_error": [0, 1e-13],
+    "ward_error": [0, 1e-13],
+    "ref_error": [0, 1e-13],
+    "soft_error": [0, 1e-13],
+    "cross_error": [0, 1e-13],
+    "solar_arcsec": [1.7492, 1.7532],
+    "two_pm_coefficient": [11.78097245086, 11.78097245106],
+    "two_pm_microarcsec": [10.94, 10.96],
+    "shapiro_us": [262.70, 262.78],
+    "solar_uv": [7.40e-81, 7.46e-81],
+    "solar_species_uv": [3.53e-83, 3.57e-83],
+    "slope_max": [1.93, 1.95],
+    "c2_sensitivity": [8.90, 8.94],
+    "ews_composition_error": [0, 1e-8],
+    "ews_unitarity_error": [0, 1e-10],
+    "ews_max_elastic_norm": [0, 1.000000001],
+    "ews_target_projected_min": [0.000209, 0.000211],
+    "ews_target_two_sided_min": [-11.54, -11.52]
+  },
+  "verdicts": {
+    "CONFIRMED": "All scoped core checks pass with no new empirical or interpretive limitations.",
+    "AMENDED": "All scoped core checks pass and a verifier, spectral, or EWS qualification is required.",
+    "REFUTED": "A scoped core check fails or required evidence is invalid or incomplete. The reason distinguishes these cases."
+  },
+  "ews_floor": -1e-8,
+  "budget": {"paid_usd": 0, "spark": 0, "cloud_gpu": 0, "paid_api": 0, "vbm_writes": 0}
+}
