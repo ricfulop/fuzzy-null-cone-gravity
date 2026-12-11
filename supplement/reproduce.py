@@ -27,8 +27,8 @@ sys.dont_write_bytecode = True
 SUPP_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SUPP_DIR.parent
 
-BASE_COMMIT = "8ae4e25ce59094b0a9005e48bd44e8be02d71f3c"
-BASE_EPOCH_FALLBACK = "1796945029"
+BASE_COMMIT = "2e6ebd772c36f6f740da8f6e2afa4dcfa628f4d3"
+BASE_EPOCH_FALLBACK = "1796959794"
 
 FORBIDDEN_ANCESTORS = (
     "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
@@ -38,8 +38,8 @@ FORBIDDEN_ANCESTORS = (
 )
 
 TEX_MAIN = "ncqg_technical_supplementary"
-PAGE_MIN = 25
-PAGE_MAX = 38
+PAGE_MIN = 38
+PAGE_MAX = 54
 
 STRAY_SUFFIXES = (".aux", ".bbl", ".blg", ".log", ".out", ".toc", ".fls", ".fdb_latexmk", ".pyc")
 
@@ -160,6 +160,7 @@ def build_pdf(
         commands = [
             ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", TEX_MAIN],
             ["bibtex", TEX_MAIN],
+            ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", TEX_MAIN],
             ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", TEX_MAIN],
             ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", TEX_MAIN],
         ]
@@ -383,10 +384,106 @@ def verify_pinned_parity(
     ):
         assert expected_p6 in p6_nums, f"Missing {expected_p6} in Paper VI numbers_ncqg.tex"
 
-    # 8. Confirm every key verified constant appears in both .tex and compiled PDF text
+    # 8. Four certified frontier dossiers and cross-family audits pinned at BASE_COMMIT
+    ex_root = repo_root / "exploratory"
+    b2_ev = json.loads((ex_root / "wave56_b2_edge_mode_lorentz" / "results" / "evidence.json").read_text())
+    b2_lean = json.loads((ex_root / "wave56_b2_edge_mode_lorentz" / "results" / "lean_audit.json").read_text())
+    xb2_phys = json.loads((ex_root / "wave56_audit_x_b2_edge_mode_lorentz" / "results" / "physics.json").read_text())
+    xb2_lean = json.loads((ex_root / "wave56_audit_x_b2_edge_mode_lorentz" / "results" / "lean.json").read_text())
+
+    assert b2_ev["metrics"]["inv1_baseline"]["dimension"] == 480
+    assert b2_ev["metrics"]["inv1_baseline"]["flux0_dim"] == 256
+    assert b2_ev["metrics"]["inv1_baseline"]["flux1_dim"] == 224
+    assert xb2_phys["e1"]["boost_squared_rational"] == [8, 3]
+    assert abs(xb2_phys["e1"]["boost3"][0] - 2.0 * (2.0 / 3.0) ** 0.5) < 1e-12
+    assert abs(xb2_phys["e3b"]["stress"]["shared_headline"]["bb_cross"] - 101337.88155279387) < 1e-6
+    assert abs(xb2_phys["e3b"]["sweeps"]["160/4"]["spike"]["lanczos"] - 3319810344.294375) < 1.0
+    assert b2_lean["theorems"] == 30 and b2_lean["mutations_killed"] == 30 and b2_lean["axioms_used"] == []
+    assert xb2_lean["audit"]["theorems"] == 26 and xb2_lean["audit"]["killed"] == 26 and xb2_lean["audit"]["axioms"] == []
+
+    b3_cc = json.loads((ex_root / "wave56_b3_1loop_crossed_inelastic_cuts" / "results" / "cut_controls.json").read_text())
+    b3_lean = json.loads((ex_root / "wave56_b3_1loop_crossed_inelastic_cuts" / "results" / "lean.json").read_text())
+    xb3_p2 = json.loads((ex_root / "wave56_audit_x_b3_1loop_crossed_inelastic" / "results" / "probe2.json").read_text())
+    xb3_p3 = json.loads((ex_root / "wave56_audit_x_b3_1loop_crossed_inelastic" / "results" / "probe3.json").read_text())
+    xb3_p4 = json.loads((ex_root / "wave56_audit_x_b3_1loop_crossed_inelastic" / "results" / "probe4.json").read_text())
+
+    old_fwd = next(r["transverse_relative_difference"] for r in b3_cc["forward"] if abs(r["alpha"] - 316.227766) < 1.0)
+    new_fwd = next(
+        r["transverse_relative_difference"]
+        for r in xb3_p2["blocks_and_forward"]["forward_cuts"]
+        if abs(r["alpha"] - 316.227766) < 1.0
+    )
+    assert old_fwd / new_fwd > 37000.0
+    assert abs(xb3_p2["deficit_reconciliation"]["hh_pp_2j0_comparison"]["fixed_sinpi_lvl2"] - (-238671.85392503274)) < 1e-8
+    assert abs(xb3_p3["probe3a"]["heavy_regge_eff_high_s_slope"] - 1.7086572889026423) < 1e-9
+    assert xb3_p3["probe3b"]["causal_bw_ews"]["delta_sq_identity_err"] < 1e-15
+    assert xb3_p3["probe3b"]["causal_bw_ews"]["all_elastic_projected_shifts_nonneg"] is True
+    assert abs(xb3_p3["probe3b"]["causal_bw_ews"]["max_causal_bw_ews_shift"] - 11.495142641515018) < 1e-8
+    assert b3_lean["theorems"] == 26 and b3_lean["mutations_killed"] == 26 and b3_lean["axioms"] == 0
+    assert (
+        xb3_p4["audit_lean"]["public_theorems"] == 25
+        and xb3_p4["audit_lean"]["mutations_killed"] == 25
+        and xb3_p4["audit_lean"]["axioms"] == 0
+    )
+
+    b1_lean = json.loads((ex_root / "wave57_b1_sequestered_diamond_cc" / "results" / "lean.json").read_text())
+    xb1_p2 = json.loads((ex_root / "wave57_audit_x_b1_sequestered_diamond_cc" / "results" / "probe2_s1_s2.json").read_text())
+    xb1_p3 = json.loads((ex_root / "wave57_audit_x_b1_sequestered_diamond_cc" / "results" / "probe3_s3_cosmology.json").read_text())
+    xb1_p4 = json.loads((ex_root / "wave57_audit_x_b1_sequestered_diamond_cc" / "results" / "probe4_lean_pins.json").read_text())
+
+    assert xb1_p2["s1"]["nonlinear_sigma_counterexample"]["quadratic_residual_exact"] == "25/132"
+    assert xb1_p2["s1"]["radiation_integral_exact"] == "99/35840"
+    chiral_a0 = {m["name"]: m["a0"] for m in xb1_p2["asymmetric_orbifold_stress_test"]["chiral_models"]}
+    assert chiral_a0["Z3_chiral_A_generic_T5"] == -654
+    assert chiral_a0["Z3_chiral_A_5enh_T5"] == -634
+    assert xb1_p2["asymmetric_orbifold_stress_test"]["any_model_hits_minus_129"] is False
+    z2_sweep = xb1_p2["asymmetric_orbifold_stress_test"]["real_fermion_boson_z2_sweep"]
+    assert z2_sweep["total_level_matched_configs"] == 1512
+    assert z2_sweep["a0_mod_2_values"] == [0]
+    assert abs(xb1_p3["stress_3a_uncapped_and_cosine"]["DESY5"]["best_canonical_unconstrained_gap_to_cpl"] - 2.745781340902795) < 1e-8
+    assert abs(xb1_p3["stress_3b_coupled_theta_rd"]["camb_calibrated_zdrag"]["DESY5"]["thawing"]["delta_chi2"] - (-9.501008183556905)) < 1e-6
+    assert b1_lean["theorems"] == 26 and b1_lean["killed"] == 26 and b1_lean["axioms"] == 0
+    xb1_audit_lean = xb1_p4["audit_lean_module"]
+    assert xb1_audit_lean["theorems"] == 24 and xb1_audit_lean["killed"] == 24 and xb1_audit_lean["axioms"] == 0
+
+    b5_m1 = json.loads((ex_root / "wave57_b5_master_holst_action_frg" / "results" / "pillar_m1.json").read_text())
+    b5_lean = json.loads((ex_root / "wave57_b5_master_holst_action_frg" / "results" / "lean_audit.json").read_text())
+    xb5_phys = json.loads((ex_root / "wave57_audit_x_b5_master_holst_action_frg" / "results" / "physics.json").read_text())
+    xb5_frg = json.loads((ex_root / "wave57_audit_x_b5_master_holst_action_frg" / "results" / "frg.json").read_text())
+    xb5_form = json.loads((ex_root / "wave57_audit_x_b5_master_holst_action_frg" / "results" / "formal.json").read_text())
+
+    assert b5_m1["symbolic_proofs"]["symbolic_bridge_exact"] is True
+    assert abs(xb5_phys["m3"]["collider"]["SU2"]["elp_4pi_cross_TeV"] - 5.333630553458838e16) < 1e9
+    assert abs(xb5_phys["m3"]["ringdown"]["GW150914"]["f_c_ext_Hz"] - 5.871497739658262e41) < 1e35
+    assert abs(xb5_frg["B_mat_plateau"] - 280.8) < 1e-9
+    assert abs(xb5_frg["ladder_Btot"]["2.43536e+19"]["plateau"] - 234.8) < 1e-9
+    assert all(xb5_frg["roots"][k] == [] for k in xb5_frg["roots"] if k.endswith("/plateau"))
+    assert b5_lean["theorems"] == 28 and b5_lean["mutations_killed"] == 28 and b5_lean["axioms"] == 0
+    assert xb5_form["theorems"] == 23 and xb5_form["killed"] == 23 and xb5_form["axioms"] == 0
+
+    frontier_new_theorems = (
+        b3_lean["theorems"]
+        + b2_lean["theorems"]
+        + b1_lean["theorems"]
+        + xb3_p4["audit_lean"]["public_theorems"]
+        + xb2_lean["audit"]["theorems"]
+        + b5_lean["theorems"]
+        + xb5_form["theorems"]
+        + xb1_audit_lean["theorems"]
+    )
+    assert frontier_new_theorems == 208
+    merged_lean_total = ledger["total"] + frontier_new_theorems
+    historical_lean_total = ledger["historical_ledger_tally_plus_new"] + frontier_new_theorems
+    assert merged_lean_total == 9569
+    assert historical_lean_total == 9587
+
+    # 9. Confirm every key verified constant appears in both .tex and compiled PDF text
     required_in_tex_and_pdf = [
         "9,361",
         "9,379",
+        "9,569",
+        "9,587",
+        "208",
         "8,792",
         "9,301",
         "9,325",
@@ -411,6 +508,24 @@ def verify_pinned_parity(
         "1084",
         "1086",
         "stpubdata.s3.amazonaws.com",
+        "480",
+        "1.632993",
+        "1.013",
+        "3.32",
+        "37,400",
+        "-238671.85392503",
+        "1.7087",
+        "25/132",
+        "99/35840",
+        "-654",
+        "-634",
+        "1,512",
+        "+2.746",
+        "5.33363",
+        "5.87150",
+        "+280.8",
+        "+234.8",
+        "2e6ebd77",
     ]
     required_full_digests = [
         lean_sha,
@@ -432,8 +547,10 @@ def verify_pinned_parity(
             raise RuntimeError(f"Expected full SHA-256 digest {digest} missing from PDF text")
 
     return {
-        "lean_merged_total": ledger["total"],
-        "lean_historical_tally": ledger["historical_ledger_tally_plus_new"],
+        "lean_baseline_total": ledger["total"],
+        "lean_frontier_added": frontier_new_theorems,
+        "lean_merged_total": merged_lean_total,
+        "lean_historical_tally": historical_lean_total,
         "fortress_rejected": rej["combined_fortress_total"],
         "formal_pins": gs["verified_records"],
         "formal_pin_declarations": gs["total_declarations"],
@@ -524,11 +641,61 @@ def verify_algebraic_identities(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
             expected = -1j * d_g_test * lam * t_mat[p][q]
             assert abs(r_pq - expected) < 1e-13
 
+    # 5. Frontier exact rational checks: flux split, nonlinear sigma 25/132, radiation 99/35840,
+    #    Mercuri cancellation, plateau FRG sign & Litim endpoint, and Delta^2 block identity.
+    assert 8 * 8 * 4 == 256 and 2 * (8 * 7 // 2) * 4 == 224 and 256 + 224 == 480
+
+    c2 = Fraction(1, 10)
+    lam0, shift_c = Fraction(1), Fraction(-5)
+    dl0 = Fraction(-1, 2) / (1 + 2 * c2 * lam0)
+    dl1 = Fraction(-1, 2) / (1 + 2 * c2 * (lam0 - shift_c))
+    assert dl0 == Fraction(-5, 12) and dl1 == Fraction(-5, 22)
+    assert dl1 - dl0 == Fraction(25, 132)
+    assert (1 + 2 * c2 * (lam0 - shift_c)) / (1 + 2 * c2 * lam0) == Fraction(11, 6)
+
+    def _rad_antideriv(x: Fraction) -> Fraction:
+        return x**5 / 5 - Fraction(1, 2) * x**6 + Fraction(3, 7) * x**7 - x**8 / 8
+
+    rad_exact = Fraction(1, 8) * (Fraction(1, 2) ** 8) + (
+        _rad_antideriv(Fraction(1)) - _rad_antideriv(Fraction(1, 2))
+    )
+    assert rad_exact == Fraction(99, 35840)
+
+    for g_val in (Fraction(1, 4), Fraction(27, 100), Fraction(3, 2)):
+        alpha_m = -Fraction(1) / g_val
+        mercuri = (g_val**2 / (g_val**2 + 1)) * (1 - 2 * alpha_m / g_val - alpha_m**2)
+        assert mercuri == Fraction(1)
+
+    b_mat_plateau = Fraction(15 + 84 - 48) + 6 * (4 * Fraction(1) + Fraction(343, 10))
+    b_tot_plateau = b_mat_plateau - 46
+    assert b_mat_plateau == Fraction(1404, 5) and b_tot_plateau == Fraction(1174, 5)
+    d_plat = b_mat_plateau - 20
+    q_end = Fraction(26) / d_plat
+    poly_end = -22 + (2 * d_plat - 359) * q_end - 2 * d_plat * (q_end**2)
+    assert poly_end < 0
+
+    # Pure-Python 2x2-block unitary check of Delta^2 = diag(S_in^dag S_in, S_eX^dag S_eX)
+    c_ang, s_ang = 0.8, 0.6
+    s_mat = [[c_ang, -s_ang], [s_ang, c_ang]]
+    p_x = [[0.0, 0.0], [0.0, 1.0]]
+    delta = [
+        [
+            sum(s_mat[k][i] * p_x[k][l] * s_mat[l][j] for k in range(2) for l in range(2)) - p_x[i][j]
+            for j in range(2)
+        ]
+        for i in range(2)
+    ]
+    delta_sq = [[sum(delta[i][k] * delta[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+    assert abs(delta[0][0] + delta[1][1]) < 1e-15
+    assert abs(delta_sq[0][1]) < 1e-15 and abs(delta_sq[1][0]) < 1e-15
+    assert abs(delta_sq[0][0] - s_ang**2) < 1e-15 and abs(delta_sq[1][1] - s_ang**2) < 1e-15
+
     return {
         "paper2_gaunt_tuples_verified": True,
         "exact_rational_identities": True,
         "paper1_channel_bound_verified": True,
         "paper6_partial_trace_verified": True,
+        "frontier_algebraic_identities_verified": True,
     }
 
 
@@ -550,9 +717,19 @@ def verify_git_custody(repo_root: Path = REPO_ROOT, supp_dir: Path = SUPP_DIR) -
         if exists_proc.returncode == 0 and forbidden in rev_list:
             raise RuntimeError(f"Forbidden ancestor present in HEAD: {forbidden}")
 
-    # 2. Verify every commit touching supplement/ stays strictly inside supplement/
+    # 2. Portable sibling-merge-safe base-commit check when BASE_COMMIT is present
+    base_exists = subprocess.run(
+        ["git", "-C", str(repo_root), "cat-file", "-e", f"{BASE_COMMIT}^{{commit}}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if base_exists.returncode == 0 and BASE_COMMIT not in rev_list:
+        raise RuntimeError(f"Pinned BASE_COMMIT {BASE_COMMIT} is not an ancestor of HEAD")
+
+    # 3. Verify every first-parent commit touching supplement/ stays strictly inside supplement/
     commits_proc = subprocess.run(
-        ["git", "-C", str(repo_root), "log", "--format=%H", "--", "supplement/"],
+        ["git", "-C", str(repo_root), "log", "--first-parent", "--format=%H", "--", "supplement/"],
         capture_output=True,
         text=True,
         check=True,

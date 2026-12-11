@@ -66,7 +66,7 @@ and Verification Protocol}
 \begin{abstract}
 This technical supplementary reference collects the complete mathematical derivations, retired historical diagnostics, empirical dataset specifications, and offline verification protocols underlying Papers~I through~VI of the Null-Cone Quantum Gravity (NCQG) series \cite{PaperI,PaperII,PaperIII,PaperIV,PaperV,PaperVI}. It preserves every proof step and diagnostic section retired from the concise single-column review editions while maintaining strict mathematical separation among the four distinct regulators appearing across the program.
 
-Section~\ref{sec:series} establishes the series reading order, unified notation, exact non-conflation of the four regulators ($\mathrm{R1}$ through $\mathrm{R4}$), and the parenthesization rule for higher-point projected products. Section~\ref{sec:paper1} derives Paper~I's conditional finite state count, uniform quadratic clock floor, variational mass conservation, oblate constraint obstructions, and archived two-loop, Schwarzschild greybody, and Euclidean matrix Monte Carlo diagnostics. Section~\ref{sec:paper2} gives Paper~II's continuum Bondi-Sachs reduction, exact Gaunt identities across $91$ cubic and $337$ quartic small-band tuples (and $4{,}518$ zonal projections through $L=16$), cavity compactness, one-loop six-vertex structure, and archived sixth-order response, classical collapse, quasinormal-mode ringdown, and planar Page-curve benchmarks. Section~\ref{sec:paper3} derives Paper~III's finite-$N$ Cayley-Hamilton and Gauss-singlet thermal moment inequalities, eight-point Gauss-Radau semidefinite formulation, $99{,}124$-state $SU(2)$ reference, and archived two-block Born-Oppenheimer free-energy proxy. Section~\ref{sec:paper46} collects Paper~IV's spin-2 Stieltjes obstruction, nonlocal and discrete causality checks, audited six-point rational factorization and $192$ multi-Regge slopes, $160$-digit disk secants, and Paper~VI's complete algebraic proof of the finite-shell partial-trace Lorentz obstruction and coarse-area conditioning sensitivity. Section~\ref{sec:paper5} presents Paper~V's coupled two-loop tensor renormalization-group equations, radiative stability, post-inflationary axion and domain-wall scaling, flavored Dirac leptogenesis Boltzmann kinetics, and the open cosmological-constant obstructions. Section~\ref{sec:datasets} catalogs all $40$ provenance-pinned empirical datasets across $17$ deterministic data files and specifies the zero-credential AWS S3 metadata and Level-4 Parquet ingestion protocol for NASA's December 2026 Roman Space Telescope commissioning archive. Section~\ref{sec:verification} specifies the hardened fail-closed verification rules ($137/137$ hostile vectors rejected), the reconciled $9{,}361$ merged Pure-\texttt{Init} Lean~4.36.0 declarations ($9{,}379$ historical tally), the $12/12$ read-only formal cross-reference pins ($320$ declarations), and copy-pasteable offline CPU reproduction commands for every manuscript in the repository.
+Section~\ref{sec:series} establishes the series reading order, unified notation, exact non-conflation of the four regulators ($\mathrm{R1}$ through $\mathrm{R4}$), and the parenthesization rule for higher-point projected products. Section~\ref{sec:paper1} derives Paper~I's conditional finite state count, uniform quadratic clock floor, variational mass conservation, oblate constraint obstructions, and archived two-loop, Schwarzschild greybody, and Euclidean matrix Monte Carlo diagnostics. Section~\ref{sec:paper2} gives Paper~II's continuum Bondi-Sachs reduction, exact Gaunt identities across $91$ cubic and $337$ quartic small-band tuples (and $4{,}518$ zonal projections through $L=16$), cavity compactness, one-loop six-vertex structure, and archived sixth-order response, classical collapse, quasinormal-mode ringdown, and planar Page-curve benchmarks. Section~\ref{sec:paper3} derives Paper~III's finite-$N$ Cayley-Hamilton and Gauss-singlet thermal moment inequalities, eight-point Gauss-Radau semidefinite formulation, $99{,}124$-state $SU(2)$ reference, and archived two-block Born-Oppenheimer free-energy proxy. Section~\ref{sec:paper46} collects Paper~IV's spin-2 Stieltjes obstruction, nonlocal and discrete causality checks, audited six-point rational factorization and $192$ multi-Regge slopes, $160$-digit disk secants, crossed one-loop dispersion and causal Breit-Wigner time-delay audits (including the backward-pole \texttt{sinpi} cancellation fix and $0 < -t < 2M^2$ heavy-cut analyticity strip), Paper~VI's complete algebraic proof of the finite-shell partial-trace Lorentz obstruction, and the full edge-mode, matter-covariant, and observer-clock Lorentz stress tests. Section~\ref{sec:paper5} presents Paper~V's coupled two-loop tensor renormalization-group equations, radiative stability, post-inflationary axion and domain-wall scaling, flavored Dirac leptogenesis Boltzmann kinetics, open vacuum-energy obstructions, causal-diamond sequestering and chiral $\mathbb{Z}_3$ orbifold parity analyses, uncapped canonical scalar and coupled $\theta_* + r_d$ cosmological fits, the single 4D Palatini-Holst action with exact torsion and corner identities, and the decisive plateau $\xi_E = -\xi_{\mathrm{inf}}$ sign obstruction ruling out one-loop Wetterich Asymptotic Safety on \texttt{C1a-N1}. Section~\ref{sec:datasets} catalogs all $40$ provenance-pinned empirical datasets across $17$ deterministic data files and specifies the zero-credential AWS S3 metadata and Level-4 Parquet ingestion protocol for NASA's December 2026 Roman Space Telescope commissioning archive. Section~\ref{sec:verification} specifies the hardened fail-closed verification rules ($137/137$ hostile vectors rejected), the reconciled $9{,}569$ merged Pure-\texttt{Init} Lean~4.36.0 declarations ($9{,}361$ prior baseline plus $208$ newly certified zero-axiom theorems; $9{,}587$ historical tally) pinned at revision \texttt{2e6ebd77}, the read-only formal cross-reference pins ($0$ remote writes), and copy-pasteable offline CPU reproduction commands for every manuscript and audited frontier dossier in the repository.
 \end{abstract}
 
 \clearpage
@@ -100,15 +100,15 @@ Paper~II \cite{PaperII} & \path{paper2/paper2_ncqg.tex} & Continuum affine Bondi
 \addlinespace[3pt]
 Paper~III \cite{PaperIII} & \path{paper3_su3_kms/paper3_ncqg.tex} & Finite-$N$ Cayley-Hamilton and Gauss-singlet thermal KMS SDP bounds; $99{,}124$-state $SU(2)$ control; $SU(2)$ vs.\ $SU(3)$ BMN fuzzy-sphere floors. & Large-$N$ spacetime emergence; independent interacting $SU(3)$ spectrum; off-diagonal $M_3$ upper closure. \\
 \addlinespace[3pt]
-Paper~IV \cite{PaperIV} & \path{paper4_4d_graviton_bootstrap/paper4_ncqg.tex} & Spin-2 Stieltjes obstruction; 14-row tree scorecard; 24-model AS/IDG causality audit; BH entropy ceiling ($0.6016\,\Mstd$); 6-pt rational Ward and 160-dps disk checks. & Non-KLT 5-pt deformations; 8-leg factorization; full 1-loop crossed and inelastic cuts; asymptotic Regge proof. \\
+Paper~IV \cite{PaperIV} & \path{paper4_4d_graviton_bootstrap/paper4_ncqg.tex} & Spin-2 Stieltjes obstruction; 14-row tree scorecard; 24-model AS/IDG causality audit; BH entropy ceiling ($0.6016\,\Mstd$); 6-pt rational Ward and 160-dps disk checks; crossed 1-loop heavy-cut strip ($0 < -t < 2M^2$), \texttt{sinpi} fix, and $\Delta^2$ EWS theorem. & Non-KLT 5-pt deformations; 8-leg factorization; physical massless 1-loop crossed/inelastic cuts and $c_2(t)$ matching; asymptotic Regge proof. \\
 \addlinespace[3pt]
-Paper~V \cite{PaperV} & \path{exploratory/ncqg_paper5_v2_staging/paper5_v2/paper5_ncqg_v2.tex} & Shared pure-Dirac benchmark (\texttt{C1a-N1}), 40 empirical datasets, two-loop unification, axion/neutrino/CMB tests, covariant Page invariance, and 2026 to 2030 prospective criteria. & Physical vacuum energy (cosmological constant); calibrated waveform transfer map; chiral continuum dynamics. \\
+Paper~V \cite{PaperV} & \path{paper5/paper5_ncqg.tex} & Shared pure-Dirac benchmark (\texttt{C1a-N1}), 40 empirical datasets, two-loop unification, axion/neutrino/CMB tests, covariant Page invariance, causal-diamond sequestering, chiral $\mathbb{Z}_3$ parity wall, single 4D Palatini-Holst bridge, and plateau $\xi_E=-\xi_{\mathrm{inf}}$ 1-loop FRG obstruction. & Physical vacuum energy (cosmological constant); beyond-1-loop UV completion; calibrated waveform transfer map; chiral continuum dynamics. \\
 \addlinespace[3pt]
-Paper~VI \cite{PaperVI} & \path{paper6_finite_lorentz_obstruction/paper6_ncqg.tex} & Classical top-shell boost localization; finite-$q$ interior window; exact partial-trace obstruction $\Tr_G R_{xy}=-iD_G\lambda_{\mathrm{eff}}T$ and $N/6$ complement amplification; $2.77\times 10^{19}\times$ coarse conditioning. & Non-factorized edge-mode spaces; unbounded continuum boost domains; nonlinear entangling matter back-reaction. \\
+Paper~VI \cite{PaperVI} & \path{paper6_finite_lorentz_obstruction/paper6_ncqg.tex} & Classical top-shell boost localization; finite-$q$ interior window; exact partial-trace obstruction $\Tr_G R_{xy}=-iD_G\lambda_{\mathrm{eff}}T$ and $N/6$ complement amplification; $2.77\times 10^{19}\times$ coarse conditioning; edge-mode, matter-covariant, and observer-clock stress tests. & Full non-factorized Lorentz closure beyond coboundaries; shared-register boost cancellation; unbounded continuum boost domains; nonlinear back-reaction. \\
 \addlinespace[3pt]
-Supplement (this work) & \path{supplement/ncqg_technical_supplementary.tex} & Full derivations for Papers~I to~VI, retired v1 diagnostics, complete 40-dataset table, Roman AWS S3 protocol, fail-closed verification spec, and Lean 4.36.0 ledger. & Preserves archived provenance without promoting finite checks to continuum quantum-gravity proofs. \\
+Supplement (this work) & \path{supplement/ncqg_technical_supplementary.tex} & Full derivations for Papers~I to~VI, retired v1 diagnostics, four frontier investigation audits pinned at \texttt{2e6ebd77}, complete 40-dataset table, Roman AWS S3 protocol, fail-closed verification spec, and $9{,}569$-declaration Lean 4.36.0 ledger. & Preserves archived provenance without promoting finite checks to continuum quantum-gravity proofs. \\
 \addlinespace[3pt]
-Companion AI methodology & Documented in \nolinkurl{exploratory/}\mbox{\nolinkurl{wave55_schema_}}\allowbreak\nolinkurl{v5_v4_closure/} & Pre-registered immutable gates, cross-family adversarial re-derivation, raw-JSON exact decimal parsing, and live mutation-tested Pure-\texttt{Init} Lean 4.36.0 certificates. & Automates audit custody and counterexample search; physical claims still require explicit continuum proofs. \\
+Companion AI methodology & \nolinkurl{paper0_ai_discovery_}\allowbreak\nolinkurl{methodology/} and \nolinkurl{exploratory/}\mbox{\nolinkurl{wave55_schema_}}\allowbreak\nolinkurl{v5_v4_closure/} & Pre-registered immutable gates, cross-family adversarial re-derivation, raw-JSON exact decimal parsing, and live mutation-tested Pure-\texttt{Init} Lean 4.36.0 certificates. & Automates audit custody and counterexample search; physical claims still require explicit continuum proofs. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -920,6 +920,109 @@ At one loop, the independent eikonal audit (\path{exploratory/wave53_b3_1loop_ei
 \item \emph{Omitted one-loop cuts and subtractions:} The positive tree-level eikonal time delay reported through $20\,M_P$ relies on the declared infrared prescription and on omitting the resolved one-loop box remainder. Across $27{,}620$ mass-grid cells, subtracting the universal Shapiro delay generates $25{,}920$ negative-delay witnesses (versus $200$ full-phase negative cells, worst subtracted delay $-2.3107$). Full one-loop crossed ($t,u$) cuts, inelastic multiparticle cuts, triangle matching, dispersive subtractions, and prescription-independent macrocausality remain explicitly open.
 \end{enumerate}
 
+\subsection{Crossed one-loop cuts, backward-pole fix, heavy-cut analyticity strip, and causal EWS shifts}
+\label{sec:p4_crossed_inelastic}
+
+To audit what can and cannot be reconstructed from elastic one-loop graviton partial waves alone, two independent offline dossiers (\path{exploratory/wave56_b3_1loop_crossed_inelastic_cuts/} and cross-family adversarial rebuild \path{exploratory/wave56_audit_x_b3_1loop_crossed_inelastic/}) examined crossed $(s,u)$ dispersion, massive 2PM triangle calibration, backward-pole numerical conditioning, K-matrix unitary dilations, and Eisenbud-Wigner-Smith (EWS) time-delay gauge invariance.
+
+\paragraph{Crossing-even dispersion and the $0 < -t < 2M^2$ heavy-cut analyticity strip.}
+Introducing the crossing-symmetric variable $\nu = s + t/2$ at fixed momentum transfer $t = -q^2 < 0$, pairing the $s$- and $u$-channel discontinuities of a crossing-even eigenchannel yields the twice-subtracted fixed-$t$ dispersion kernel
+\begin{equation}
+\label{eq:p4_crossed_disp}
+\calM_{\mathrm{even}}(\nu, t) = c_0(t) + c_2(t)\nu^2 + \frac{\nu^2}{\pi}\int_{d_{\min}}^{\infty}\frac{dd}{d^2}\,\ImPart\calM_{\mathrm{even}}(d, t)\left(\frac{1}{d - \nu - i0} + \frac{1}{d + \nu + i0}\right),
+\end{equation}
+whose real part carries the strictly positive kernel $2\nu^2 / [d(d^2 - \nu^2)]$ on $|\nu| < d_{\min}$. When massless two-graviton thresholds open at $s = 0$ and $u = 0$, fixed $t = -q^2 < 0$ places the crossing center $s_0 = -t/2 = q^2/2$ inside the overlapping real-axis cuts ($s' \ge 0$ and $s' \le q^2$), closing any real analytic subtraction gap.
+
+\begin{theorem}[IR-subtracted heavy-cut real analyticity strip]
+\label{thm:p4_heavy_strip}
+After subtracting the known massless $1/t$ exchange, suppose the heavy smeared ultraviolet discontinuity is supported on $s' \ge M^2$ and $u' \ge M^2$ (equivalently $s' \le -M^2 - t = q^2 - M^2$). Then the fixed-$t$ crossing plane contains a nonempty symmetric real analyticity strip $s' \in (q^2 - M^2, M^2)$ around $s_0 = q^2/2$, corresponding to $|\nu| < \nu_{\mathrm{gap}} = M^2 - q^2/2$, if and only if
+\begin{equation}
+\label{eq:p4_strip_cond}
+0 < -t < 2M^2 \qquad (0 < q^2 < 2M^2) .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The right-hand cut starts at $s_R = M^2$ and the left-hand cut ends at $s_L = -M^2 - t = q^2 - M^2$. The open interval $(s_L, s_R)$ is nonempty if and only if $s_L < s_R \iff q^2 - M^2 < M^2 \iff q^2 < 2M^2$. Shifting to $\nu = s' - q^2/2$ maps $s_R \mapsto +(M^2 - q^2/2)$ and $s_L \mapsto -(M^2 - q^2/2)$, yielding symmetric half-width $\nu_{\mathrm{gap}} = M^2 - q^2/2 > 0$, which closes sharply at $q^2 = 2M^2$.
+\end{proof}
+
+On this open strip ($q^2 \in [0.01, 1.9]$ in $M = 1$ units), twice-subtracted dispersion for the compact Friedrichs bump ($s' \in [1, 2.5]$) reproduces the exact analytic amplitude to maximum relative error $5.55\times 10^{-16}$ (quadrature drift $2.96\times 10^{-13}$). For the full IR-subtracted heavy Friedrichs-Regge cut at $q^2 = 0.25$ and $\nu = 0.5 < \nu_{\mathrm{gap}} = 0.875$, Regge softening pulls the effective high-$s$ spectral slope down to $1.7087 < 2 - 0.8 q^2 = 1.8 < 2$, so the twice-subtracted integral converges absolutely without an ultraviolet cutoff ($0.4360 \to 0.6628 \to 0.8387 \to 0.9015 \to 0.9526$ across $\Lambda = 2.5, 8, 32, 64, 128$; $64 \to 128$ shift $5.67\%$, dual-quadrature drift $4.29\times 10^{-7}$). By contrast, an unsoftened cubic-growth massless pole toy diverges linearly with the upper cutoff ($2.5090 \to 42.5071$ from $\Lambda = 2$ to $32$). Even on the open heavy strip, however, a subtraction ambiguity $c_2 = \pm 1$ spans $50\%$ to $59\%$ of the dispersive real part on $\nu \in [0.1, 0.75]$, and physical massless two-graviton box cuts still open at $s = u = 0$, leaving physical crossed dispersion and $c_2(t)$ matching open.
+
+\paragraph{Massive GR 2PM calibration and backward-pole \texttt{sinpi} cancellation fix.}
+As a massive one-loop triangle control, expanding the Schwarzschild geodesic turning point $G_N M/r_0 = G_N M/b + (G_N M/b)^2 + \dots$ yields the exact second post-Minkowskian eikonal coefficient
+\begin{equation}
+\label{eq:p4_2pm}
+\chi_{\mathrm{2PM}} = \frac{15\pi}{4}\frac{G_N^2 M^2\omega}{\hbar b},
+\qquad 2I_1 + 3I_2 = \frac{15\pi}{4} = 11.780972450961723,
+\qquad I_k = \int_0^{\pi/2}\left[1 + \frac{\sin^2\theta}{1 + \sin\theta}\right]^k d\theta .
+\end{equation}
+Direct quadrature reproduces $15\pi/4$ to $2.22\times 10^{-16}$, and the GR-matched $1/|\mathbf{q}|$ Fourier transform at regulator $\mu/b = 10^{-6}$ matches to $5.00\times 10^{-13}$, whereas the generalized NCQG triangle numerator remains undetermined by the tree absorptive spectrum alone.
+
+The cross-family audit resolved a $1.28\times 10^{-5}$ perturbative-deficit discrepancy at $\alpha = 1000$ between archived calculations and uncovered a backward-pole float64 cancellation bug in the smeared kernel (\nolinkurl{exploratory/}\mbox{\nolinkurl{wave56_b3_}}\allowbreak\nolinkurl{1loop_crossed_inelastic_cuts/kernel.py}). Evaluating $\sin(\pi y_g)$ at $y_g = x\theta$ loses up to $14$ decimal digits in the backward boundary layer $\theta = 1 - q$ ($q \sim 10^{-13}$). Replacing $y_g$ with the algebraically identical symmetric argument $e_g = \min(y_g, z_g)$ produces three exact reconciliations:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Cross-sector reconciliation at $\alpha = 1000$:} On $(hg_{++}, 2J=2)$, the primary rebuild, archived calculation, and independent audit agree to $1.91\times 10^{-14}$ at $-238667.081418617$. The deeper value $-238670.130827$ belongs to $(hh_{++}, 2J=0)$, which earlier runs excluded via a penalized difference-error selector ($5.1377$).
+\item \emph{$2.0\times 10^9\times$ convergence gain on $(hh_{++}, 2J=0)$:} Fixing \texttt{sinpi(eg)} collapses the mesh error between levels 1 and 2 from $5.1223$ to $2.50\times 10^{-9}$ (levels 2 to 3: $8.47\times 10^{-9}$), locking onto the true converged perturbative deficit $-238671.85392503$.
+\item \emph{$37{,}400\times$ forward-cut accuracy gain:} On the equal-helicity forward graviton cut at $\alpha = 316.23$, the relative mismatch against transverse pole convolution drops from $1.305\times 10^{-5}$ to $3.49\times 10^{-10}$ (factor $37{,}400\times$; maximum $3.84\times 10^{-8}$ over all $11$ energies). Meanwhile, the retained $2J \le 12$ sum captures only $3.48\times 10^{-11}$ to $1.54\times 10^{-5}$ of the full forward cut (even after IR subtraction, heavy-bump $hh_{++}$ $2J \le 12$ capture drops from $98.3\%$ at $\alpha = 1$ to $5.27\times 10^{-5}$ at $\alpha = 1000$ while forward-patch support reaches $99.99996\%$), and coupled $hh \to \gamma\gamma$ retains $64.3\%$ wide-angle support at $\alpha = 1$ ($21.0\%$ at $\alpha = 2.5$), requiring explicit crossed mixed-species Born inputs.
+\end{enumerate}
+
+\paragraph{Unitary Cayley dilations and the $\Delta^2$ causal Breit-Wigner EWS theorem.}
+Across all $517$ partial-wave blocks, $\ImPart A_J$ has $0$ negative eigenvalues, $267$ nonzero absorptive blocks, and $266$ strictly positive-definite blocks. Taking the principal Hermitian square root $B = (\ImPart A_J)^{1/2}$ and $H = \RePart A_J$ defines a Hermitian extended $K$-matrix and exact unitary Cayley dilation
+\begin{equation}
+\label{eq:p4_cayley}
+K = \begin{pmatrix} H & B^\dagger \\ B & 0 \end{pmatrix},
+\qquad S = (\I + iK)(\I - iK)^{-1} = \begin{pmatrix} S_{\mathrm{el}} & S_{eX} \\ S_{\mathrm{in}} & S_{XX} \end{pmatrix},
+\qquad \I - S_{\mathrm{el}}^\dagger S_{\mathrm{el}} = S_{\mathrm{in}}^\dagger S_{\mathrm{in}} ,
+\end{equation}
+verified across all $517/517$ blocks (Gram error $\le 7.11\times 10^{-15}$, unitarity $\le 2.01\times 10^{-15}$, optical flux $\le 1.23\times 10^{-15}$; $188/517$ perturbative deficits; $220$-anchor negative-delay counts $116, 60, 20, 60, 132$ across planar, symmetric-exponent, symmetric-prefactor, elastic-Cayley, and dilated-Cayley models). However, pointwise elastic unitarity does not determine proper time delays.
+
+\begin{theorem}[Exact $\Delta^2$ spectral-square theorem and causal Breit-Wigner EWS shift]
+\label{thm:p4_delta_sq}
+Let $S(E)$ be a unitary $2\times 2$ block scattering matrix partitioned into elastic ($\calH_{\mathrm{el}}$) and inelastic ($\calH_X$, projector $P_X = \diag(0, \I_X)$) channels, with EWS time-delay operator $Q(E) = -i S^\dagger S'$. Define the conjugation generator $\Delta = S^\dagger P_X S - P_X$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $\Delta = \Delta^\dagger$, $\Tr\Delta = 0$, and $\Delta^2$ is strictly block-diagonal:
+\begin{equation}
+\label{eq:p4_delta_sq}
+\Delta^2 = \begin{pmatrix} S_{\mathrm{in}}^\dagger S_{\mathrm{in}} & 0 \\ 0 & S_{eX}^\dagger S_{eX} \end{pmatrix} ,
+\end{equation}
+so the nonzero eigenvalues of $\Delta$ occur in exact opposite-sign pairs $\{\pm\sigma_k(S_{\mathrm{in}})\}$.
+\item Under an inelastic channel-basis transformation $W(E) = \diag(\I_{\mathrm{el}}, U_X(E))$ with $U_X(E) = e^{i\phi(E)}\I_X$ and $\phi'(E_0) > 0$, both $S_{\mathrm{el}}$ and the inelastic flux $S_{\mathrm{in}}^\dagger S_{\mathrm{in}}$ remain identically invariant. One-sided dressing $S_L = W S$ shifts $Q_L = Q + \phi'(E_0) S^\dagger P_X S \ge Q$, and under two-sided conjugation $S_C = W S W^\dagger$ the elastic-projected delay $P_{\mathrm{el}} Q_C P_{\mathrm{el}} = P_{\mathrm{el}} Q P_{\mathrm{el}} + \phi'(E_0) S_{\mathrm{in}}^\dagger S_{\mathrm{in}}$ shifts nonnegatively. Yet the full coupled EWS operator transforms as
+\begin{equation}
+\label{eq:p4_ews_conj}
+Q_C(E_0) = W(E_0) Q(E_0) W(E_0)^\dagger + \phi'(E_0)\,\Delta ,
+\end{equation}
+whose negative-eigenvalue branch $-\phi'(E_0)\sigma_{\max}(S_{\mathrm{in}})$ drives $\lambda_{\min}(Q_C)$ arbitrarily negative even when $U_X(E) = \frac{E - E_0 - i\Gamma/2}{E - E_0 + i\Gamma/2}\I_X$ is a strictly causal, upper-half-plane-analytic Breit-Wigner inner factor ($|U_X(E)| \le 1$ on $\ImPart E \ge 0$, $\phi'(E_0) = 4/\Gamma > 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $S$ is unitary and $P_X^2 = P_X = P_X^\dagger$, $\Delta$ is Hermitian and $\Tr(S^\dagger P_X S) = \Tr(P_X)$ gives $\Tr\Delta = 0$. Expanding $\Delta^2 = S^\dagger P_X S - S^\dagger P_X S P_X - P_X S^\dagger P_X S + P_X$ in blocks of $S = \bigl(\begin{smallmatrix} S_{\mathrm{el}} & S_{eX} \\ S_{\mathrm{in}} & S_{XX} \end{smallmatrix}\bigr)$ and applying unitarity $S_{XX}^\dagger S_{XX} + S_{eX}^\dagger S_{eX} = \I_X$ and $S_{\mathrm{el}}^\dagger S_{eX} + S_{\mathrm{in}}^\dagger S_{XX} = 0$ eliminates both off-diagonal blocks ($S_{\mathrm{in}}^\dagger S_{XX} - S_{\mathrm{in}}^\dagger S_{XX} = 0$) and simplifies the diagonal blocks to $S_{\mathrm{in}}^\dagger S_{\mathrm{in}}$ and $\I_X - S_{XX}^\dagger S_{XX} = S_{eX}^\dagger S_{eX}$, proving Eq.~\eqref{eq:p4_delta_sq}. Because $\Delta$ maps $\calH_{\mathrm{el}}$ and $\calH_X$ to each other up to the symmetric spectrum of $\Delta^2$, every nonzero singular value $\sigma_k$ of $S_{\mathrm{in}}$ yields an exact $\pm\sigma_k$ eigenvalue pair of $\Delta$. Differentiating $S_L = W S$ and $S_C = W S W^\dagger$ with $-i W^\dagger W' = \phi'(E) P_X$ yields $Q_L = Q + \phi' S^\dagger P_X S$ and $Q_C = W Q W^\dagger + \phi'(S_C^\dagger P_X S_C - P_X) = W(Q + \phi'\Delta)W^\dagger$, reducing to Eq.~\eqref{eq:p4_ews_conj} at $W(E_0) = -\I_X$ (or $\I$ up to global sign). Since $P_{\mathrm{el}} \Delta P_{\mathrm{el}} = S_{\mathrm{in}}^\dagger S_{\mathrm{in}} \succeq 0$, the projected elastic shift is nonnegative, whereas the full matrix acquires the unbounded negative direction $-\phi'(E_0)\sigma_{\max}(S_{\mathrm{in}})$ as $\Gamma \to 0^+$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption[Audited crossed one-loop cuts, backward-pole fix, and causal Breit-Wigner EWS summary]{Audited crossed one-loop cut, backward-pole \texttt{sinpi} fix, heavy-cut analyticity strip, and causal Breit-Wigner EWS results pinned at \texttt{2e6ebd77} (\path{exploratory/wave56_audit_x_b3_1loop_crossed_inelastic/results/}).}
+\label{tab:p4_crossed_ews}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{0.31\linewidth}rY@{}}
+\toprule
+Audited observable & Certified value & Scope and independent verification result \\
+\midrule
+GR 2PM coefficient $2I_1 + 3I_2 = 15\pi/4$ & $11.780972450961723$ & Quadrature err $2.22\times 10^{-16}$; GR Fourier $5.00\times 10^{-13}$ ($\mu/b=10^{-6}$). \\
+$(hg_{++}, 2J=2, \alpha=1000)$ deficit & $-238667.081418617$ & Reconciles primary and archived values to $1.91\times 10^{-14}$. \\
+$(hh_{++}, 2J=0, \alpha=1000)$ \texttt{sinpi(eg)} fix & $-238671.85392503$ & Mesh err drops $2.0\times 10^9\times$ ($5.1223 \to 2.50\times 10^{-9}$). \\
+Forward-cut transverse match ($\alpha=316.23$) & $3.49\times 10^{-10}$ & $37{,}400\times$ tighter than $1.305\times 10^{-5}$; max $3.84\times 10^{-8}$ over 11 energies. \\
+Heavy-cut strip & $0 < -t < 2M^2$ & Exact symmetric gap $|\nu| < M^2 - q^2/2$; bump err $5.55\times 10^{-16}$. \\
+Heavy Friedrichs-Regge UV slope ($q^2=0.25$) & $1.7087$ & Strictly $< 2 - 0.8q^2 = 1.8 < 2$; UV-convergent ($0.4360 \to 0.9526$). \\
+$517$-block Cayley dilation census & $0 / 267 / 266$ & Neg / absorptive / PD; unitarity $\le 2.01\times 10^{-15}$; flux $\le 1.23\times 10^{-15}$. \\
+$\Delta^2$ identity err ($\alpha=10$, $3\times 3$, $2J=8$) & $7.08\times 10^{-17}$ & Exact $\pm\sigma_k(S_{\mathrm{in}}) = \pm 0.11633, \pm 0.09941, \pm 0.09630$; $\Tr\Delta = 0$. \\
+Causal BW EWS ($\Gamma = 0.04$, $\phi' = 100$) & $-11.5318$ (shift $11.4951$) & One-sided $WS$ ($+0.238$) and $P_{\mathrm{el}}Q_C P_{\mathrm{el}}$ ($+1.171$) stay $\ge 0$; $S_{\mathrm{el}}$ err $0$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:p4_crossed_ews} confirms that the \texttt{sinpi(eg)} fix and IR-subtracted heavy-cut strip resolve numerical artifacts and clarify where UV convergence holds, while leaving physical massless crossed dispersion, generalized triangle matching, and physical inelastic asymptotic states open.
+
 \subsection{Paper VI complete algebraic proof of finite-shell partial-trace obstruction}
 \label{sec:p6_proofs}
 
@@ -1003,8 +1106,93 @@ For the growing compact interior $j \le J - 3$ ($N > 3$), $D_G = N(N+2s)$ and $d
 On the $480$-dimensional Gauss-invariant matter slab ($H = F + E + B$, $T = F + 2E + 3B$, $\|T\|_2 = 8.788626737872$, $\lambda_{\mathrm{eff}} = 4\pi |w|/A$), the exact lower bound \eqref{eq:p6_trace_bound} is attained across all $5$ tested words ($gg, gf, ggg, ggf, gff$) with slope $-1.000000$. Preserving compact angular shells ($[J^2, \delta L_i] = 0$) leaves the interior floor locked at $1.000000\,\lambda_{\mathrm{eff}}\|T\|_2$, whereas $J^2$-breaking Hermitian deformations cancel all $15$ Lorentz relations on the lowest type to $10^{-15}$ only by amplifying the complement norm above Eq.~\eqref{eq:p6_amp_bound} ($2.0000 \ge 1.2000$ on $f_{N3}$, $2.0000 \ge 1.1111$ on $f_{N4}$, and $3.0386 \ge 1.3125$ on $g_{N3}$).
 \end{corollary}
 
+\subsection{Edge-mode, matter-covariant, and observer-clock Lorentz stress tests}
+\label{sec:p6_edge_clock}
+
+Because Theorem~\ref{thm:p6_partial_trace} assumes a tensor-factorized finite Hilbert space $\calH_G \otimes \calH_M$ with fixed-axis scalar matter insertion $\lambda_{\mathrm{eff}}\,\I_G \otimes T$, two independent studies (\path{exploratory/wave56_b2_edge_mode_lorentz/} and cross-family adversarial stress test \path{exploratory/wave56_audit_x_b2_edge_mode_lorentz/}) quantified every candidate escape hatch on the exact $480$-dimensional width-two Gauss-invariant matter slab ($0$ Gauss violations, neutral gap $1.166277859729$, $\|T\|_2 = 8.788626737872$).
+
+\paragraph{Pillar E1: Non-factorized Gauss-coupled edge modes and the $2\sqrt{2/3}$ corner floor.}
+Distributing two fermions across $8$ left and $8$ right orbitals coupled to $4$ vertical gauge link states partitions the $480$-dimensional slab by transverse $\mathbb{Z}_2$ flux $G_{\mathrm{trans}}$ into
+\begin{equation}
+\label{eq:p6_flux_split}
+\dim\calH_{\mathrm{flux}=0} = 8\times 8\times 4 = 256,
+\qquad \dim\calH_{\mathrm{flux}=1} = 2\binom{8}{2}\times 4 = 224,
+\qquad 256 + 224 = 480
+\end{equation}
+(distinct from vertical link parity, which yields $240 + 240$). Decomposing $T = T_{\mathrm{even}} + T_{\mathrm{odd}}$ via $[G_{\mathrm{trans}}, T_{\mathrm{even}}] = 0$ and $\{G_{\mathrm{trans}}, T_{\mathrm{odd}}\} = 0$ gives exact zero reconstruction error, sector norms $\|T_{\mathrm{even}}^{(0)}\|_2 = 6.618429$ and $\|T_{\mathrm{even}}^{(1)}\|_2 = \|T_{\mathrm{even}}\|_2 = 7.921788$, and exact integer $\|T_{\mathrm{odd}}\|_2 = 2.000000$. Imposing the corner Gauss constraint $\calH_{\mathrm{phys}} = \ker(Q_G + Q_{\mathrm{edge}} + Q_M)$ yields an exact dichotomy:
+
+\begin{proposition}[Superselection-sector obstruction and covariant corner boost-boost floor]
+\label{prop:p6_edge_dichotomy}
+Suppose the undeformed rotation and boost generators $(L_i^{(0)}, K_j^{(0)})$ act block-diagonally across corner charge sectors $c \in \{0, 1\}$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item For charge-diagonal bulk stress $T_{\mathrm{even}}$, every first-order Hermitian deformation $(\delta L_x, \delta K_y)$ in $\operatorname{End}(\calH_{\mathrm{phys}})$ obeys the superselection partial-trace lower bound $\|R_{xy}\|_2 \ge \max_c \lambda_{\mathrm{eff}} \|T_{\mathrm{even}}^{(c)}\|_2$ (normalized floor $1.000000$), even when $(\delta L_x, \delta K_y)$ mixes corner charge sectors ($Q_{\mathrm{edge}}$-violating deformations).
+\item For flux-changing boundary hopping $T_{\mathrm{odd}}$, the global trace vanishes ($\Tr T_{\mathrm{odd}} = 0$), yet identical-sector generators ($L_i^{(0)} = L_i^{(1)}$) preserve the off-diagonal block partial-trace identity $\Tr_G([L_x\otimes\I_M, \delta K_y]_{01}) = 0$, locking the floor at $1.000000$.
+\item Dressing $T_{\mathrm{odd}}$ with a covariant spin-$0 \oplus 1$ corner intertwiner ($V_0 \leftrightarrow V_1$) cancels all $9$ rotation-boost relations $[L_i, K_j] - i\epsilon_{ijk} K_k$ to machine precision ($\le 7.67\times 10^{-16}$ across $f_{N3}$ to $g_{N8}$; $2.78\times 10^{-16}$ on the $U(1)$ control), while the finite Hermitian corner mode retains an exact first-order boost-boost obstruction of
+\begin{equation}
+\label{eq:p6_corner_sqrt}
+\frac{\|[K_i, K_j] + i\epsilon_{ijk} L_k\|_2}{\lambda_{\mathrm{eff}} \|T_{\mathrm{odd}}\|_2} = 2\sqrt{\frac{2}{3}} = 1.632993162 \qquad \left(\text{exact square } \frac{8}{3}\right)
+\end{equation}
+on each of the three boost-boost pairs.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In sector block $cc$, the diagonal block of $[L_x^{(0)}, \delta K_y]$ is $L_x^{(0,c)}(\delta K_y)_{cc} - (\delta K_y)_{cc} L_x^{(0,c)}$ because $L_x^{(0)}$ has zero off-diagonal blocks; its partial trace over $\calH_G^{(c)}$ vanishes identically regardless of whether $(\delta K_y)_{c c'} \neq 0$ for $c \neq c'$. The same argument gives $\Tr_G([L_x, \delta K_y]_{01}) = 0$ when $L_x^{(0)} = L_x^{(1)}$, locking $T_{\mathrm{odd}}$ at $1.000000$. Promoting the corner to $V_0 \oplus V_1$ supplies Cartesian spin-1 intertwiners $e_j: V_0 \to V_1$ transforming as $[L_i^{\mathrm{edge}}, e_j] = i\epsilon_{ijk} e_k$, closing all $9$ rotation-boost relations identically; evaluating the Hermitian boost-boost commutator on the finite spin-$0\oplus 1$ corner yields exact operator-norm square $8/3$ and ratio $2\sqrt{2/3}$. Breaking $Q_{\mathrm{edge}}$ in the undeformed rotation $L_x^{(0)} \mapsto L_x^{(0)} + 0.25(\sigma_x^{\mathrm{edge}}\otimes\I_G)$ immediately violates Gauss invariance ($\|[L_x, Q_{\mathrm{edge}}]\|_2 = 0.500$) and $SO(3)$ closure ($0.250$).
+\end{proof}
+
+\paragraph{Pillar E2: Matter-covariant generators, entangling deformations, and Whitehead coboundaries.}
+Activating matter rotations $L_i^M$ on spin-$j_M$ multiplets and allowing arbitrary entangling deformations in $\operatorname{End}(\calH_G \otimes \calH_M)$ never lowers Paper~VI's $1.000000$ full-shell floor for scalar insertions ($[L_i^M, T] = 0$, including globally traceless two-multiplet scalars $j = 0 \oplus 1/2$). Canceling all $15$ relations on the interior of $f_{N=2} \otimes V_1$ to $\le 4.94\times 10^{-15}$ still forces complement edge blowup $\|Q R_{xy} Q\|_2 = 2.0000 \ge D_G / d_Q = 1.5000$. Promoting the insertion to a covariant spin-1 matter vector $(T_x, T_y, T_z)$ closes all $9$ $[L_i, K_j]$ relations to $\le 4.61\times 10^{-16}$, yet non-coboundary vectors ($T_j = L_j^M$ or $\{J^2, L_j^M\}/2$) retain boost-boost defects $1.041008$ to $1.570406$ on Hermitian truncated $f_{N3}$ matter and $2.000000$ ($1.500000$ after optimal $\delta L$) even on exact non-Hermitian $4$-dimensional $(1/2, 1/2)$ controls. Exact $15$-relation finite-dimensional closure occurs strictly for Whitehead coboundaries $T_j = [\Phi_M, K_j^M]$ ($9.25\times 10^{-16}$ on the non-Hermitian $(1/2, 1/2)$ control at non-Hermiticity cost $\|K_M - K_M^\dagger\|_2 = 2.0$; $3.83\times 10^{-16}$ on classical Hermitian $f_{N3}$ and $2.58\times 10^{-7}$ on real-$q$ $A = 2^{14}$ where the undeformed top-shell boost-boost defect $5.4082$ persists).
+
+\paragraph{Pillar E3: Smooth-Gamma observer clocks, shared-register boost residual, and Lanczos cutoff norm.}
+On a finite $K_{\mathrm{cl}}$-level 1D scalar clock $(q_{\mathrm{cl}}, p_{\mathrm{cl}})$, the compressed canonical commutator satisfies the exact telescoping trace-zero identity
+\begin{equation}
+\label{eq:p6_clock_1d}
+[p_{\mathrm{cl}}, q_{\mathrm{cl}}] = -i\I + i K_{\mathrm{cl}}\,|K_{\mathrm{cl}}-1\rangle\langle K_{\mathrm{cl}}-1|,
+\qquad \Tr([p_{\mathrm{cl}}, q_{\mathrm{cl}}]) = 0 ,
+\end{equation}
+closing $[p_{\mathrm{cl}}, q_{\mathrm{cl}}] + i\I$ on interior pixels to $5.08\times 10^{-14}$ while concentrating a $+i(K_{\mathrm{cl}}-1)$ spike on the ceiling pixel (full operator norm $K_{\mathrm{cl}} = 128$). On smooth-Gamma headroom states ($k_{\mathrm{cl}} = 28$, $\beta = 1.25$, $A = 2^{23}$), this 1D clock reduces $[L_x, K_y]$ to $1.44\times 10^{-7}$ only by breaking $SO(3)$ at $O(1)$ ($\|q_{\mathrm{cl}}\psi\|_2 = 6.8385$, minimum $1.1938$) while leaving $[L_y, K_x] = 1.000000$; enforcing exact $SO(3)$ restores the $1.000000$ fixed-axis floor.
+
+Promoting the observer to a covariant $3$-clock orbital system $(\mathbf{q}, \mathbf{p}, \mathbf{L}_{\mathrm{obs}} = \mathbf{q}\times\mathbf{p})$ with relativistic matter-coupled dispersion and unitary cavity dressing,
+\begin{equation}
+\label{eq:p6_clock_3d}
+H_{\mathrm{obs}}(T) = \sqrt{P^2 + m^2 + 2m\lambda_{\mathrm{eff}} T},
+\qquad K_i^{\mathrm{obs}} = \frac{1}{2}\bigl\{q_i, H_{\mathrm{obs}}(T)\bigr\},
+\qquad U = \exp(-i Q_{\mathrm{grav}}\otimes p_r) ,
+\end{equation}
+preserves Hermiticity ($6.21\times 10^{-14}$) and exact $SO(3)$ closure ($3.71\times 10^{-14}$). On the non-tautological headline smooth-Gamma state ($l = 1, m = +1, \omega_0 = 0$, $\langle L_z\rangle = +1.0$, $A = 2^{23}$, $N = 16$, $K_{\mathrm{cl}} = 128$, $k_{\mathrm{cl}} = 28$, $l_{\max} = 3$) with an independent dressing clock, the primary quadrature proxy reaches $2.97\times 10^{-7}$ (independent full all-15 residual $2.997\times 10^{-7}$, decay ratio $5.10\times 10^{-14}$ from $K_{\mathrm{cl}} = 16$ to $128$). However, the cross-family audit established five decisive structural limits:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Tensor-product cross-term identity:} For independent registers, $R = R_G \otimes \I + \I \otimes R_O$ satisfies $\|R(\phi\otimes\psi)\|^2 = \|R_G\phi\|^2 + \|R_O\psi\|^2 + 2\RePart(\langle R_G\phi, \phi\rangle\langle\psi, R_O\psi\rangle)$ (explicit Kronecker witness: exact norm $3$ versus quadrature $\sqrt{5}$), so separately maximized quadrature does not bound general joint norms.
+\item \emph{State, entanglement, and Brown-York ceiling sensitivity:} Independent-clock residuals cross the $10^{-6}$ tolerance on excited geometry ($j = 4, m = 2, \omega_0 = 4$: $1.486\times 10^{-6}$) and on coherent matter-entangled branches across stress eigenvalues $\tau = -5.62107, 8.78863$ ($1.064\times 10^{-6}$), while ceiling stamps $q = 124, 127$ ($\omega_0 = 4$) are removed completely by the $\omega + q \le K_{\mathrm{cl}} - 1$ cap (total removed probability $6.486\times 10^{-36}$ on the shape-28 profile).
+\item \emph{Shared-register mixed boost-boost residual ($1.013\times 10^5$):} Identifying the dressing clock with the orbital radial register on $\calH_G \otimes \calH_{\mathrm{obs}} \otimes \calH_M$ (compressed to $\omega + q \le K_{\mathrm{cl}} - 1$) activates the mixed commutator $[K_i^G, K_j^{\mathrm{obs}}] + [K_i^{\mathrm{obs}}, K_j^G]$, driving the boost-boost residual on the headline state to $1.013\times 10^5$ ($1.01338\times 10^5$; excited state $2.060\times 10^5$; ceiling stamp $q = 123$: $3.691\times 10^8$), even while rotation-boost residuals remain $1.293\times 10^{-7}$.
+\item \emph{Quadratic Lanczos operator-norm blowup ($3.32\times 10^9$):} The full truncated-grid $xy$ boost-boost norm diverges quadratically in $K_{\mathrm{cl}}$: Lanczos estimates climb from $2.0341\times 10^9$ ($K_{\mathrm{cl}} = 128, l_{\max} = 3$) to $3.1811\times 10^9$ ($K_{\mathrm{cl}} = 160, l_{\max} = 3$; ratio $1.564 \approx (160/128)^2 = 1.5625$) and $3.3198\times 10^9$ ($3.32\times 10^9$ at $K_{\mathrm{cl}} = 160, l_{\max} = 4$), while the angular-wall state sits at $3.1753\times 10^7$ ($l_{\max}=3$) to $3.3848\times 10^7$ ($l_{\max}=4$).
+\item \emph{Persistent fixed-axis scalar obstruction:} On the same $SO(3)$-exact orbital observer, Paper~VI's raw fixed-axis scalar insertion $\I_G \otimes \I_{\mathrm{obs}} \otimes T$ retains exact normalized floor $1.000000$, confirming that covariant mass-shell dressing is strictly required.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption[Audited edge-mode, matter-covariant, and observer-clock Lorentz stress tests]{Audited edge-mode, matter-covariant, and observer-clock Lorentz stress-test summary on the $480$-dim slab ($\|T\|_2 = 8.788626737872$, pinned at \texttt{2e6ebd77}; \path{exploratory/wave56_audit_x_b2_edge_mode_lorentz/results/physics.json}).}
+\label{tab:p6_edge_clock}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{0.30\linewidth}rrY@{}}
+\toprule
+Regime / stress test & $[L_i, K_j]$ rel. & $[K_i, K_j]$ / all-15 & Exact structural outcome \\
+\midrule
+E1 $T_{\mathrm{even}}$ ($256 + 224$, $Q_{\mathrm{edge}}$-mix) & $1.000000$ & $1.000000$ & Superselection diagonal trace locks floor ($Z_2$ and $U(1)$). \\
+E1 $T_{\mathrm{odd}}$ same-sector vs.\ spin-$0\oplus 1$ & $7.67\times 10^{-16}$ & $2\sqrt{2/3} = 1.632993$ & Same-sector stays $1.000000$; covariant corner leaves $8/3$ sq.\ floor. \\
+E2 scalar / entangling ($f_{N2}\otimes V_1$) & $1.000000$ & Edge $2.0000 \ge 1.5$ & Full-shell floor $1.000000$; interior cancel forces edge blowup. \\
+E2 spin-1 vector vs.\ coboundary & $4.61\times 10^{-16}$ & $1.041008$ / $9.25\times 10^{-16}$ & Non-coboundary obstructed ($2.0$ non-Herm.); coboundary closes. \\
+E3a 1D scalar clock ($K_{\mathrm{cl}}=128$) & $1.44\times 10^{-7}$ & Full norm $128.0$ & Breaks $SO(3)$ ($\|q_{\mathrm{cl}}\psi\|_2 = 6.8385$); $[L_y, K_x]=1.000000$. \\
+E3b 3-clock indep.\ headline ($l=1,\omega_0=0$) & $4.84\times 10^{-10}$ & $2.997\times 10^{-7}$ & Proxy $2.97\times 10^{-7}$; excited $\omega_0=4$: $1.486\times 10^{-6}$; ent.\ $1.064\times 10^{-6}$. \\
+E3b 3-clock shared radial register & $1.293\times 10^{-7}$ & $1.013\times 10^5$ & Mixed $[K_i^G, K_j^{\mathrm{obs}}]$ on $\omega+q\le K-1$; excited $2.060\times 10^5$. \\
+E3b full Lanczos cutoff ($K=160, l_{\max}=4$) & $3.71\times 10^{-14}$ ($SO(3)$) & $3.32\times 10^9$ & Exact $3.3198\times 10^9$ ($2.0341\times 10^9$ at $128/3$); angular wall $3.38\times 10^7$. \\
+E3b raw fixed-axis scalar $\I_G\otimes\I_{\mathrm{obs}}\otimes T$ & $1.000000$ & $1.000000$ & Exact $SO(3)$ leaves Paper~VI fixed-axis floor intact. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 % ==============================================================================
-\section{Paper V Particle-Cosmology, Baryogenesis, and Vacuum-Energy Equations}
+\section{Paper V Particle-Cosmology, Vacuum Sequestering, and Palatini-Holst FRG Equations}
 \label{sec:paper5}
 % ==============================================================================
 
@@ -1133,6 +1321,208 @@ Analytically, the uncoupled Li future-horizon HDE slope $w_a = \frac{\sqrt{\Omeg
 w_a(a=1) = \frac{B}{3(2-\Delta)}\left[(1 - \Omega)X + \frac{\Delta}{2}(-3 - f_r + \Omega X)\right] .
 \end{equation}
 The independent audit proved that Barrow's local derivative is not universally positive across the original optimization box: at $(q_b, \Delta, \Omega_0, \Omega_{r0}) = (0.4, 0.4, 0.94, 9.2\times 10^{-5})$, $w_a = -0.0128310 < 0$ (and secant $3[w(0.5)-w(0)] = -0.0079713 < 0$). Even so, the best-fitting Barrow cosmology still carries $w_a = +0.5592$, violates future-horizon locality, and misses DESY5 ($\Delta\chi^2 = 60.55$). A physical derivation of the observed vacuum energy remains open.
+
+\subsection{Causal-diamond vacuum sequestering, chiral \texorpdfstring{$\mathbb{Z}_3$}{Z3} orbifolds, and coupled cosmological fits}
+\label{sec:p5_sequestering}
+
+To test whether causal-diamond vacuum sequestering, order-three heterotic orbifolds, or canonical late-time scalar potentials resolve the vacuum-energy gap without fifth-force or phantom instabilities, two independent offline dossiers (\path{exploratory/wave57_b1_sequestered_diamond_cc/} and cross-family adversarial audit \path{exploratory/wave57_audit_x_b1_sequestered_diamond_cc/}) evaluated all three mechanisms.
+
+\paragraph{Global and local four-form sequestering and the nonlinear $\sigma(\Lambda)$ counterexample.}
+In Kaloper-Padilla global sequestering \cite{KaloperPadilla2014}, coupling the matter action with a global scale parameter $\lambda$ and bare vacuum-energy term $\Lambda$ through $\lambda^4\calL_m(\lambda^{-2} g, \psi) + \sigma(\Lambda/(\lambda^4\mu^4))$ imposes two global variational constraints that fix $4\Lambda = \langle T^\mu{}_\mu\rangle$ in the protected-matter frame, reducing the metric field equation on a finite four-volume $V_4$ to
+\begin{equation}
+\label{eq:p5_global_seq}
+M_P^2 G_{\mu\nu} = T_{\mu\nu} - \frac{1}{4}g_{\mu\nu}\langle T^\alpha{}_\alpha\rangle,
+\qquad \langle X\rangle = \frac{\int d^4x\,\sqrt{-g}\,X}{\int d^4x\,\sqrt{-g}} .
+\end{equation}
+Under any spacetime-constant vacuum shift $T_{\mu\nu} \to T_{\mu\nu} - C g_{\mu\nu}$, the trace average shifts by $-4C$ and cancels identically (verified to exact rational zero across $121$ signed magnitudes spanning $120$ decades, versus $10^{120}$ unsequestered control; unsequestered benchmarks equal $6.375\times 10^{43}$ QCD, $1.459\times 10^{56}$ EW, $3.984\times 10^{58}$ SUSY, $6.375\times 10^{111}$ unification, and $1.009\times 10^{113}$ species in observed $\rho_{\Lambda,\mathrm{obs}}$ units).
+
+In the local four-form realization \cite{KaloperPadilla2016}, adding $\sigma(\Lambda/\mu^4) F + \hat\sigma(\kappa^2/M_P^2)\hat F$ to the bulk Einstein-Hilbert and matter action yields $d\Lambda = d\kappa^2 = 0$ from three-form variations, while the integrated scalar equations fix
+\begin{equation}
+\label{eq:p5_local_4form}
+V_4 = \frac{\sigma'(\Lambda/\mu^4)\,\Phi}{\mu^4},
+\qquad \langle R\rangle = -\frac{2\mu^4\,\hat\sigma'(\kappa^2/M_P^2)\,\hat\Phi}{M_P^2\,\sigma'(\Lambda/\mu^4)\,\Phi},
+\qquad \Delta\Lambda = \frac{\kappa^2\langle R\rangle}{4} = -\frac{\kappa^2\mu^4\,\hat\sigma'\,\hat\Phi}{2 M_P^2\,\sigma'(\Lambda/\mu^4)\,\Phi} ,
+\end{equation}
+where $\Phi, \hat\Phi$ are the four-form fluxes. Exact shift invariance at fixed flux requires linear $\sigma$; generic nonlinear $\sigma(\Lambda/\mu^4)$ breaks cancellation sharply:
+
+\begin{proposition}[Exact nonlinear $\sigma(\Lambda)$ fixed-flux $25/132$ counterexample]
+\label{prop:p5_nonlinear_sigma}
+Set $\mu = M_P = \kappa = \Phi = \hat\Phi = \hat\sigma' = 1$ in Eq.~\eqref{eq:p5_local_4form}, so $\Delta\Lambda(\Lambda) = -1/(2\sigma'(\Lambda))$. For linear $\sigma(x) = x$, $\Delta\Lambda$ is constant and shift-invariant (residual $0$). For quadratic $\sigma(x) = x + \frac{1}{10}x^2$ at initial $\Lambda_0 = 1$ shifted by $C = -5$ ($\Lambda_1 = \Lambda_0 - C = 6$), the fixed-flux residual shifts from $\Delta\Lambda(1) = -5/12$ to $\Delta\Lambda(6) = -5/22$, leaving exact nonzero mismatch
+\begin{equation}
+\label{eq:p5_25_132}
+\Delta\Lambda(6) - \Delta\Lambda(1) = -\frac{5}{22} - \left(-\frac{5}{12}\right) = \frac{25}{132} \neq 0
+\end{equation}
+unless the flux ratio $\hat\Phi/\Phi$ is retuned by exact factor $11/6$. For exponential $\sigma(x) = e^x$ under shift $C = 10$, $\Delta\Lambda$ is amplified by $e^{10} = 2.20265\times 10^4$.
+\end{proposition}
+
+\begin{proof}
+Differentiating $\sigma(x) = x + x^2/10$ gives $\sigma'(x) = 1 + x/5$. At $\Lambda_0 = 1$, $\sigma'(1) = 6/5$ gives $\Delta\Lambda(1) = -1/(2\cdot 6/5) = -5/12$. Shifting $\Lambda \mapsto \Lambda_0 - C = 1 - (-5) = 6$ gives $\sigma'(6) = 11/5$ and $\Delta\Lambda(6) = -5/22$, leaving exact difference $-5/22 - (-5/12) = (-30 + 55)/132 = 25/132$ and requiring compensatory flux ratio $\sigma'(6)/\sigma'(1) = 11/6$ to restore invariance.
+\end{proof}
+
+\paragraph{FLRW causal-diamond histories and the exact $99/35840$ radiation benchmark.}
+On a spatially flat FLRW diamond with conformal radius $r(\eta) = \min(\eta - \eta_i, \eta_f - \eta)$ and volume element $dV_4 = \frac{4\pi}{3}a(\eta)^4 r(\eta)^3\,d\eta$, the Kodama-frame round-sphere Brown-York energy $E_{\mathrm{BY}} = \frac{R}{G_N}[1 - \sqrt{1 - H^2 R^2}]$ satisfies $E_{\mathrm{BY}} \le R/G_N$ on the untrapped region $HR \le 1$. In pure radiation ($a(\eta) \propto \eta$, $x = \eta/\eta_f \in [0, 1]$), the dimensionless four-volume integral evaluates in exact rational form to
+\begin{equation}
+\label{eq:p5_99_35840}
+\int_0^1 x^4 \min(x, 1-x)^3\,dx
+= \int_0^{1/2} x^7\,dx + \int_{1/2}^1 x^4(1-x)^3\,dx
+= \frac{1}{2048} + \frac{163}{71680} = \frac{99}{35840} ,
+\end{equation}
+verified to relative error $2.20\times 10^{-15}$ by $64$-node Gauss-Legendre quadrature. A step jump $J$ across a phase transition splits the four-volume into fractions $f_{\mathrm{before}} + f_{\mathrm{after}} = 1$ and leaves exact trace-subtracted residuals $-J f_{\mathrm{after}}$ before the transition and $+J f_{\mathrm{before}}$ after it. Table~\ref{tab:p5_diamonds} lists all $7$ audited EW ($z = 10^{15}$, $J = 246^4\GeV^4$) and QCD ($z = 10^{12}$, $J = 0.2^4\GeV^4$) causal-diamond histories (independent $u = \sqrt{a}$ integration agrees to $1.99\times 10^{-15}$), showing that late-epoch residuals decay strongly as the diamond expands while pre-transition epochs retain huge backreaction proxies ($-1.459\times 10^{56}$ EW, $-6.375\times 10^{43}$ QCD).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption[Audited FLRW causal-diamond EW and QCD phase-transition residuals]{Audited FLRW causal-diamond untrapped volume fractions ($HR \le 1$) and trace-subtracted EW / QCD vacuum residuals in observed $\rho_{\Lambda,\mathrm{obs}}$ units (\path{exploratory/wave57_b1_sequestered_diamond_cc/results/s1.json} and independent audit \path{probe2_s1_s2.json}; \texttt{n/a} marks an absent epoch).}
+\label{tab:p5_diamonds}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$a_{\mathrm{init}}$ & $a_{\mathrm{final}}$ & Untrapped $V_4$ frac. & EW before / after & QCD before / after \\
+\midrule
+$0$ & $10^{-14}$ & $0.8232$ & $-1.459\times 10^{56}$ / $+6.603\times 10^{49}$ & $0$ / \texttt{n/a} \\
+$0$ & $10^{-11}$ & $0.8232$ & $-1.459\times 10^{56}$ / $+6.603\times 10^{25}$ & $-6.374\times 10^{43}$ / $+2.885\times 10^{37}$ \\
+$0$ & $0.01$ & $0.6644$ & $-1.459\times 10^{56}$ / $+3.178\times 10^{-44}$ & $-6.375\times 10^{43}$ / $+1.389\times 10^{-32}$ \\
+$0$ & $1$ & $0.6323$ & $-1.459\times 10^{56}$ / $+7.601\times 10^{-56}$ & $-6.375\times 10^{43}$ / $+3.321\times 10^{-44}$ \\
+$0$ & $2$ & $0.6359$ & $-1.459\times 10^{56}$ / $+9.081\times 10^{-57}$ & $-6.375\times 10^{43}$ / $+3.968\times 10^{-45}$ \\
+$0$ & $10$ & $0.6568$ & $-1.459\times 10^{56}$ / $+1.028\times 10^{-57}$ & $-6.375\times 10^{43}$ / $+4.491\times 10^{-46}$ \\
+$0.001$ & $1$ & $0.6361$ & \texttt{n/a} / $0$ & \texttt{n/a} / $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Chiral $\mathbb{Z}_3$ worldsheet-fermion orbifolds and the exact $\mathrm{mod}\;2$ parity barrier against $a_0 = -129$.}
+Across all $17$ pure $\mathbb{Z}_3$-shifted Narain lattice compactifications of the tachyon-free $\mathrm{SO}(16)\times\mathrm{SO}(16)$ heterotic string ($50$-dps $S, T$ errors $\le 6.42\times 10^{-50}$; $120/145$-dps 4D Schwinger cancellations $34.91$ dex at $\tau_2 = 0.08$ and $59.76$ dex at $\tau_2 = 0.05$), every level remains divisible by $8$ ($a_0 \in \{-2016, -2032, -2048\}$; correcting a box-truncation bug in $7/17$ primary scan rows where $\sqrt{\mathrm{limit}\cdot r}$ omitted factor $4$ raises geometric $R^2 = 9$ $\gcd$ from $32$ to exact $96$). Moving outside pure Narain shifts, the cross-family audit constructed explicit freely-acting chiral $\mathbb{Z}_3$ worldsheet-fermion orbifolds acting on $\mathrm{SO}(8)_R \times \mathrm{SO}(16)_1 \times \mathrm{SO}(16)_2$ paired with an order-$3$ winding shift at $R^2 = 36$ (guaranteeing $\Delta h_L + \Delta h_R \ge R^2/(2N^2) = 2 > 3/2$, hence $100\%$ tachyon-free in every twisted sector; $50$-dps $S \le 3.24\times 10^{-49}$, $T \le 2.42\times 10^{-50}$):
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Generic $T^5$ ($\texttt{Z3\_chiral\_A}$): $n_B(0) = 562$, $n_F(0) = 1216$, yielding $a_0 = -654 \equiv 2 \pmod 8$.
+\item Adding $1$ or $5$ self-dual circles: $n_B(0) = 566$ ($a_0 = -650 \equiv 6 \pmod 8$) and $n_B(0) = 582$ ($a_0 = -634 \equiv 6 \pmod 8$).
+\end{itemize}
+Although these chiral $\mathbb{Z}_3$ models constructively break the pure-Narain $0 \pmod 8$ barrier, the \texttt{C1a-N1} target $a_0 = -129$ stays strictly excluded by an exact parity theorem:
+
+\begin{proposition}[Exact $\mathrm{mod}\;2$ parity barrier against $a_0 = -129$]
+\label{prop:p5_mod2_barrier}
+In four-dimensional Lorentz-invariant string vacua, CPT forces $n_F(0) \equiv 0 \pmod 2$. In every diagonal complex-fermion $\mathbb{Z}_N$ orbifold, fixed-point-free pairing $p \leftrightarrow -p$ of massless NS states and sector pairing $h \leftrightarrow N - h$ force $n_B(0) \equiv 0 \pmod 2$. Likewise, across all $1{,}512$ level-matched real-fermion/boson $\mathbb{Z}_2$ twists ($216$ tuples times $7$ values of $r_B$) of $\mathrm{SO}(16)\times\mathrm{SO}(16)\times T^6$,
+\begin{equation}
+\label{eq:p5_mod2}
+n_B(0) = (8 - k) N_L^{(+)} + k N_L^{(-)} \equiv k\bigl(N_L^{(+)} + N_L^{(-)}\bigr) = k(248 + 2 n_{\mathrm{self}}) \equiv 0 \pmod 2 ,
+\end{equation}
+so $a_0 = n_B(0) - n_F(0) \equiv 0 \pmod 2$, making odd $a_0 = -129$ unreachable across all tested orbifold classes.
+\end{proposition}
+
+\paragraph{Uncapped canonical scalars vs.\ CPL ($+2.746$ gap) and coupled $\theta_* + r_d(\omega_b, \omega_m)$ fits.}
+Rebuilding all $42$ baseline DESI DR2 BAO + SN (DESY5 $N = 1{,}829$, Pantheon+ $N = 1{,}590$ after $z_{\mathrm{HD}} > 0.01$, Union3 $N = 22$) + CMB calibration fits to $\max|\Delta\chi^2| = 5.16\times 10^{-8}$ confirmed zero tree-level laboratory shifts (electron $g-2$, Casimir, MICROSCOPE) for both rigid four-form and gravity-only canonical scalars inside local Einstein-Hilbert EFT, while exposing two quantitative sensitivities:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Uncapped canonical scalar vs.\ CPL ($+2.746$ gap) and $4{,}096$-Sobol posterior bias:} The primary DESY5 and Union3 quadratic thawing fits hit an artificial upper bound $f \le 1.0$. Uncapping $f \le 10$ across $4{,}096$ Sobol importance draws (\texttt{ESS} $= 2027.2$) reveals that $> 57\%$ of the true \texttt{rd\_om\_DESY5} posterior lies above $f = 1.0$ ($f = 1.071\,[0.728, 1.440]$), shifting median $w_0$ by $+0.0323$ ($-0.9067 \to -0.8745$) and expanding $68\%$ credible widths by $1.88\times$ ($w_0$) and $2.18\times$ ($w_a$). Scanning quadratic masses $m/H_0 \in [0.5, 3.0]$ and cosine/hilltop axion potentials ($w \ge -1$, ghost-free) narrows the DESY5 gap-to-CPL from $+3.679$ (capped thawing $\Delta\chi^2 = -10.459$) to $+3.093$ for strictly positive $V_{\mathrm{base}} = 0$ PNGB ($\Delta\chi^2 = -11.045$) and $+2.746$ for a sequestered AdS-offset hilltop ($V_{\mathrm{base}} = -9.098 < 0$, $\Delta\chi^2 = -11.392$), demonstrating that no ghost-free canonical scalar closes the remaining $+2.746$ DESY5+DESI preference for phantom crossing ($\Delta\chi^2_{\mathrm{CPL}} = -14.138$).
+\item \emph{Physically coupled $\theta_* + r_d(\omega_b, \omega_m)$ calibration:} Replacing an uncoupled nuisance drag ruler $r_d \in [138, 158]\,\mathrm{Mpc}$ with the physically coupled \texttt{CAMB}-calibrated Hu-Sugiyama drag redshift ($z_{\mathrm{drag}} = 1059.94$ at Planck fiducial) plus baryon-loaded sound-horizon integral ($r_d \approx 147.3$ to $147.7\,\mathrm{Mpc}$) raises DESY5 rigid $\chi^2$ by $+1.868$ ($1659.037 \to 1660.905$) and sharpens DESY5 thawing $\Delta\chi^2$ by $-1.610$ ($-7.891 \to -9.501$) and CPL by $-1.852$ ($-13.569 \to -15.421$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption[Audited uncapped canonical scalar vs.\ CPL and coupled CMB sound-horizon fits]{Audited uncapped canonical scalar ($w \ge -1$) versus CPL fits (Planck \texttt{rd\_om}) and physically coupled $\theta_* + r_d(\omega_b, \omega_m)$ fits across DESY5, Pantheon+, and Union3 (\path{exploratory/wave57_audit_x_b1_sequestered_diamond_cc/results/probe3_s3_cosmology.json}).}
+\label{tab:p5_cosmo_coupled}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{0.34\linewidth}rrrrY@{}}
+\toprule
+Calibration / Model & $\chi^2$ & $\Delta\chi^2$ & Gap / Shift & $r_d$ (Mpc) & Best $(w_0, w_a)$ or $V_{\mathrm{base}}$ \\
+\midrule
+\texttt{rd\_om} DESY5: $\Lambda$CDM / rigid & $1659.623$ & $0.000$ & $+14.138$ & $147.09$ & $(-1.000, 0.000)$; $V_{\mathrm{base}} = +0.695$ \\
+\texttt{rd\_om} DESY5: capped thawing ($f \le 1$) & $1649.163$ & $-10.459$ & $+3.679$ & $147.09$ & $(-0.883, -0.181)$; active cap $f=1$ \\
+\texttt{rd\_om} DESY5: uncapped quad ($m/H_0=0.5$) & $1648.961$ & $-10.662$ & $+3.477$ & $147.09$ & $(-0.870, -0.243)$; $V_{\mathrm{base}} = -1.842$ \\
+\texttt{rd\_om} DESY5: cosine hilltop ($V_{\mathrm{base}}=0$) & $1648.577$ & $-11.045$ & $+3.093$ & $147.03$ & $(-0.868, -0.341)$; positive PNGB \\
+\texttt{rd\_om} DESY5: cosine hilltop (AdS offset) & $1648.230$ & $-11.392$ & $+2.746$ & $147.01$ & $(-0.804, -0.733)$; $V_{\mathrm{base}} = -9.098$ \\
+\texttt{rd\_om} DESY5: CPL phantom control & $1645.485$ & $-14.138$ & $0.000$ & $147.09$ & $(-0.789, -0.655)$; phantom-crossing \\
+\midrule
+Coupled $\theta_* + r_d$: DESY5 rigid / thawing / CPL & $1660.905$ & $-9.501$ / $-15.421$ & $-1.610$ / $-1.852$ & $147.47$ / $147.67$ & Shift vs.\ uncoupled $\theta_*$; rigid $+1.868$ \\
+Coupled $\theta_* + r_d$: Pan+ rigid / thawing / CPL & $1417.350$ & $-2.784$ / $-5.697$ & $-0.640$ / $-0.867$ & $147.51$ / $147.62$ & Rigid $+0.939$ vs.\ uncoupled $\theta_*$ \\
+Coupled $\theta_* + r_d$: Union3 rigid / thawing / CPL & $40.003$ & $-4.313$ / $-11.118$ & $-0.623$ / $-0.890$ & $147.52$ / $147.67$ & Rigid $+0.891$ vs.\ uncoupled $\theta_*$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Single 4D Palatini-Holst action, exact identities, and the plateau \texorpdfstring{$\xi_E = -\xi_{\mathrm{inf}}$}{xiE = -xiinf} sign obstruction}
+\label{sec:p5_holst_frg}
+
+To test whether the perturbative species scale $\mathrm{R3}$ ($\Lambda_{\mathrm{sp}}(411)$) and discrete isolated-horizon level $\mathrm{R4}$ ($k(A)$) unify inside a single Lorentzian four-dimensional action, two independent dossiers (\path{exploratory/wave57_b5_master_holst_action_frg/} and cross-family adversarial refutation \path{exploratory/wave57_audit_x_b5_master_holst_action_frg/}) audited the Palatini-Holst + \texttt{C1a-N1} action, collider and ringdown bounds, and coupled one-loop Wetterich functional renormalization-group (FRG) flows.
+
+\paragraph{Single 4D Lorentzian Palatini-Holst action and $9/9$ exact symbolic identities.}
+Coupling the Lorentzian Palatini-Holst gravity action to the exact \texttt{C1a-N1} pure-Dirac matter content ($(N_S, N_W, N_D, N_V) = (15, 84, 42, 12)$, $(B, F) = (39, 168)$, $W = 411$, $g_{*,\mathrm{UV}} = 186.0$, $\STr(M^0) = -129$, non-minimal scalar curvature sum $\sum_i \xi_i = 4\xi_H + \xi_S = 38.3$) and the 2D isolated-horizon Chern-Simons symplectic term \cite{PerezRovelli2006,Mercuri2006,EngleNouiPerezPranzetti2010} gives
+\begin{align}
+S[e,\omega,A,\phi,\psi] &= \frac{1}{16\pi G_N}\int d^4x\,e\,e_I^\mu e_J^\nu P^{IJ}{}_{KL}(\gamma) F_{\mu\nu}^{KL}(\omega)
+- \int d^4x\,e\left[\frac{1}{2}\sum_i \xi_i R(e)\phi_i^2 + V(\phi) + \frac{1}{4}F_{\mu\nu}^a F^{a\mu\nu}\right] \nonumber \\
+&\quad + \int d^4x\,e\sum_{f=1}^{42}\frac{i}{2}\Bigl[\bar\psi_f\gamma^I e_I^\mu(1 - i\alpha_H\gamma_5)D_\mu(\omega)\psi_f - \mathrm{h.c.}\Bigr]
++ S_{\mathrm{CS}}^{(2\mathrm{D})}\bigl[A_H;\, k(A)\bigr] ,
+\label{eq:p5_holst_action}
+\end{align}
+where $P^{IJ}{}_{KL}(\gamma) = \frac{1}{2}(\delta^I_K\delta^J_L - \delta^I_L\delta^J_K) - \frac{1}{2\gamma}\epsilon^{IJ}{}_{KL}$. Nine exact symbolic identities hold identically (all $9/9$ independently verified to exact algebraic zero):
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \emph{6D Lorentzian bivector Holst determinant:} With Hodge dual $\star^2 = -I_6$, $\det P(\gamma) = (\gamma^2 + 1)^3/\gamma^6$, degenerating to rank-$3$ chiral projectors at the self-dual Ashtekar poles $\gamma = \pm i$.
+\item \emph{2D isolated-horizon $SU(2)_k$ Chern-Simons level ($\mathrm{R4}$):} $k(A) = A/(4\pi\gamma\lP^2) = G_N E_{\max}^2/(\gamma\hbar)$ for $A = 4\pi R_*^2$, $R_* = G_N E_{\max}$.
+\item \emph{$U_q(\mathfrak{sl}_2)_k$ spin-$1/2$ area gap:} $a_{1/2}(\gamma, k) = 8\pi\gamma\lP^2\sqrt{[1/2]_q[3/2]_q} \to 4\sqrt{3}\pi\gamma\lP^2$ as $k \to \infty$, with $[1/2]_q[3/2]_q = \frac{3}{4} - \frac{\pi^2}{16}u^2 - \frac{\pi^4}{96}u^4 + O(u^6)$ ($u = (k+2)^{-1}$). Canonical horizon roots give $\gamma_{U(1)} = 0.237532958$ ($a_{1/2} = 5.17005\,\lP^2$, $\bar a_{\mathrm{th}} = 7.85542\,\lP^2$) and $\gamma_{SU(2)} = 0.274066858$ ($a_{1/2} = 5.96523\,\lP^2$, $\bar a_{\mathrm{th}} = 10.05838\,\lP^2$).
+\item \emph{Exact algebraic torsion elimination:} Solving the coupled equations for vector torsion $T_\mu$ and axial torsion $S_\mu$ (torsion Hessian $\det H = -(\gamma^2 + 1)/(2304\pi^2 G_N^2 \gamma^2) \neq 0$ for real $\gamma \neq 0$) yields
+\begin{align}
+T_\mu &= -6\pi G_N\frac{\gamma(\alpha_H\gamma + 1)}{\gamma^2 + 1} J_{5\mu},
+\qquad S_\mu = 24\pi G_N\frac{\gamma(\gamma - \alpha_H)}{\gamma^2 + 1} J_{5\mu}, \nonumber \\*
+\calL_{4\psi} &= -\frac{3\pi G_N}{2}\frac{\gamma^2}{\gamma^2 + 1}\left(1 - \frac{2\alpha_H}{\gamma} - \alpha_H^2\right) J_5^\mu J_{5\mu} .
+\label{eq:p5_torsion_elim}
+\end{align}
+\item \emph{Minimal limit ($\alpha_H = 0$):} $\calL_{4\psi} = -\frac{3\pi G_N}{2}\frac{\gamma^2}{\gamma^2 + 1} J_5^2$, with prefactor strictly in $[0, 1)$ and strictly increasing in $\gamma^2$ ($d/d(\gamma^2) = (\gamma^2 + 1)^{-2} > 0$).
+\item \emph{Einstein-Cartan limit ($\gamma \to \infty$, $\alpha_H = 0$):} $\calL_{4\psi} \to -\frac{3\pi G_N}{2} J_5^2$.
+\item \emph{Self-dual poles ($\gamma = \pm i$):} Simple poles of $\gamma^2/(\gamma^2+1)$ with residues $\Res_{\pm i} = \pm i/2$ and vanishing torsion Hessian.
+\item \emph{Mercuri / Nieh-Yan cancellation ($\alpha_H = -1/\gamma$):} The bracket evaluates to $1 + \gamma^{-2}$, canceling all $\gamma$ dependence identically to recover $-\frac{3\pi G_N}{2} J_5^2$.
+\item \emph{Radius-independent extensive corner mode:} Under extensive puncture scaling $N_{\mathrm{punc}} = A_*/\bar a = 4\pi R_*^2/\bar a$, the collective corner frequency squared $\Omega_c^2 = \pi\gamma_0^2\gamma_J\gamma_{\eta,1}/\bar a$ satisfies $d(\Omega_c^2)/dR_* = 0$ identically.
+\end{enumerate}
+
+\paragraph{LHC axial-torsion limits and empirical LVK ringdown benchmarks.}
+Expanding the quark-lepton mixed current inside $(J_5^q + J_5^\ell)^2$ doubles the coefficient to $3\pi G_N f(\gamma)$. Distinguishing the $2\pi/\Lambda_{2\pi}^2$ and $4\pi/\Lambda_{4\pi}^2$ Eichten-Lane-Peskin conventions ($\Lambda_{4\pi}/\Lambda_{2\pi} = \sqrt{2}$) yields, at canonical $\gamma_0(SU(2)) = 0.274067$, direct $\Lambda_{\mathrm{torsion}} = 2.12781\times 10^{16}\,\mathrm{TeV}$, $\Lambda_{2\pi} = 3.77145\times 10^{16}\,\mathrm{TeV}$, and $4\pi$ axial scale $\Lambda_{4\pi} = 5.33363\times 10^{16}\,\mathrm{TeV}$ ($U(1)$: $6.10025\times 10^{16}\,\mathrm{TeV}$; Einstein-Cartan infimum: $1.40978\times 10^{16}\,\mathrm{TeV}$), roughly $10^{15}\times$ above LHC $40\,\mathrm{TeV}$ contact limits. For \texttt{GW150914}, \texttt{GW190521}, and \texttt{GW250114} \cite{BertiCardosoWill2006,LVKGW250114}, extensive puncture scaling places the radius-independent corner mode at $f_c = 5.87150\times 10^{41}\,\mathrm{Hz}$ ($4.52167\times 10^{41}\,\mathrm{Hz}$ using thermal area $\bar a_{\mathrm{th}}$), exceeding source-frame ringdown frequencies $f_{220} = (272.40, 123.73, 270.43)\,\mathrm{Hz}$ by $\Omega_c/\omega_{220} = (2.155, 4.745, 2.171)\times 10^{39}$. Parameterizing the unmodeled horizon-to-strain transfer coupling by $|\delta f/f| \sim \kappa_{\mathrm{map}}(\omega_{220}/\Omega_c)^2$ gives unit-transfer stiffness floors $\gamma_{\eta,1,\min} = 2.22\times 10^{-79}$ to $4.24\times 10^{-78}$ (roughly $10^{78}\times$ below natural stiffness $\gamma_{\eta,1} = 1$), whereas dropping $N_{\mathrm{punc}}$ in the non-extensive control puts $f_c = 16.94$ to $38.26\,\mathrm{Hz}$ ($0.137$ to $0.140\,f_{220}$) directly inside the LIGO band.
+
+\paragraph{Decisive plateau $\xi_E = -\xi_{\mathrm{inf}}$ sign obstruction ruling out 1-loop Wetterich Asymptotic Safety.}
+The primary Holst-FRG study claimed that the \texttt{C1a-N1} inflationary couplings $(\xi_H, \xi_S) = (1.0, 34.3)$ reversed the minimal screening load $B_{\mathrm{tot}} = +5.0$ to antiscreening $B_{\mathrm{tot}} = -224.8$, restoring a positive UV fixed point $(g_*, \lambda_*)$. The cross-family adversarial audit (\path{exploratory/wave57_audit_x_b5_master_holst_action_frg/}) refuted this claim by proving a sign error in mapping Jordan-frame plateau couplings into the Euclidean heat kernel:
+
+\begin{theorem}[Plateau $\xi_E = -\xi_{\mathrm{inf}}$ sign obstruction to 1-loop Wetterich Asymptotic Safety]
+\label{thm:p5_plateau_sign}
+In the \texttt{C1a-N1} Jordan-frame curvature coupling $+\frac{1}{2}(M_P^2 + \xi_S S^2 + 2\xi_H H^\dagger H) R$ ($2H^\dagger H = \sum_{a=1}^4 h_a^2$, $\sum_i \xi_i = 4\xi_H + \xi_S = 38.3$), the Euclidean Einstein-Hilbert term carries $-M_{\mathrm{eff}}^2 R/2$, so the fixed-metric scalar fluctuation operator is $D = -\nabla^2 + \xi_E R$ with $\xi_E = -\xi_{\mathrm{inf}}$ \cite{DonaEichhornPercacci2014,PercacciVacca2015,WetterichYamada2019}. Consequently:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item The heat-kernel coefficient $a_1 = (\frac{1}{6} - \xi_E)R = (\frac{1}{6} + \xi_{\mathrm{inf}})R$ adds $+6(38.3) = +229.8$ (screening) to the minimal one-loop matter load $B_{\mathrm{mat}}^{\mathrm{min}} = 15 + 84 - 48 = +51$, yielding
+\begin{equation}
+\label{eq:p5_btot_234}
+B_{\mathrm{mat}} = 51 + 229.8 = +280.8,
+\qquad B_{\mathrm{tot}}(\lambda = 0) = B_{\mathrm{mat}} - 46 = +234.8
+\end{equation}
+(or $+258.8$ with Type~Ia gravitational offset $-22$), jumping from $-18.0$ to $+188.8$ at the singlet threshold $M_S = 10^8\GeV$ and remaining strictly screening above it.
+\item No positive Newton-coupling fixed point $g_* > 0$ exists in either the Litim or exponential one-loop Wetterich cutoff \cite{Reuter1998} across the physical domain $\lambda < 1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $\lambda \le 0$, monotonicity of the threshold function $\Phi_1^1(w)$ ensures $B_1(\lambda) > 0$ for both minimal ($B_{\mathrm{mat}} = 51$) and canonical plateau ($B_{\mathrm{mat}} = 280.8$) matter, making $\eta_N = g B_1 = -2$ impossible for $g > 0$. On $0 < \lambda < 1/2$ in the Litim cutoff, set $q = 1 - 2\lambda \in (0, 1)$ and $D = B_{\mathrm{mat}} - 20$. Positivity of $g_* = 12\pi q / (26 - Dq)$ restricts $0 < q < 26/D$. Substituting $g_*$ into $\beta_\lambda = 0$ and multiplying by $(26 - Dq) > 0$ produces the exact fixed-point condition
+\begin{equation}
+\label{eq:p5_litim_poly}
+P_D(q) = -22 + (2D - 359)q - 2Dq^2 = 0 .
+\end{equation}
+For minimal matter ($D = 31$), $2D - 359 = -297 < 0$, so every term of $P_{31}(q)$ is strictly negative on $q > 0$. For plateau matter ($D = 260.8$), $P_D'(q) = (2D - 359) - 4Dq = 162.6 - 1043.2 q$ stays positive on $(0, 26/260.8) = (0, 0.09969)$, so $P_D(q)$ increases monotonically to its upper endpoint value $P_D(26/D) = 30 - 411(26/260.8) = -10.975 < 0$, ruling out any root. For the exponential cutoff $r(z) = z/(e^z - 1)$ with $P(z) = z + r(z) \ge 1 + z/2$, $\Phi_2^1(-1) \le 2\int_0^\infty (r - z r')\,dz = 4\zeta(2)$ while $\Phi_2^1(0) = 2\zeta(3)$, keeping the cosmological source $10\Phi_2^1(-2\lambda) - 137\Phi_2^1(0)$ strictly negative on $0 < \lambda < 1/2$ and forcing $\beta_\lambda < 0$ at any $g_* > 0$.
+\end{proof}
+
+Matched and Type~I denominator stresses ($\eta_N = g B_1 / (1 - g B_2)$) confirm zero plateau fixed points across $-40 \le \lambda \le 0.4999$ in both cutoffs, and ten-decade matter-loop evolution keeps both plateau couplings positive ($\xi_H \in [1.066, 1.118]$, $\xi_S \in [34.297, 34.304]$). Independently, pure Holst $\beta_\gamma$ truncations exhibit opposite signs across schemes ($+1$ in Daum-Reuter \cite{DaumReuter2012}, $-1$ in Harst-Reuter \cite{HarstReuter2015}, and UV-repulsive $\gamma_* = \sqrt{5/23} = 0.4663$ in Benedetti-Speziale \cite{BenedettiSpeziale2011}). Meanwhile, regulator separation $\mathrm{R3}$ ($+1$) versus $\mathrm{R4}$ (running slope $-2.000123$ Litim, $-2.000209$ exponential at $\Lambda_{\mathrm{sp}}$) remains intact. Table~\ref{tab:p5_holst_frg} consolidates all audited Palatini-Holst, collider, ringdown, and FRG entries.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption[Audited Palatini-Holst action, collider/ringdown scales, and plateau FRG sign obstruction]{Audited Palatini-Holst symbolic bridge, LHC $4\pi$ axial scales, LVK ringdown mode, and plateau $\xi_E = -\xi_{\mathrm{inf}}$ 1-loop FRG obstruction pinned at \texttt{2e6ebd77} (\path{exploratory/wave57_audit_x_b5_master_holst_action_frg/results/}).}
+\label{tab:p5_holst_frg}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{0.31\linewidth}rrY@{}}
+\toprule
+Observable / FRG assignment & Certified value & Secondary / ref. & Physical interpretation and status \\
+\midrule
+Symbolic bridge (torsion/CS/corner) & $9/9$ exact zero & $\det P = (\gamma^2+1)^3/\gamma^6$ & Kinematic/tree bridge verified; Mercuri $\alpha_H = -1/\gamma$ exact. \\
+Canonical $SU(2)$ axial scale ($\Lambda_{4\pi}$) & $5.33363\times 10^{16}\,\mathrm{TeV}$ & $\Lambda_{2\pi} = 3.77145\times 10^{16}$ & $\sim 10^{15}\times$ above LHC $40\,\mathrm{TeV}$; EC floor $1.40978\times 10^{16}\,\mathrm{TeV}$. \\
+Extensive LVK corner mode ($f_c$) & $5.87150\times 10^{41}\,\mathrm{Hz}$ & $\bar a_{\mathrm{th}}$: $4.52167\times 10^{41}$ & $\Omega_c/\omega_{220} \in [2.16, 4.75]\times 10^{39}$; non-ext.\ $16.9$ to $38.3\,\mathrm{Hz}$. \\
+Minimal \texttt{C1a-N1} ($\xi = 0$) & $B_{\mathrm{mat}} = +51.0$ & $B_{\mathrm{tot}} = +5.0$ & Screening above $M_Q$; zero 1-loop UV FP ($D=31$). \\
+Refuted conformal-sign assignment & $B_{\mathrm{mat}} = -178.8$ & $B_{\mathrm{tot}} = -224.8$ & Wrong sign $\xi_E = +\xi_{\mathrm{inf}}$; formally refuted. \\
+Physical plateau ($\xi_E = -\xi_{\mathrm{inf}}$) & $B_{\mathrm{mat}} = +280.8$ & $B_{\mathrm{tot}} = +234.8$ & Screening above $M_S$ ($+188.8$); $0$ Litim/exp/denom roots. \\
+Running $\mathrm{R4}$ slope at $\Lambda_{\mathrm{sp}}$ & $-2.000123$ (Litim) & $-2.000209$ (exp) & Preserves $\mathrm{R3}$ ($+1$) vs.\ $\mathrm{R4}$ ($-2$) separation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 
 % ==============================================================================
@@ -1315,14 +1705,14 @@ Clean provenance controls & $2$ & $2$ & Primary (\texttt{09fb05bf}) and independ
 \subsection{Reconciled Pure-\texorpdfstring{\texttt{Init}}{Init} Lean 4.36.0 ledger and 12/12 read-only formal pins}
 \label{sec:lean_ledger}
 
-Every formal proof certificate across the repository compiles strictly under Pure-\texttt{Init} Lean~4.36.0 with \texttt{lean -j1 -DwarningAsError=true}, zero external library imports, zero \texttt{sorry}, zero compiler warnings, and an empty \texttt{\#print axioms} list. First-parent \texttt{git grep} over all tracked \path{*.lean} files (excluding mirrored \path{artifacts/}) reconciles every revision delta against owned source files, summarized in Table~\ref{tab:lean_census}. The final certificate (\path{exploratory/wave55_schema_v5_v4_closure/lean/Wave55SchemaV5V4.lean}, SHA-256 \path{332bae73973d506e1a13bd36e2da0dc35613a8819b702393c77654e9038b2358}) adds $36$ theorems encoding the exact integer and rational bounds of the hardened verifier and master rollup; mutating each theorem statement semantically in isolation kills $36/36$ ($100\%$) live mutations (\path{results/lean_audit.json}). Including the explicitly disclosed $+18$ historical unmerged-entry ledger delta yields the historical tally of $9{,}379$ alongside the reconciled merged source count of $9{,}361$.
+Every formal proof certificate across the repository compiles strictly under Pure-\texttt{Init} Lean~4.36.0 with \texttt{lean -j1 -DwarningAsError=true}, zero external library imports, zero \texttt{sorry}, zero compiler warnings, and an empty \texttt{\#print axioms} list. First-parent reconciliation over all tracked \path{*.lean} source files on \texttt{main} (excluding mirrored \path{artifacts/}) pins the cumulative ledger at commit \texttt{2e6ebd772c36f6f740da8f6e2afa4dcfa628f4d3}, summarized in Table~\ref{tab:lean_census}. Building on the reconciled $9{,}361$-declaration baseline (\path{Wave55SchemaV5V4.lean}, SHA-256 \path{332bae73973d506e1a13bd36e2da0dc35613a8819b702393c77654e9038b2358}, $36/36$ live mutations killed), the eight newly merged frontier certificates add exactly $208$ substantive universally-quantified zero-axiom public theorems ($208/208$ live semantic mutations killed, $0$ imports, $0$ sorry, $0$ warnings, literally empty \texttt{\#print axioms}, accompanied by $120$ zero-axiom private algebraic helper lemmas), raising the merged Pure-\texttt{Init} Lean~4.36.0 total across \texttt{main} to $9{,}569$ declarations ($9{,}587$ historical tally including the explicitly disclosed $+18$ historical unmerged-entry delta).
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption[Reconciled Pure-Init Lean 4.36.0 source declaration census]{Reconciled Pure-\texttt{Init} Lean~4.36.0 source declaration census across first-parent \texttt{main} history (\path{exploratory/wave55_schema_v5_v4_closure/results/toe_master_card_waves1_55_v4.json}).}
+\caption[Reconciled Pure-Init Lean 4.36.0 source declaration census]{Reconciled Pure-\texttt{Init} Lean~4.36.0 source declaration census across first-parent \texttt{main} history through revision \texttt{2e6ebd77} ($9{,}361$ baseline + $208$ newly certified zero-axiom public theorems = $9{,}569$ merged declarations; $9{,}587$ historical tally).}
 \label{tab:lean_census}
-\begin{tabularx}{\linewidth}{@{}lrrrY@{}}
+\begin{tabularx}{\linewidth}{@{}L{0.27\linewidth}rrrY@{}}
 \toprule
 Revision anchor (short SHA) & Delta & Merged total & Historical tally & Audited scope and Lean verification properties \\
 \midrule
@@ -1330,13 +1720,22 @@ Pre-rollup baseline (\texttt{74904d84}) & $8{,}792$ & $8{,}792$ & $8{,}792$ & Cu
 Consolidated closure (\texttt{394f6a27}) & $+509$ & $9{,}301$ & $9{,}319$ & Added 6-pt, Page, eikonal, regulator, Lorentz, and CC certificates ($+18$ unmerged delta logged). \\
 Paper~V staging (\texttt{3d6d0dfa}) & $+0$ & $9{,}301$ & $9{,}319$ & Manuscript staging and 35/35 digest pins (zero Lean files modified). \\
 Level-7 audit (\texttt{26d29d13}) & $+24$ & $9{,}325$ & $9{,}343$ & $24$ zero-axiom theorems encoding Level-7 failure witnesses and exact inequalities. \\
-Final verifier closure (\texttt{Wave55SchemaV5V4.lean}) & $+36$ & $\mathbf{9{,}361}$ & $\mathbf{9{,}379}$ & $0$ imports, $0$ sorry, $0$ warnings, $0$ extra axioms, $36/36$ ($100\%$) live mutations killed. \\
+Verifier closure (\texttt{8ae4e25c}) & $+36$ & $9{,}361$ & $9{,}379$ & \texttt{Wave55SchemaV5V4.lean}; $36/36$ live mutations killed, $0$ axioms. \\
+\midrule
+Crossed 1-loop cuts (\texttt{8c06633e}) & $+26$ & $9{,}387$ & $9{,}405$ & \texttt{Wave56B3CrossedInelastic.lean}; $26/26$ mutations killed (+3 helpers), $0$ axioms. \\
+Edge-mode Lorentz (\texttt{42f5bde5}) & $+30$ & $9{,}417$ & $9{,}435$ & \texttt{Wave56B2EdgeModeLorentz.lean}; $30/30$ mutations killed (+61 helpers), $0$ axioms. \\
+Diamond sequestering (\texttt{061503cf}) & $+26$ & $9{,}443$ & $9{,}461$ & \texttt{Wave57B1SequesteredCC.lean}; $26/26$ mutations killed (+8 helpers), $0$ axioms. \\
+Crossed-cut audit (\texttt{fbc58f56}) & $+25$ & $9{,}468$ & $9{,}486$ & \texttt{Wave56XB3Audit.lean}; $\Delta^2$ and $0 < -t < 2M^2$ strip, $25/25$ killed (+16 helpers). \\
+Edge-mode audit (\texttt{99690493}) & $+26$ & $9{,}494$ & $9{,}512$ & \texttt{Wave56XB2Audit.lean}; sector/clock/quadrature identities, $26/26$ killed (+4 helpers). \\
+Palatini-Holst action (\texttt{41e52ed2}) & $+28$ & $9{,}522$ & $9{,}540$ & \texttt{Wave57B5MasterHolst.lean}; torsion/corner/FRG identities, $28/28$ killed (+12 helpers). \\
+Holst FRG sign audit (\texttt{7b13f7e0}) & $+23$ & $9{,}545$ & $9{,}563$ & \texttt{Wave57HolstSignAudit.lean}; $\xi_E = -\xi_{\mathrm{inf}}$ obstruction, $23/23$ killed (+2 helpers). \\
+Sequestering audit (\texttt{2e6ebd77}) & $+24$ & $\mathbf{9{,}569}$ & $\mathbf{9{,}587}$ & \texttt{Wave57AuditXB1.lean}; $\mathrm{mod}\;2$ barrier and nonlinear $\sigma$, $24/24$ killed (+14 helpers). \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \needspace{4\baselineskip}
-In addition to local Pure-\texttt{Init} compilation, read-only \texttt{GET} queries against the public Lean 4 declaration index (\path{https://api.gigalean.org/api/v1/decls}, zero VBM writes) verified all $12/12$ cross-reference pins in \path{exploratory/wave55_schema_v5_v4_closure/results/gigalean_pins_v5.json} (file SHA-256 \path{52978db0cbccff537bd5cf632c985f99c42459813ef5fb4bb900d6d64381dea9}), totaling $320$ indexed declarations ($265$ across $9$ core pins plus $55$ across $3$ quantum-entropy pins; $7$ exact repository heads and $5$ advanced heads with preserved declaration SHA-256 signatures; $0$ sorries and $0$ custom axioms). All four own-repository pinned files matched baseline \texttt{26d29d13} byte-for-byte. Table~\ref{tab:formal_pins} lists all $12$ verified records.
+In addition to local Pure-\texttt{Init} compilation, read-only \texttt{GET} queries against the public Lean 4 declaration index (\path{https://api.gigalean.org/api/v1/decls}, zero VBM writes) verified all $12/12$ master cross-reference pins in \path{exploratory/wave55_schema_v5_v4_closure/results/gigalean_pins_v5.json} (file SHA-256 \path{52978db0cbccff537bd5cf632c985f99c42459813ef5fb4bb900d6d64381dea9}), totaling $320$ indexed declarations ($265$ across $9$ core pins plus $55$ across $3$ quantum-entropy pins; $7$ exact repository heads and $5$ advanced heads with preserved declaration SHA-256 signatures; $0$ sorries and $0$ custom axioms). Across the four frontier dossiers and their independent audits, $16$ additional read-only pin checks ($4$ Lorentz pins totaling $111$ declarations, $3$ dispersion/algebra pins totaling $61$ declarations, $5$ cosmology/supertrace pins totaling $191$ declarations, and $4$ Holst/anomaly pins totaling $110$ declarations) all returned HTTP $200$ with $0$ sorries, $0$ axioms, and $0$ VBM writes. Table~\ref{tab:formal_pins} lists all $12$ baseline master records.
 
 \begin{table}[htbp]
 \centering
@@ -1367,7 +1766,7 @@ In addition to local Pure-\texttt{Init} compilation, read-only \texttt{GET} quer
 \subsection{Copy-pasteable offline CPU reproduction guide for Papers I to VI and Supplement}
 \label{sec:replay_guide}
 
-Every command below executes strictly on local CPU at zero paid compute cost, without launching cloud GPUs or modifying remote indexes. Run each block from the repository root (note that Paper~V currently resides in \path{exploratory/ncqg_paper5_v2_staging/} pending promotion to \path{paper5/}; once promoted, execute the same commands inside \path{paper5/}).
+Every command below executes strictly on local CPU at zero paid compute cost, without launching cloud GPUs or modifying remote indexes. Run each block from the repository root.
 
 {\footnotesize
 \begin{verbatim}
@@ -1392,10 +1791,9 @@ Every command below executes strictly on local CPU at zero paid compute cost, wi
 (cd paper4_4d_graviton_bootstrap && pdflatex paper4_ncqg && bibtex paper4_ncqg \
   && pdflatex paper4_ncqg && pdflatex paper4_ncqg)
 
-# === Paper V (exploratory/ncqg_paper5_v2_staging/; or paper5/ once promoted) ===
-(cd exploratory/ncqg_paper5_v2_staging \
-  && python3 -B audit_prose.py \
-  && python3 -B -m pytest -q -W error -p no:cacheprovider tests \
+# === Paper V (paper5/) ===
+(cd paper5 \
+  && PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider \
   && python3 -B reproduce.py --check)
 
 # === Paper VI (paper6_finite_lorentz_obstruction/) ===
@@ -1409,10 +1807,21 @@ Every command below executes strictly on local CPU at zero paid compute cost, wi
   && PYTHONDONTWRITEBYTECODE=1 pytest -W error -p no:cacheprovider \
   && PYTHONDONTWRITEBYTECODE=1 python3 -B reproduce.py --check)
 
-# === Hardened 137-Vector Verifier & Reconciled Lean 4.36.0 Rollup ===
+# === Hardened 137-Vector Verifier & Frontier Investigation Audits ===
 (cd exploratory/wave55_schema_v5_v4_closure \
   && PYTHONDONTWRITEBYTECODE=1 pytest -q -W error -p no:cacheprovider \
   && python3 -B reproduce.py --check)
+for d in exploratory/wave56_b2_edge_mode_lorentz \
+         exploratory/wave56_audit_x_b2_edge_mode_lorentz \
+         exploratory/wave56_b3_1loop_crossed_inelastic_cuts \
+         exploratory/wave56_audit_x_b3_1loop_crossed_inelastic \
+         exploratory/wave57_b1_sequestered_diamond_cc \
+         exploratory/wave57_audit_x_b1_sequestered_diamond_cc \
+         exploratory/wave57_b5_master_holst_action_frg \
+         exploratory/wave57_audit_x_b5_master_holst_action_frg; do
+  (cd "$d" && PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider \
+    && python3 -B reproduce.py --check)
+done
 
 # === Master Technical Supplementary Reference (supplement/) ===
 (cd supplement \
