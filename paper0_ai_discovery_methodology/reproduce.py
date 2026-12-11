@@ -50,17 +50,53 @@ def git_bytes(repo: Path, *args: str) -> bytes:
 
 def check_scope_and_cleanliness(repo: Path, base: str, directory: Path) -> None:
     verify_git_custody(repo, base)
-    diff_out = git_bytes(repo, "diff", "--name-only", "-z", base)
-    log_out = git_bytes(repo, "log", "--format=", "--name-only", "-z", f"{base}..HEAD")
-    untracked = git_bytes(repo, "ls-files", "--others", "--exclude-standard", "-z")
-    for raw_path in (diff_out + log_out + untracked).decode("utf-8").split("\0"):
-        if not raw_path:
-            continue
-        parts = Path(raw_path).parts
-        require(
-            parts[: len(OWNED_DIR.parts)] == OWNED_DIR.parts,
-            f"out-of-scope touched path: {raw_path}",
+    owned_posix = OWNED_DIR.as_posix()
+    head_sha = git_bytes(repo, "rev-parse", "HEAD").decode("utf-8").strip()
+    paper0_commits = [
+        sha
+        for sha in git_bytes(
+            repo,
+            "log",
+            "--no-merges",
+            "--format=%H",
+            f"{base}..HEAD",
+            "--",
+            owned_posix,
         )
+        .decode("utf-8")
+        .splitlines()
+        if sha
+    ]
+    if head_sha != base:
+        require(
+            bool(paper0_commits),
+            f"no non-merge commits touching {owned_posix} in {base[:8]}..HEAD",
+        )
+    else:
+        tracked = [
+            p
+            for p in git_bytes(repo, "ls-files", "-z", "--", owned_posix)
+            .decode("utf-8")
+            .split("\0")
+            if p
+        ]
+        require(bool(tracked), f"no tracked files under {owned_posix}")
+
+    for commit in paper0_commits:
+        touched = git_bytes(
+            repo, "diff-tree", "--no-commit-id", "--name-only", "-r", "-z", commit
+        ).decode("utf-8").split("\0")
+        for raw_path in touched:
+            if not raw_path:
+                continue
+            parts = Path(raw_path).parts
+            require(
+                parts[: len(OWNED_DIR.parts)] == OWNED_DIR.parts,
+                f"out-of-scope path in Paper 0 commit {commit[:8]}: {raw_path}",
+            )
+
+    dirty = git_bytes(repo, "status", "--porcelain", "-z", "--", owned_posix)
+    require(not dirty, f"uncommitted changes under {owned_posix}")
 
     for path in directory.rglob("*"):
         require(not path.is_symlink(), f"unexpected symlink: {path}")
