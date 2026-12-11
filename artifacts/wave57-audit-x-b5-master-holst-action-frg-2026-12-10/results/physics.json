@@ -1,0 +1,193 @@
+{
+  "m1": {
+    "a1_euclidean": "-Rscalar*xi + Rscalar/6",
+    "a1_plateau": "Rscalar*xi + Rscalar/6",
+    "area_gap_q": "8*pi*ell**2*gamma*sqrt(sin(pi*u/2)*sin(3*pi*u/2)/sin(pi*u)**2)",
+    "area_gap_series": "4*sqrt(3)*pi*ell**2*gamma - sqrt(3)*pi**3*ell**2*gamma*u**2/6 - sqrt(3)*pi**5*ell**2*gamma*u**4/32 + O(u**6)",
+    "canonical": {
+      "SU2": {
+        "gamma": 0.27406685823283006,
+        "gap": 5.96522751864452,
+        "thermal_area": 10.058375607233483
+      },
+      "U1": {
+        "gamma": 0.23753295796592067,
+        "gap": 5.170045537719121,
+        "thermal_area": 7.855419984371729
+      }
+    },
+    "checks": {
+      "area_gap_and_series": true,
+      "ashtekar_poles": true,
+      "einstein_cartan_limit": true,
+      "extensive_radius_invariance": true,
+      "holst_determinant": true,
+      "mercuri_nieh_yan": true,
+      "minimal_limit": true,
+      "time_gauge_and_cs_level": true,
+      "torsion_and_contact": true
+    },
+    "contact": "3*pi*G*J5**2*gamma*(alpha**2*gamma + 2*alpha - gamma)/(2*(gamma**2 + 1))",
+    "cs_level_from_energy": "E**2*G/(gamma*hbar)",
+    "determinant": "(gamma**2 + 1)**3/gamma**6",
+    "hessian_determinant": "-(gamma**2 + 1)/(2304*pi**2*G**2*gamma**2)",
+    "omega_squared": "pi*g0**2*gJ*geta/abar",
+    "q_product_series": "3/4 - pi**2*u**2/16 - pi**4*u**4/96 + O(u**6)",
+    "torsion_axial": "-24*pi*G*J5*gamma*(alpha - gamma)/(gamma**2 + 1)",
+    "torsion_trace": "-6*pi*G*J5*gamma*(alpha*gamma + 1)/(gamma**2 + 1)"
+  },
+  "m3": {
+    "collider": {
+      "EC": {
+        "M_eff_max_2pi_TeV": 9.7720502380584,
+        "M_eff_max_4pi_TeV": 6.909882989426711,
+        "elp_2pi_cross_TeV": 9968675725858240.0,
+        "elp_4pi_cross_TeV": 1.409783641040818e+16,
+        "f": 1.0,
+        "margin_over_40_TeV": 249216893146456.0,
+        "torsion_TeV": 5624223006294588.0
+      },
+      "SU2": {
+        "M_eff_max_2pi_TeV": 2.5829454115658184,
+        "M_eff_max_4pi_TeV": 1.8264182159528681,
+        "alpha_negative_max_2pi": -942861583173629.4,
+        "alpha_negative_max_4pi": -1333407638364713.2,
+        "alpha_positive_min_2pi": 942861583173622.1,
+        "alpha_positive_min_4pi": 1333407638364705.8,
+        "elp_2pi_cross_TeV": 3.771446332694503e+16,
+        "elp_4pi_cross_TeV": 5.333630553458838e+16,
+        "f": 0.06986490512033879,
+        "margin_over_40_TeV": 942861583173625.8,
+        "torsion_TeV": 2.127810735815625e+16
+      },
+      "U1": {
+        "M_eff_max_2pi_TeV": 2.2583480185367186,
+        "M_eff_max_4pi_TeV": 1.5968931981865169,
+        "elp_2pi_cross_TeV": 4.3135247180865864e+16,
+        "elp_4pi_cross_TeV": 6.100245157949631e+16,
+        "f": 0.053408496920764055,
+        "margin_over_40_TeV": 1078381179521646.6,
+        "torsion_TeV": 2.433645714320224e+16
+      },
+      "grid_min": {
+        "M_eff_max_2pi_TeV": 9.772050189198149,
+        "M_eff_max_4pi_TeV": 6.909882954877296,
+        "elp_2pi_cross_TeV": 9968675775701618.0,
+        "elp_4pi_cross_TeV": 1.4097836480897362e+16,
+        "f": 0.9999999900000002,
+        "margin_over_40_TeV": 249216894392540.44,
+        "torsion_TeV": 5624223034415703.0
+      }
+    },
+    "ringdown": {
+      "GW150914": {
+        "220": {
+          "f_Hz": 272.40415599159354,
+          "f_detector_Hz": 245.55544092642813,
+          "kappa_for_benchmark_shift": 4.645905134902202e+77,
+          "ratio_ext": 2.1554361820527654e+39,
+          "ratio_nonext": 0.14044543659556755,
+          "shift_at_kappa_1e4": 2.1524331017599446e-75,
+          "stiffness_at_band": 2.1524331017599445e-79,
+          "stiffness_at_unit_map": 2.1524331017599445e-78,
+          "tau_detector_ms": 4.105209810471755,
+          "tau_ms": 3.7005918703274086
+        },
+        "221": {
+          "f_Hz": 266.1783223451311,
+          "f_detector_Hz": 239.94323827619084,
+          "kappa_for_benchmark_shift": 1.4597338659353984e+78,
+          "ratio_ext": 2.2058512082908028e+39,
+          "ratio_nonext": 0.14373041456426572,
+          "shift_at_kappa_1e4": 2.0551691441902647e-75,
+          "stiffness_at_band": 2.0551691441902648e-79,
+          "stiffness_at_unit_map": 6.850563813967549e-79,
+          "tau_detector_ms": 1.3511228455503999,
+          "tau_ms": 1.2179533931014523
+        },
+        "M_detector_Msun": 68.779,
+        "M_source_Msun": 62.0,
+        "area_ellP2": 1.4050186379305041e+81,
+        "chi": 0.67,
+        "f_c_ext_Hz": 5.871497739658262e+41,
+        "f_c_nonext_Hz": 38.25792061868644,
+        "f_c_thermal_Hz": 4.5216660036474835e+41,
+        "finite_k_fractional_omega_shift": 1.2354555025455362e-162,
+        "k_CS": 4.0795823107679775e+80,
+        "punctures": 2.355347945303127e+80
+      },
+      "GW190521": {
+        "220": {
+          "f_Hz": 123.72817012208911,
+          "f_detector_Hz": 67.98251105609292,
+          "kappa_for_benchmark_shift": 4.503919418510889e+78,
+          "ratio_ext": 4.745481755581244e+39,
+          "ratio_nonext": 0.1369215546602523,
+          "shift_at_kappa_1e4": 4.440576782479938e-76,
+          "stiffness_at_band": 4.440576782479938e-80,
+          "stiffness_at_unit_map": 2.2202883912399688e-79,
+          "tau_detector_ms": 15.815082304466618,
+          "tau_ms": 8.689605661794845
+        },
+        "221": {
+          "f_Hz": 121.36326484530309,
+          "f_detector_Hz": 66.68311255236435,
+          "kappa_for_benchmark_shift": 7.02173683406471e+78,
+          "ratio_ext": 4.837953022393083e+39,
+          "ratio_nonext": 0.13958963142577538,
+          "shift_at_kappa_1e4": 4.272447217682714e-76,
+          "stiffness_at_band": 4.272447217682714e-80,
+          "stiffness_at_unit_map": 1.4241490725609047e-79,
+          "tau_detector_ms": 5.21609107439141,
+          "tau_ms": 2.865984106808467
+        },
+        "M_detector_Msun": 258.44,
+        "M_source_Msun": 142.0,
+        "area_ellP2": 7.1654585072208e+81,
+        "chi": 0.72,
+        "f_c_ext_Hz": 5.871497739658262e+41,
+        "f_c_nonext_Hz": 16.941053408384622,
+        "f_c_thermal_Hz": 4.5216660036474835e+41,
+        "finite_k_fractional_omega_shift": 4.750106071143632e-164,
+        "k_CS": 2.0805473312195155e+81,
+        "punctures": 1.2012045617413448e+81
+      },
+      "GW250114": {
+        "220": {
+          "f_Hz": 270.43292181447816,
+          "f_detector_Hz": 248.87495093210202,
+          "kappa_for_benchmark_shift": 2.3569408285198635e+77,
+          "ratio_ext": 2.1711475438209462e+39,
+          "ratio_nonext": 0.13983984428789684,
+          "shift_at_kappa_1e4": 2.12139394400493e-75,
+          "stiffness_at_band": 2.12139394400493e-79,
+          "stiffness_at_unit_map": 4.2427878880098598e-78,
+          "tau_detector_ms": 4.092995298382097,
+          "tau_ms": 3.766715964962937
+        },
+        "221": {
+          "f_Hz": 264.42887450958625,
+          "f_detector_Hz": 243.34952537232462,
+          "kappa_for_benchmark_shift": 1.4791128079997242e+78,
+          "ratio_ext": 2.220445006449326e+39,
+          "ratio_nonext": 0.1430150082777236,
+          "shift_at_kappa_1e4": 2.0282428654356966e-75,
+          "stiffness_at_band": 2.0282428654356965e-79,
+          "stiffness_at_unit_map": 6.760809551452322e-79,
+          "tau_detector_ms": 1.3475629629490173,
+          "tau_ms": 1.240139935743207
+        },
+        "M_detector_Msun": 68.31215205895941,
+        "M_source_Msun": 62.866545159035525,
+        "area_ellP2": 1.437950130438233e+81,
+        "chi": 0.6787392437573332,
+        "f_c_ext_Hz": 5.871497739658262e+41,
+        "f_c_nonext_Hz": 37.817297676857606,
+        "f_c_thermal_Hz": 4.5216660036474835e+41,
+        "finite_k_fractional_omega_shift": 1.1795154381773137e-162,
+        "k_CS": 4.175201493798604e+80,
+        "punctures": 2.410553706365552e+80
+      }
+    }
+  }
+}
