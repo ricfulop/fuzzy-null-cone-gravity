@@ -1,0 +1,30 @@
+{
+  "schema": "5.4",
+  "baseline": "8c06633efdd9e9850d80b80a9e7e0f14db56069e",
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "shift_decades_min": 120,
+  "phase_max_observed_ratio": 1,
+  "target_supertrace": -129,
+  "schwinger_dps_min": 120,
+  "schwinger_level_min": 1400,
+  "schwinger_cancellation_dex_min": 60,
+  "schwinger_convergence_dex_min": 5,
+  "tau2": ["0.08", "0.05"],
+  "models": ["rigid", "entropic", "running", "thawing"],
+  "likelihood_p_min": 0.05,
+  "electron_delta_a_max": 1e-12,
+  "casimir_fraction_max": 0.01,
+  "microscope_eta_max": 1e-15,
+  "lean_theorems_min": 24,
+  "verified_pins_min": 3,
+  "source_files": [
+    "physics.py", "spectrum.py", "cosmology.py", "lean/Wave57B1SequesteredCC.lean",
+    "inputs/likelihood.json", "inputs/provenance.json", "results/s1.json", "results/s2.json",
+    "results/s3.json", "results/lean.json", "results/pins.json"
+  ]
+}

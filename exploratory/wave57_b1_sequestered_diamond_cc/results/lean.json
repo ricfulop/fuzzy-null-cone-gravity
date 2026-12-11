@@ -1,0 +1,196 @@
+{
+  "version": "4.36.0",
+  "theorems": 26,
+  "axioms": 0,
+  "warnings": 0,
+  "imports": 0,
+  "sorries": 0,
+  "mutations": 26,
+  "killed": 26,
+  "axiom_output": [
+    "'Wave57B1.global_shift' does not depend on any axioms",
+    "'Wave57B1.signed_shift' does not depend on any axioms",
+    "'Wave57B1.flux_term_common' does not depend on any axioms",
+    "'Wave57B1.shift_composes' does not depend on any axioms",
+    "'Wave57B1.weighted_shift' does not depend on any axioms",
+    "'Wave57B1.constant_background' does not depend on any axioms",
+    "'Wave57B1.weighted_lower_bound' does not depend on any axioms",
+    "'Wave57B1.weighted_upper_bound' does not depend on any axioms",
+    "'Wave57B1.phase_early' does not depend on any axioms",
+    "'Wave57B1.phase_late' does not depend on any axioms",
+    "'Wave57B1.phase_jump_preserved' does not depend on any axioms",
+    "'Wave57B1.phase_late_monotone' does not depend on any axioms",
+    "'Wave57B1.phase_late_absent' does not depend on any axioms",
+    "'Wave57B1.phase_volume_bound' does not depend on any axioms",
+    "'Wave57B1.multiple_eight_convolution' does not depend on any axioms",
+    "'Wave57B1.multiple_eight_signed' does not depend on any axioms",
+    "'Wave57B1.congruence_eight_quotient' does not depend on any axioms",
+    "'Wave57B1.triality_projected_product' does not depend on any axioms",
+    "'Wave57B1.triality_projected_sum' does not depend on any axioms",
+    "'Wave57B1.triality_fixed_remainder' does not depend on any axioms",
+    "'Wave57B1.combined_period' does not depend on any axioms",
+    "'Wave57B1.covariance_psd' does not depend on any axioms",
+    "'Wave57B1.covariance_first_factor_bound' does not depend on any axioms",
+    "'Wave57B1.covariance_row_swap' does not depend on any axioms",
+    "'Wave57B1.covariance_row_sign' does not depend on any axioms",
+    "'Wave57B1.covariance_null' does not depend on any axioms"
+  ],
+  "records": [
+    {
+      "theorem": "global_shift",
+      "replace": "(m+v*c)",
+      "with": "(m+c)",
+      "killed": true
+    },
+    {
+      "theorem": "signed_shift",
+      "replace": "(d+q)",
+      "with": "(d+p)",
+      "killed": true
+    },
+    {
+      "theorem": "flux_term_common",
+      "replace": "(c+flux)",
+      "with": "c",
+      "killed": true
+    },
+    {
+      "theorem": "shift_composes",
+      "replace": "((m+v*c)+v*d)",
+      "with": "(m+v*c)",
+      "killed": true
+    },
+    {
+      "theorem": "weighted_shift",
+      "replace": "(p+q)*c",
+      "with": "p*c",
+      "killed": true
+    },
+    {
+      "theorem": "constant_background",
+      "replace": "(p+q)*r",
+      "with": "p*r",
+      "killed": true
+    },
+    {
+      "theorem": "weighted_lower_bound",
+      "replace": " \u2264 moment",
+      "with": " < moment",
+      "killed": true
+    },
+    {
+      "theorem": "weighted_upper_bound",
+      "replace": " \u2264 (p+q)*hi",
+      "with": " < (p+q)*hi",
+      "killed": true
+    },
+    {
+      "theorem": "phase_early",
+      "replace": "+q*j",
+      "with": "+p*j",
+      "killed": true
+    },
+    {
+      "theorem": "phase_late",
+      "replace": "+p*j",
+      "with": "+q*j",
+      "killed": true
+    },
+    {
+      "theorem": "phase_jump_preserved",
+      "replace": "(p+q)*j",
+      "with": "p*j",
+      "killed": true
+    },
+    {
+      "theorem": "phase_late_monotone",
+      "replace": "p*j \u2264 q*j",
+      "with": "p*j < q*j",
+      "killed": true
+    },
+    {
+      "theorem": "phase_late_absent",
+      "replace": "= q*(old+j)",
+      "with": "= q*old",
+      "killed": true
+    },
+    {
+      "theorem": "phase_volume_bound",
+      "replace": "p*j \u2264",
+      "with": "p*j <",
+      "killed": true
+    },
+    {
+      "theorem": "multiple_eight_convolution",
+      "replace": "= 8*(a*c+b*d)",
+      "with": "= 7*(a*c+b*d)",
+      "killed": true
+    },
+    {
+      "theorem": "multiple_eight_signed",
+      "replace": "(8*q)",
+      "with": "(7*q)",
+      "killed": true
+    },
+    {
+      "theorem": "congruence_eight_quotient",
+      "replace": "r+8*q",
+      "with": "r+7*q",
+      "killed": true
+    },
+    {
+      "theorem": "triality_projected_product",
+      "replace": "= 3*(a*b)",
+      "with": "= 2*(a*b)",
+      "killed": true
+    },
+    {
+      "theorem": "triality_projected_sum",
+      "replace": "= 3*(a+b)",
+      "with": "= 2*(a+b)",
+      "killed": true
+    },
+    {
+      "theorem": "triality_fixed_remainder",
+      "replace": "(3*n) f 0",
+      "with": "(3*n) 0 0",
+      "killed": true
+    },
+    {
+      "theorem": "combined_period",
+      "replace": "= 3*(8*n)",
+      "with": "= 3*(7*n)",
+      "killed": true
+    },
+    {
+      "theorem": "covariance_psd",
+      "replace": " \u2264 (u*u",
+      "with": " < (u*u",
+      "killed": true
+    },
+    {
+      "theorem": "covariance_first_factor_bound",
+      "replace": " \u2264 gram",
+      "with": " < gram",
+      "killed": true
+    },
+    {
+      "theorem": "covariance_row_swap",
+      "replace": "= gram c d a b x y",
+      "with": "= gram d c a b x y",
+      "killed": true
+    },
+    {
+      "theorem": "covariance_row_sign",
+      "replace": "= gram b a d c y x",
+      "with": "= gram b a d c x y",
+      "killed": true
+    },
+    {
+      "theorem": "covariance_null",
+      "replace": "\u2192 c*x=d*y \u2192",
+      "with": "\u2192",
+      "killed": true
+    }
+  ]
+}
