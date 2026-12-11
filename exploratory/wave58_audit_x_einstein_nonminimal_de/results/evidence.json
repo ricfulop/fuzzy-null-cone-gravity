@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "audit_lean_version": "4.36.0",
+  "results_sha256": {
+    "results/probe1_replay_tamper.json": "2fb4269e47b1c88435b92a737b732e1382a229228032ac9ae24e8a704021deb0",
+    "results/probe2_jordan_de.json": "d6c7c421b9e8dce5a8a89c21532b0f08106bede66cb30b3f8a02eb808afadb26",
+    "results/probe3_s3_orbifold.json": "6a8bcba8480bb7a427a45e608109da1ddcb5b9561c638418faf71a3d5e71bd16",
+    "results/probe4_lean_pins.json": "ac1459620442f72c78f2e0b028543fe28df7ccfa155e57b5bde82a8c8cc239f9",
+    "results/counterfactuals.json": "8f1260ff2d2b068ea0879b4e31aa372441cd2772048fd370dd71748ac4bde14e",
+    "results/figures.json": "4f1334c77de108946a95cfbf4bc635b3f70ccb09d1fc92f7bb9265f2bcda6f65"
+  },
+  "custody": {
+    "base_anchored": "pass",
+    "forbidden_ancestors_absent": "pass",
+    "scope_and_mirror": "pass",
+    "task0_freeze_immutable": "pass",
+    "hygiene_clean": "pass",
+    "local_zero_spend_custody": "pass",
+    "independent_zero_import_rebuild": "pass",
+    "distinct_regulators_preserved": "pass"
+  },
+  "verification": {
+    "probe1_fresh_replay": "pass",
+    "probe1_tamper_suite": "pass",
+    "probe2_jordan_likelihood_rebuild": "pass",
+    "probe2_expanded_stress_tests": "pass",
+    "probe3_s3_orbifold_audit": "pass",
+    "probe4_lean_and_live_pins": "pass",
+    "probe5_counterfactuals": "pass",
+    "probe5_figures": "pass",
+    "probe5_triple_replay": "pass"
+  },
+  "decisive": {
+    "fresh_replay_failure": "clear",
+    "jordan_likelihood_contradiction": "clear",
+    "s3_orbifold_contradiction": "clear",
+    "counterfactual_verdict_flip": "clear",
+    "lean_or_pin_contradiction": "clear"
+  },
+  "counterfactuals": {
+    "F0": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+    "F1": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+    "F2": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+    "F3": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+    "F123": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED"
+  },
+  "flags": {
+    "verifier_hardening_gap": true,
+    "scope_amendment_required": true
+  },
+  "counts": {
+    "target_pytest_passed": 40,
+    "tamper_fixtures_total": 31,
+    "tamper_verdict_rejected": 18,
+    "tamper_verdict_accepted": 13,
+    "tamper_boundary_rejected": 26,
+    "tamper_boundary_accepted": 5,
+    "target_lean_theorems": 24,
+    "target_lean_mutations_killed": 24,
+    "audit_lean_theorems": 28,
+    "audit_lean_mutations_killed": 28,
+    "audit_lean_axioms": 0,
+    "audit_lean_imports": 0,
+    "audit_lean_sorry": 0,
+    "audit_lean_warnings": 0,
+    "gigalean_pins_checked": 5,
+    "gigalean_pins_verified": 5,
+    "gigalean_vbm_writes": 0,
+    "figures_rendered": 2,
+    "s3_commuting_pairs_checked": 18,
+    "s3_tau_points_checked": 3,
+    "s3_modular_dps": 95,
+    "paid_usd": 0,
+    "remote_launches": 0
+  }
+}
