@@ -1,0 +1,21 @@
+{
+  "base": "41e52ed21e5e949ef7a2788eb10a266f40375327",
+  "lane": "exploratory/wave57_audit_x_b5_master_holst_action_frg",
+  "mirror": "artifacts/wave57-audit-x-b5-master-holst-action-frg-2026-12-10",
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "allowed_verdicts": ["VERIFIED", "AMENDED", "REFUTED", "INVALID_FAIL_CLOSED"],
+  "minimum_fixtures": 24,
+  "minimum_new_theorems": 20,
+  "max_paid_usd": 0,
+  "policy": {
+    "INVALID_FAIL_CLOSED": "Any custody, probe completion, or evidence schema failure.",
+    "REFUTED": "A decisive contradiction of a verdict-bearing claim, including a justified plateau sign correction that changes the unchanged target verdict from partially bridged to obstructed within its own model.",
+    "AMENDED": "The target verdict survives, with bounded corrections or substantive validation gaps.",
+    "VERIFIED": "The target verdict survives all mandatory probes without substantive correction or validation gap."
+  }
+}
