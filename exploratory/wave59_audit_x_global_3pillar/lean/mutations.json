@@ -1,0 +1,98 @@
+{
+  "window_nested": [
+    "floor ≤ m ∧ m ≤ outer",
+    "m < floor ∧ m ≤ outer"
+  ],
+  "window_gap": [
+    "¬ m ≤ b",
+    "m ≤ b"
+  ],
+  "wall_intersection": [
+    "(p && false) = false",
+    "(p && false) = true"
+  ],
+  "wall_relaxation": [
+    "(p && true) = p",
+    "(p && true) = !p"
+  ],
+  "desert_cut": [
+    "smg ≤ mr",
+    "mr < smg"
+  ],
+  "rectangular_volume": [
+    "0 < a*b",
+    "a*b = 0"
+  ],
+  "threshold_gauge": [
+    "a + 1 < b + 1",
+    "b + 1 < a + 1"
+  ],
+  "portal_increment": [
+    "h < h+j",
+    "h+j < h"
+  ],
+  "odd_scalar_pair": [
+    "!!odd = odd",
+    "!!odd = !odd"
+  ],
+  "even_scalar_insertion": [
+    "d + (2+0) = d+2",
+    "d + (2+0) = d+3"
+  ],
+  "conjugate_charge": [
+    "p+n = n+p",
+    "p+n = n+p+1"
+  ],
+  "charge_trace_closed": [
+    "a+b = 0",
+    "a+b = 1"
+  ],
+  "str_count_rearranged": [
+    "(2*v+s)+2*w = s+(2*v+2*w)",
+    "(2*v+s)+2*w = s+(2*v+2*w)+1"
+  ],
+  "mass_moment_pair": [
+    "boson*boson = fermion*fermion",
+    "boson*boson < fermion*fermion"
+  ],
+  "unequal_mass_pair": [
+    "boson ≠ fermion",
+    "boson = fermion"
+  ],
+  "two_moment_counterexample": [
+    "(scale*1+scale*4 = scale*2+scale*3) ∧ (scale*17 = scale*13+scale*4)",
+    "(scale*1+scale*4 = scale*2+scale*3) ∧ (scale*17 = scale*13+scale*5)"
+  ],
+  "rescaling_rate": [
+    "k*0 = 0",
+    "k*0 = 1"
+  ],
+  "detect_rate_order": [
+    "e*x ≤ e*y",
+    "e*y < e*x"
+  ],
+  "tighter_error_larger_order": [
+    "lo*signal < hi*signal",
+    "hi*signal < lo*signal"
+  ],
+  "both_experiments_required": [
+    "x = true ∧ y = true",
+    "x = false ∧ y = true"
+  ],
+  "forecast_without_data": [
+    "(false && commissioned) = false",
+    "(false && commissioned) = true"
+  ],
+  "shape_sign_monotone": [
+    "5+6*x ≤ 5+6*y",
+    "5+6*y < 5+6*x"
+  ],
+  "sample_count_transitive": [
+    "m ≤ N",
+    "N < m"
+  ],
+  "exact_window_difference": [
+    "width+low = high",
+    "width+low = high+1"
+  ]
+}
