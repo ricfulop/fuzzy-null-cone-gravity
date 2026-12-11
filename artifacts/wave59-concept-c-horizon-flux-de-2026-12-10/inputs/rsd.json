@@ -1,0 +1,19 @@
+{
+  "measurements": [
+    ["6dFGS", 0.067, 0.423, 0.055, "https://arxiv.org/abs/1204.4725"],
+    ["SDSS MGS", 0.15, 0.49, 0.145, "https://arxiv.org/abs/1409.3238"],
+    ["BOSS DR12 low", 0.38, 0.49729, 0.045076601, "https://academic.oup.com/view-large/207624892"],
+    ["BOSS DR12 mid", 0.51, 0.45902, 0.037844418, "https://academic.oup.com/view-large/207624892"],
+    ["eBOSS LRG", 0.698, 0.473, 0.044289954, "https://arxiv.org/abs/2007.08993"],
+    ["eBOSS ELG", 0.85, 0.315, 0.095, "https://arxiv.org/abs/2007.09009"],
+    ["eBOSS QSO", 1.48, 0.462, 0.045, "https://arxiv.org/abs/2007.08999"],
+    ["VIPERS", 0.86, 0.46, 0.09, "https://arxiv.org/abs/1807.05999"]
+  ],
+  "boss_block_rows_zero_indexed": [2, 3],
+  "boss_block": [[0.0020319, 0.000814158], [0.000814158, 0.0014322]],
+  "notes": [
+    "BOSS table 9 marginal growth block extracted from the released legacy combination. The highest BOSS bin is replaced by the combined eBOSS LRG sample to reduce overlap.",
+    "One VIPERS bin. MGS uses the mean of the upper and lower one-sigma errors. ELG uses its published Gaussian moment summary of a non-Gaussian likelihood.",
+    "All other cross terms are set to zero. Cross-survey overlap, DESI BAO cross-covariance, Alcock-Paczynski window dependence, and shared template priors are unmodeled."
+  ]
+}
