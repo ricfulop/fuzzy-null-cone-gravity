@@ -1,0 +1,43 @@
+{
+  "schema": "5",
+  "revision": "4",
+  "track": "W58-EINSTEIN-DIAMOND-EQUIVALENCE-RELATIONAL",
+  "baseline": "2e6ebd772c36f6f740da8f6e2afa4dcfa628f4d3",
+  "thresholds": {
+    "lorentz": 1e-5,
+    "hard_reference": 101300.0,
+    "hard_relative_tolerance": 0.001,
+    "scalar_floor_tolerance": 1e-12,
+    "constraint": 1e-12,
+    "adjoint": 1e-10
+  },
+  "interpretation": {
+    "d1_local": "Trace-free and Bianchi derivation with assumptions, an independently checked fixed-spacetime-volume geometric response, and an identified entropy-slope correction.",
+    "d1_complete": "Exact finite-size NCQG corner and matter variation for fixed spacetime volume, with microscopic control of finite-level corrections and a local tidal interpretation.",
+    "d2_complete": "Both the faithful constraint-dressed shared-register action and rotationally scalar smooth shared-register window pass all fifteen relations on all three benchmark states at K=128 and A=8388608. An independent-clock control cannot substitute.",
+    "partial": "Conditional D1 result or a controlled finite-sector relational closure with all rank, nontriviality, and calibration controls enforced.",
+    "invalid": "Untrusted evidence, failed controls, absent reproducibility, or structurally inconsistent gate fields."
+  },
+  "evidence_schema": {
+    "schema": "str",
+    "revision": "str",
+    "track": "str",
+    "diamond": {
+      "local_derivation": "bool",
+      "exact_finite_variation": "bool",
+      "microscopic_tidal_correction": "bool",
+      "independent_regulators": "bool"
+    },
+    "boost": {
+      "slab_dimension": "int",
+      "hard_baseline": "float",
+      "scalar_floor": "float",
+      "constraint_defect": "float",
+      "adjoint_defect": "float",
+      "nontrivial": "bool",
+      "faithful": {"low_spin": "float", "excited": "float", "entangled": "float"},
+      "tapered": {"low_spin": "float", "excited": "float", "entangled": "float"},
+      "factorized": {"low_spin": "float", "excited": "float", "entangled": "float"}
+    }
+  }
+}
