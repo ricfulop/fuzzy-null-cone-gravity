@@ -1,0 +1,467 @@
+{
+  "lean_version_string": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "target_lean_replay": {
+    "file": "Wave57B1SequesteredCC.lean",
+    "source_sha256": "2cd1ae47e367d304139014d3cf381950993ce3f332caacec0311110e5c3b8175",
+    "version": "4.36.0",
+    "theorems": 26,
+    "axioms": 0,
+    "warnings": 0,
+    "imports": 0,
+    "sorries": 0,
+    "mutations": 26,
+    "killed": 26,
+    "axiom_output": [
+      "'Wave57B1.global_shift' does not depend on any axioms",
+      "'Wave57B1.signed_shift' does not depend on any axioms",
+      "'Wave57B1.flux_term_common' does not depend on any axioms",
+      "'Wave57B1.shift_composes' does not depend on any axioms",
+      "'Wave57B1.weighted_shift' does not depend on any axioms",
+      "'Wave57B1.constant_background' does not depend on any axioms",
+      "'Wave57B1.weighted_lower_bound' does not depend on any axioms",
+      "'Wave57B1.weighted_upper_bound' does not depend on any axioms",
+      "'Wave57B1.phase_early' does not depend on any axioms",
+      "'Wave57B1.phase_late' does not depend on any axioms",
+      "'Wave57B1.phase_jump_preserved' does not depend on any axioms",
+      "'Wave57B1.phase_late_monotone' does not depend on any axioms",
+      "'Wave57B1.phase_late_absent' does not depend on any axioms",
+      "'Wave57B1.phase_volume_bound' does not depend on any axioms",
+      "'Wave57B1.multiple_eight_convolution' does not depend on any axioms",
+      "'Wave57B1.multiple_eight_signed' does not depend on any axioms",
+      "'Wave57B1.congruence_eight_quotient' does not depend on any axioms",
+      "'Wave57B1.triality_projected_product' does not depend on any axioms",
+      "'Wave57B1.triality_projected_sum' does not depend on any axioms",
+      "'Wave57B1.triality_fixed_remainder' does not depend on any axioms",
+      "'Wave57B1.combined_period' does not depend on any axioms",
+      "'Wave57B1.covariance_psd' does not depend on any axioms",
+      "'Wave57B1.covariance_first_factor_bound' does not depend on any axioms",
+      "'Wave57B1.covariance_row_swap' does not depend on any axioms",
+      "'Wave57B1.covariance_row_sign' does not depend on any axioms",
+      "'Wave57B1.covariance_null' does not depend on any axioms"
+    ],
+    "records": [
+      {
+        "theorem": "global_shift",
+        "replace": "(m+v*c)",
+        "with": "(m+c)",
+        "killed": true
+      },
+      {
+        "theorem": "signed_shift",
+        "replace": "(d+q)",
+        "with": "(d+p)",
+        "killed": true
+      },
+      {
+        "theorem": "flux_term_common",
+        "replace": "(c+flux)",
+        "with": "c",
+        "killed": true
+      },
+      {
+        "theorem": "shift_composes",
+        "replace": "((m+v*c)+v*d)",
+        "with": "(m+v*c)",
+        "killed": true
+      },
+      {
+        "theorem": "weighted_shift",
+        "replace": "(p+q)*c",
+        "with": "q*c",
+        "killed": true
+      },
+      {
+        "theorem": "constant_background",
+        "replace": "(p+q)*r",
+        "with": "q*r",
+        "killed": true
+      },
+      {
+        "theorem": "weighted_lower_bound",
+        "replace": " \u2264 moment",
+        "with": " < moment",
+        "killed": true
+      },
+      {
+        "theorem": "weighted_upper_bound",
+        "replace": " \u2264 (p+q)*hi",
+        "with": " < (p+q)*hi",
+        "killed": true
+      },
+      {
+        "theorem": "phase_early",
+        "replace": "+q*j",
+        "with": "+p*j",
+        "killed": true
+      },
+      {
+        "theorem": "phase_late",
+        "replace": "+p*j",
+        "with": "+q*j",
+        "killed": true
+      },
+      {
+        "theorem": "phase_jump_preserved",
+        "replace": "(p+q)*j",
+        "with": "q*j",
+        "killed": true
+      },
+      {
+        "theorem": "phase_late_monotone",
+        "replace": "p*j \u2264 q*j",
+        "with": "p*j < q*j",
+        "killed": true
+      },
+      {
+        "theorem": "phase_late_absent",
+        "replace": "= q*(old+j)",
+        "with": "= q*old",
+        "killed": true
+      },
+      {
+        "theorem": "phase_volume_bound",
+        "replace": "p*j \u2264",
+        "with": "p*j <",
+        "killed": true
+      },
+      {
+        "theorem": "multiple_eight_convolution",
+        "replace": "= 8*(a*c+b*d)",
+        "with": "= 9*(a*c+b*d)",
+        "killed": true
+      },
+      {
+        "theorem": "multiple_eight_signed",
+        "replace": "(8*q)",
+        "with": "(9*q)",
+        "killed": true
+      },
+      {
+        "theorem": "congruence_eight_quotient",
+        "replace": "r+8*q",
+        "with": "r+9*q",
+        "killed": true
+      },
+      {
+        "theorem": "triality_projected_product",
+        "replace": "= 3*(a*b)",
+        "with": "= 4*(a*b)",
+        "killed": true
+      },
+      {
+        "theorem": "triality_projected_sum",
+        "replace": "= 3*(a+b)",
+        "with": "= 4*(a+b)",
+        "killed": true
+      },
+      {
+        "theorem": "triality_fixed_remainder",
+        "replace": "(3*n) f 0",
+        "with": "(3*n) 0 0",
+        "killed": true
+      },
+      {
+        "theorem": "combined_period",
+        "replace": "= 3*(8*n)",
+        "with": "= 3*(9*n)",
+        "killed": true
+      },
+      {
+        "theorem": "covariance_psd",
+        "replace": " \u2264 (u*u",
+        "with": " < (u*u",
+        "killed": true
+      },
+      {
+        "theorem": "covariance_first_factor_bound",
+        "replace": " \u2264 gram",
+        "with": " < gram",
+        "killed": true
+      },
+      {
+        "theorem": "covariance_row_swap",
+        "replace": "= gram c d a b x y",
+        "with": "= gram d c a b x y",
+        "killed": true
+      },
+      {
+        "theorem": "covariance_row_sign",
+        "replace": "= gram b a d c y x",
+        "with": "= gram b a d c x y",
+        "killed": true
+      },
+      {
+        "theorem": "covariance_null",
+        "replace": "\u2192 c*x=d*y \u2192",
+        "with": "\u2192",
+        "killed": true
+      }
+    ]
+  },
+  "audit_lean_module": {
+    "file": "Wave57AuditXB1.lean",
+    "source_sha256": "71ead527a5e44f8ac3c1bbb778bfe2368058342d2ac959dea80e5b40bae9ed89",
+    "version": "4.36.0",
+    "theorems": 24,
+    "axioms": 0,
+    "warnings": 0,
+    "imports": 0,
+    "sorries": 0,
+    "mutations": 24,
+    "killed": 24,
+    "axiom_output": [
+      "'Wave57AuditXB1.three_epoch_shift_invariant' does not depend on any axioms",
+      "'Wave57AuditXB1.trace_four_factor_shift' does not depend on any axioms",
+      "'Wave57AuditXB1.linear_four_form_shift_zero' does not depend on any axioms",
+      "'Wave57AuditXB1.double_shift_additive' does not depend on any axioms",
+      "'Wave57AuditXB1.nonlinear_sigma_slope_strict' does not depend on any axioms",
+      "'Wave57AuditXB1.nonlinear_flux_mismatch' does not depend on any axioms",
+      "'Wave57AuditXB1.diamond_volume_monotone' does not depend on any axioms",
+      "'Wave57AuditXB1.diamond_split_conservation' does not depend on any axioms",
+      "'Wave57AuditXB1.diamond_untrapped_fraction_bound' does not depend on any axioms",
+      "'Wave57AuditXB1.diamond_weighted_sandwich_lo' does not depend on any axioms",
+      "'Wave57AuditXB1.diamond_weighted_sandwich_hi' does not depend on any axioms",
+      "'Wave57AuditXB1.radiation_rational_bound' does not depend on any axioms",
+      "'Wave57AuditXB1.mod8_linear_combo' does not depend on any axioms",
+      "'Wave57AuditXB1.mod8_preserves_remainder' does not depend on any axioms",
+      "'Wave57AuditXB1.mod8_blocks_target_129' does not depend on any axioms",
+      "'Wave57AuditXB1.mod2_blocks_target_129' does not depend on any axioms",
+      "'Wave57AuditXB1.mod2_parity_real_z2_twist' does not depend on any axioms",
+      "'Wave57AuditXB1.mod2_supertrace_diff_even' does not depend on any axioms",
+      "'Wave57AuditXB1.canonical_nonphantom_eos' does not depend on any axioms",
+      "'Wave57AuditXB1.canonical_density_dominates_potential' does not depend on any axioms",
+      "'Wave57AuditXB1.canonical_kinetic_monotone_shift' does not depend on any axioms",
+      "'Wave57AuditXB1.canonical_positive_vbase_floor' does not depend on any axioms",
+      "'Wave57AuditXB1.canonical_hubble_energy_additive' does not depend on any axioms",
+      "'Wave57AuditXB1.canonical_ads_offset_positivity' does not depend on any axioms"
+    ],
+    "records": [
+      {
+        "theorem": "three_epoch_shift_invariant",
+        "replace": "(w1 + w2 + w3) * (r1 + c)",
+        "with": "(w1 + w2) * (r1 + c)",
+        "killed": true
+      },
+      {
+        "theorem": "trace_four_factor_shift",
+        "replace": "4 * m + 4 * (v * c)",
+        "with": "4 * m + 3 * (v * c)",
+        "killed": true
+      },
+      {
+        "theorem": "linear_four_form_shift_zero",
+        "replace": "(v * r + f)",
+        "with": "(v * r)",
+        "killed": true
+      },
+      {
+        "theorem": "double_shift_additive",
+        "replace": "m + v * c1 + v * c2",
+        "with": "m + v * c1",
+        "killed": true
+      },
+      {
+        "theorem": "nonlinear_sigma_slope_strict",
+        "replace": "0 < c2 \u2192 0 < d \u2192",
+        "with": "0 < d \u2192",
+        "killed": true
+      },
+      {
+        "theorem": "nonlinear_flux_mismatch",
+        "replace": "0 < k \u2192 s0 * k < s1 * k",
+        "with": "s0 * k < s1 * k",
+        "killed": true
+      },
+      {
+        "theorem": "diamond_volume_monotone",
+        "replace": "v1 + v3 \u2264 v2 + v3",
+        "with": "v1 + v3 < v2 + v3",
+        "killed": true
+      },
+      {
+        "theorem": "diamond_split_conservation",
+        "replace": "= (vPre + vPost) * j",
+        "with": "= vPre * j",
+        "killed": true
+      },
+      {
+        "theorem": "diamond_untrapped_fraction_bound",
+        "replace": "vUntrapped \u2264 vUntrapped + vTrapped",
+        "with": "vUntrapped < vUntrapped + vTrapped",
+        "killed": true
+      },
+      {
+        "theorem": "diamond_weighted_sandwich_lo",
+        "replace": "lo \u2264 mid \u2192 mid \u2264 hi \u2192",
+        "with": "mid \u2264 hi \u2192",
+        "killed": true
+      },
+      {
+        "theorem": "diamond_weighted_sandwich_hi",
+        "replace": "lo \u2264 mid \u2192 mid \u2264 hi \u2192",
+        "with": "lo \u2264 mid \u2192",
+        "killed": true
+      },
+      {
+        "theorem": "radiation_rational_bound",
+        "replace": "0 < k \u2192 99 * k < 35840 * k",
+        "with": "99 * k < 35840 * k",
+        "killed": true
+      },
+      {
+        "theorem": "mod8_linear_combo",
+        "replace": "= 8 * (a * x + b * y)",
+        "with": "= 7 * (a * x + b * y)",
+        "killed": true
+      },
+      {
+        "theorem": "mod8_preserves_remainder",
+        "replace": "r + 8 * (q + k)",
+        "with": "r + 7 * (q + k)",
+        "killed": true
+      },
+      {
+        "theorem": "mod8_blocks_target_129",
+        "replace": "8 * q \u2260 129",
+        "with": "8 * q \u2260 128",
+        "killed": true
+      },
+      {
+        "theorem": "mod2_blocks_target_129",
+        "replace": "2 * q \u2260 129",
+        "with": "2 * q \u2260 128",
+        "killed": true
+      },
+      {
+        "theorem": "mod2_parity_real_z2_twist",
+        "replace": "a + b = 2 * m \u2192",
+        "with": "",
+        "killed": true
+      },
+      {
+        "theorem": "mod2_supertrace_diff_even",
+        "replace": "rem2 (2 * p - 2 * q) = 0",
+        "with": "rem2 (2 * p - q) = 0",
+        "killed": true
+      },
+      {
+        "theorem": "canonical_nonphantom_eos",
+        "replace": "vpot \u2264 vpot + 2 * kin",
+        "with": "vpot < vpot + 2 * kin",
+        "killed": true
+      },
+      {
+        "theorem": "canonical_density_dominates_potential",
+        "replace": "vbase + vphi \u2264 vbase + vphi + kin",
+        "with": "vbase + vphi < vbase + vphi + kin",
+        "killed": true
+      },
+      {
+        "theorem": "canonical_kinetic_monotone_shift",
+        "replace": "v + k1 \u2264 v + k2",
+        "with": "v + k1 < v + k2",
+        "killed": true
+      },
+      {
+        "theorem": "canonical_positive_vbase_floor",
+        "replace": "vbase \u2264 (vbase + vphi) + kin",
+        "with": "vbase < (vbase + vphi) + kin",
+        "killed": true
+      },
+      {
+        "theorem": "canonical_hubble_energy_additive",
+        "replace": "((om + orad) + ode) + dphi",
+        "with": "(om + orad) + ode",
+        "killed": true
+      },
+      {
+        "theorem": "canonical_ads_offset_positivity",
+        "replace": "vneg < vphi \u2192",
+        "with": "vneg \u2264 vphi \u2192",
+        "killed": true
+      }
+    ]
+  },
+  "live_gigalean_pins": {
+    "gets": 5,
+    "verified": 5,
+    "vbm_writes": 0,
+    "records": [
+      {
+        "role": "cc_dynamical_pin",
+        "url": "https://api.gigalean.org/api/v1/decls?repo=ricfulop%2Ffuzzy-null-cone-gravity&path=exploratory%2Fwave49_moonshot_cc_dynamical_p3d%2Flean%2FW49CCDynamical.lean",
+        "http_status": 200,
+        "verified": true,
+        "live_head": "8ae4e25ce59094b0a9005e48bd44e8be02d71f3c",
+        "frozen_head": "af3a873cf942618a11eb3af8f24d527ebe325524",
+        "response_sha256": "4bf5bb29b40da26c22c23808648019d0189fd67d96465aef8d5a69c8139bd4e0",
+        "signature_digest": "d97fa1563270a48431f9f55edb9836759a6465b33648d6159c48fbd694bc1a20",
+        "frozen_digest": "d97fa1563270a48431f9f55edb9836759a6465b33648d6159c48fbd694bc1a20",
+        "declaration_count": 65,
+        "theorem_count": 30,
+        "sorries": 0,
+        "axioms": 0
+      },
+      {
+        "role": "supertrace_pin",
+        "url": "https://api.gigalean.org/api/v1/decls?repo=ricfulop%2Ffuzzy-null-cone-gravity&path=exploratory%2Fwave49_audit_x_cosmo_dm_inflation_cc%2Flean%2FSupertraceAudit.lean",
+        "http_status": 200,
+        "verified": true,
+        "live_head": "8ae4e25ce59094b0a9005e48bd44e8be02d71f3c",
+        "frozen_head": "af3a873cf942618a11eb3af8f24d527ebe325524",
+        "response_sha256": "a60d2afc036e2ef685a4d96be85376353e7f1baf86cdc9bd6d436c3b8041fab1",
+        "signature_digest": "aa1988fe68aed64d5e30c0150af87b06a219e3cafa137b6460d5c708e8df519e",
+        "frozen_digest": "aa1988fe68aed64d5e30c0150af87b06a219e3cafa137b6460d5c708e8df519e",
+        "declaration_count": 31,
+        "theorem_count": 19,
+        "sorries": 0,
+        "axioms": 0
+      },
+      {
+        "role": "c1a_n1_card_pin",
+        "url": "https://api.gigalean.org/api/v1/decls?repo=ricfulop%2Ffuzzy-null-cone-gravity&path=exploratory%2Fwave51_unified_desert_cosmo_r5%2Flean%2FUnifiedR5.lean",
+        "http_status": 200,
+        "verified": true,
+        "live_head": "8ae4e25ce59094b0a9005e48bd44e8be02d71f3c",
+        "frozen_head": "af3a873cf942618a11eb3af8f24d527ebe325524",
+        "response_sha256": "41d61cecafb6c085866d42beaa9cd3352660b042c6dd79ba46d1531e7c3123d8",
+        "signature_digest": "4ac1de44c3e9f02aa913ed40ee9652346fd1f2709ecbfb0c101149f179290f29",
+        "frozen_digest": "4ac1de44c3e9f02aa913ed40ee9652346fd1f2709ecbfb0c101149f179290f29",
+        "declaration_count": 56,
+        "theorem_count": 48,
+        "sorries": 0,
+        "axioms": 0
+      },
+      {
+        "role": "cinf_kernel_pin",
+        "url": "https://api.gigalean.org/api/v1/decls?repo=ricfulop%2Ffuzzy-null-cone-gravity&path=exploratory%2Fwave49_cinf_eikonal_3pm_bridge%2Flean%2FWave49.lean",
+        "http_status": 200,
+        "verified": true,
+        "live_head": "8ae4e25ce59094b0a9005e48bd44e8be02d71f3c",
+        "frozen_head": "af3a873cf942618a11eb3af8f24d527ebe325524",
+        "response_sha256": "83ebe6356fd92bfd44913541d35a7ba7d7b663a547a7c2f11388ed08efeae899",
+        "signature_digest": "2994129facfb1ce37eed2ec01553296bcf95ea8d80a7d5a85cc86aae576f2259",
+        "frozen_digest": "2994129facfb1ce37eed2ec01553296bcf95ea8d80a7d5a85cc86aae576f2259",
+        "declaration_count": 15,
+        "theorem_count": 14,
+        "sorries": 0,
+        "axioms": 0
+      },
+      {
+        "role": "entropy_pin",
+        "url": "https://api.gigalean.org/api/v1/decls?repo=LeanPool%2Flean-pool&path=LeanPool%2FAxQM%2FToMathlib%2FAnalysis%2FInnerProductSpace%2FVonNeumannEntropy.lean",
+        "http_status": 200,
+        "verified": true,
+        "live_head": "d8a2ea77eb8236dfa564bdd421ed75f41b6ed21c",
+        "frozen_head": "92a066c8674677348f3b58bc5f88ebb4c5d6f63a",
+        "response_sha256": "70e74850c8927d5127705b9538b2f7cade72c3f3fab3b3dcb78a2465c65aaf19",
+        "signature_digest": "b96fb222dbc0aad9e0d0373660add44f3fa7ae3f2712eaf8afcb5afb378a16da",
+        "frozen_digest": "b96fb222dbc0aad9e0d0373660add44f3fa7ae3f2712eaf8afcb5afb378a16da",
+        "declaration_count": 24,
+        "theorem_count": 22,
+        "sorries": 0,
+        "axioms": 0
+      }
+    ]
+  }
+}

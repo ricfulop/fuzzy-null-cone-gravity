@@ -1,0 +1,112 @@
+{
+  "verdict": "AMENDED",
+  "counterfactuals": {
+    "target_gate_counterfactuals": {
+      "F0": "BOUNDARY1_PARTIALLY_RESOLVED",
+      "F1": "BOUNDARY1_PARTIALLY_RESOLVED",
+      "F2": "BOUNDARY1_PARTIALLY_RESOLVED",
+      "F3": "BOUNDARY1_PARTIALLY_RESOLVED",
+      "F123": "BOUNDARY1_PARTIALLY_RESOLVED"
+    },
+    "substituted_blocks": {
+      "s1": {
+        "global_identity": true,
+        "flux_identity": true,
+        "decades": 120,
+        "shift_residual": 0.0,
+        "phase_max_ratio": 1.4590383490039843e+56
+      },
+      "s2": {
+        "integer_levels": true,
+        "tachyon_free": true,
+        "triality_matched": false,
+        "supertrace": -2016,
+        "mismatch_absorbed": false,
+        "dps": 120,
+        "level": 1800,
+        "dex": {
+          "0.08": 34.90740036299787,
+          "0.05": 59.76287260751916
+        },
+        "convergence_dex": {
+          "0.08": 150.0,
+          "0.05": 117.95640285778967
+        },
+        "controls": true
+      },
+      "s3": {
+        "rigid": {
+          "derived": true,
+          "full_likelihood": false,
+          "early_eft": true,
+          "locality": true,
+          "couplings_fixed": true,
+          "electron_delta_a": 0,
+          "casimir_fraction": 0,
+          "microscope_eta": 0,
+          "p_value": 0.21436944498091412
+        },
+        "entropic": {
+          "derived": false,
+          "full_likelihood": false,
+          "early_eft": false,
+          "locality": false,
+          "couplings_fixed": false,
+          "electron_delta_a": 0,
+          "casimir_fraction": 0,
+          "microscope_eta": 0,
+          "p_value": 0.18826922551604094
+        },
+        "running": {
+          "derived": false,
+          "full_likelihood": false,
+          "early_eft": false,
+          "locality": false,
+          "couplings_fixed": false,
+          "electron_delta_a": 0,
+          "casimir_fraction": 0,
+          "microscope_eta": 0,
+          "p_value": 0.18593051589329856
+        },
+        "thawing": {
+          "derived": false,
+          "full_likelihood": false,
+          "early_eft": true,
+          "locality": true,
+          "couplings_fixed": true,
+          "electron_delta_a": 0,
+          "casimir_fraction": 0,
+          "microscope_eta": 0,
+          "p_value": 0.30990241591523415
+        }
+      },
+      "s4": {
+        "version": "4.36.0",
+        "theorems": 26,
+        "axioms": 0,
+        "warnings": 0,
+        "imports": 0,
+        "sorries": 0,
+        "mutations": 26,
+        "killed": 26,
+        "pins": 5,
+        "vbm_writes": 0
+      }
+    }
+  },
+  "audit_gate_scenarios": {
+    "actual_audit": "AMENDED",
+    "if_F0_flipped": "REFUTED",
+    "observed_F0": "AMENDED",
+    "if_F1_flipped": "REFUTED",
+    "observed_F1": "AMENDED",
+    "if_F2_flipped": "REFUTED",
+    "observed_F2": "AMENDED",
+    "if_F3_flipped": "REFUTED",
+    "observed_F3": "AMENDED",
+    "if_F123_flipped": "REFUTED",
+    "observed_F123": "AMENDED",
+    "hypothetical_clean_verified": "VERIFIED",
+    "broken_audit_lean_fails_closed": "INVALID_FAIL_CLOSED"
+  }
+}
