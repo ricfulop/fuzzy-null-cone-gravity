@@ -1,0 +1,71 @@
+{
+  "F0_finite_spin_grid_without_tail": {
+    "lower": {
+      "g4": 0.5758762107112876,
+      "multipliers": [
+        0.1160975159282992,
+        -0.3768090233396987,
+        0.2607115717671549,
+        -0.25397825817781133
+      ],
+      "out_of_sample_slack_min": -0.043098945235134446,
+      "sample_slack_min": -1.0394788328704774e-16,
+      "status": 0
+    },
+    "upper": {
+      "g4": 65.24286873424083,
+      "multipliers": [
+        5.20630868383517,
+        -7.979926133703624,
+        3.437918261123636,
+        0.0929680101675024
+      ],
+      "out_of_sample_slack_min": -0.5379730358489274,
+      "sample_slack_min": -6.661338147750939e-16,
+      "status": 0
+    }
+  },
+  "F1_restore_sampled_fixed_b": {
+    "lower": {
+      "g4": 1.7030710683552993e-07,
+      "multipliers": [
+        9.809104572115906e-09,
+        -1.2973266447543248e-08,
+        8.953195618707962e-09,
+        -0.24999999952130583
+      ],
+      "out_of_sample_slack_min": -1.1578067380823256e-08,
+      "sample_slack_min": -1.1578067486561127e-08,
+      "status": 0
+    },
+    "upper": {
+      "status": 2
+    }
+  },
+  "F2_remove_J_ge_4_and_other_high_spins": {
+    "exact_pole_ratio_upper": "2496054/1761577",
+    "pass": false
+  },
+  "F3_pole_from_disc_alone": {
+    "asymptotic_fraction": 0,
+    "fraction_max": 0.008780977999766777,
+    "tested": 60
+  },
+  "F4_drop_crossed_nonuniversal": {
+    "cuts": [
+      10.692757293166464,
+      29.07970076522225,
+      47.46664423727806,
+      65.85358770933382
+    ],
+    "lost_term": -0.2461604748147344
+  },
+  "F5_shift_unmatched_subtraction": {
+    "jump": "0",
+    "real_shift_per_unit_at_nu_2": 4
+  },
+  "F6_move_IR_scale": {
+    "finite_crossed_change": 0.0,
+    "slope": 3.992674044490423
+  }
+}
