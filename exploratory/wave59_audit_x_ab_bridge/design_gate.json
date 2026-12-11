@@ -1,0 +1,55 @@
+{
+  "track": "W59-XAB-BRIDGE",
+  "baseline": "e153e24d756cf4c0594e5ebaf7e10e8735536bc1",
+  "lane": "exploratory/wave59_audit_x_ab_bridge",
+  "mirror": "artifacts/wave59-audit-x-ab-bridge-2026-12-10",
+  "forbidden": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "minimum_counts": {
+    "target_replays": 2,
+    "hostile_vectors": 30,
+    "grid_points": 30,
+    "target_lean": 26,
+    "new_lean": 24,
+    "pins": 5,
+    "counterfactuals": 5,
+    "figures": 2
+  },
+  "benchmark_intervals": {
+    "area_slope": [-1.02, -0.98],
+    "fixed_rank_slope": [0.98, 1.02],
+    "rank32_raw": [33.2, 33.9],
+    "rank512_raw": [0, 1e-27],
+    "omega_relative": [0.06, 0.11],
+    "opnorm_slope": [1.9, 2.1],
+    "q_wall": [1e6, 1.1e6],
+    "angular_wall": [3e7, 3.5e7],
+    "bilateral": [2.6e-114, 2.8e-114],
+    "half_line": [1.6e-8, 1.8e-8],
+    "ir_slope": [-1.02, -0.98],
+    "ir_undressed": [0.145, 0.16],
+    "regge": [1.70865, 1.70867],
+    "smooth_ews": [0.022, 0.024],
+    "sharp_ews": [-213, -209],
+    "smooth_precursor": [2.6e-8, 2.9e-8],
+    "sharp_precursor": [3.3e-4, 3.6e-4],
+    "moving_ews": [-20.56, -20.52]
+  },
+  "scope_amendments": [
+    "tamper_escape",
+    "precision_floor",
+    "observer_dependence",
+    "phase_kinematics",
+    "uv_nonuniformity"
+  ],
+  "policy": {
+    "VERIFIED": "Finite benchmarks confirmed and no evidenced amendments.",
+    "AMENDED": "Finite benchmark signs and bridge witnesses survive with a numerical, verification or physical-scope amendment.",
+    "REFUTED": "An independent mandatory finite bridge witness fails, or the four regulators are conflated.",
+    "INVALID": "An evidence type, count, custody or resource precondition fails."
+  }
+}

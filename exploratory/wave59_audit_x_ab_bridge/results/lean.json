@@ -1,0 +1,370 @@
+{
+  "independent": {
+    "all_declarations": 25,
+    "axioms": 0,
+    "lean": "4.36.0",
+    "mutations": [
+      {
+        "new": "\u2194 r = d",
+        "old": "\u2194 r = w",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "clock_shift_origin"
+      },
+      {
+        "new": ": r \u2264 w",
+        "old": ": w \u2264 r",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "halfline_membership"
+      },
+      {
+        "new": ": r + d = y",
+        "old": ": r + w = y",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "shifted_cancel"
+      },
+      {
+        "new": "= f x :=",
+        "old": "= x :=",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "opposite_shift_inverse"
+      },
+      {
+        "new": "wall > r + x + y",
+        "old": "wall \u2264 r + x + y",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "support_stays_above_wall"
+      },
+      {
+        "new": "r - x - y \u2265 wall",
+        "old": "r - x - y < wall",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "support_stays_below_wall"
+      },
+      {
+        "new": "r - y + x :=",
+        "old": "r + y + x :=",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "shift_order_independent"
+      },
+      {
+        "new": ": a > b",
+        "old": ": a < b",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "intermediate_wall_asymmetry"
+      },
+      {
+        "new": ": q = 0",
+        "old": ": 0 < q",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "cutoff_advance_removes_channel"
+      },
+      {
+        "new": "\u00ac r < 2 * (j - j\u2080)",
+        "old": "\u00ac 2 * (j - j\u2080) \u2264 r",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "doubled_wall_label"
+      },
+      {
+        "new": "floor + curve \u2264 bound",
+        "old": "floor + curve \u2264 2 * bound",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "finite_budget_split"
+      },
+      {
+        "new": "base > base + shift",
+        "old": "base < base + shift",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "left_shift_adds_delay"
+      },
+      {
+        "new": ".2 > limit",
+        "old": ".2 < limit",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "compression_and_dark_bound"
+      },
+      {
+        "new": "= q :=",
+        "old": "= a q :=",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "matched_rotation_cancels"
+      },
+      {
+        "new": "= a :=",
+        "old": "= q :=",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "zero_rotation_unchanged"
+      },
+      {
+        "new": "q + a - b > q + a",
+        "old": "q + a - b \u2264 q + a",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "one_sided_vs_two_sided"
+      },
+      {
+        "new": ".2 = el",
+        "old": ".1 = el",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "compression_ignores_dark_shift"
+      },
+      {
+        "new": ".2 > limit",
+        "old": ".2 < limit",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "compression_does_not_certify_dark"
+      },
+      {
+        "new": ": twice = reflected",
+        "old": ": twice = s",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "discrete_crossing_twice"
+      },
+      {
+        "new": ": excess > threshold",
+        "old": ": excess < threshold",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "strip_midpoint_width"
+      },
+      {
+        "new": "> 2 * umax :=",
+        "old": "< 2 * umax :=",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "regge_transfer_reduces_bound"
+      },
+      {
+        "new": "floor + 2 < ceiling",
+        "old": "floor + 1 < ceiling",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "spectrum_middle_intersection"
+      },
+      {
+        "new": "2*p > 2*q",
+        "old": "2*p < 2*q",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "cavity_cost_doubles"
+      },
+      {
+        "new": ".1 =",
+        "old": ".1 \u2260",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "regulator_pair_has_distinct_labels"
+      }
+    ],
+    "public": 24,
+    "sha256": "6da2e6d5140ec101602654b06518dcf0001e38f96526c65a9f2500e880960155"
+  },
+  "target": {
+    "all_declarations": 40,
+    "axioms": 0,
+    "lean": "4.36.0",
+    "mutations": [
+      {
+        "new": "conjU R u (R.mul b a)",
+        "old": "conjU R u (R.mul a b)",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "codressed_similarity_preserves_product"
+      },
+      {
+        "new": "conjU R u (rcomm R b a)",
+        "old": "conjU R u (rcomm R a b)",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "codressed_similarity_preserves_commutator"
+      },
+      {
+        "new": "conjU R u (R.add (rcomm R a b) c)",
+        "old": "conjU R u (rsub R (rcomm R a b) c)",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "codressed_lie_relation_exact_covariance"
+      },
+      {
+        "new": "rcomm R (conjU R u a) (conjU R u b) = R.one",
+        "old": "rcomm R (conjU R u a) (conjU R u b) = R.zero",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "codressed_spacelike_microcausality_preserved"
+      },
+      {
+        "new": "(R.mul (R.mul (R.mul p b) q) (R.mul a p))",
+        "old": "(R.mul (R.mul (R.mul p a) q) (R.mul b p))",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "projected_truncation_commutator_obstruction"
+      },
+      {
+        "new": "zEq (zSub (zAdd q w) w) w \u2227",
+        "old": "zEq (zSub (zAdd q w) w) q \u2227",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "signed_coordinate_shift_bijection_cancel"
+      },
+      {
+        "new": "zLt zZero (zSub (zOfNat r) (zOfNat omega))",
+        "old": "zLt (zSub (zOfNat r) (zOfNat omega)) zZero",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "physical_halfline_spill_obstruction"
+      },
+      {
+        "new": "c * (a2 * a2) < c * (a1 * a1)",
+        "old": "c * (a1 * a1) < c * (a2 * a2)",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "curvature_raw_quadratic_area_decay"
+      },
+      {
+        "new": "c * a2 < c * a1",
+        "old": "c * a1 < c * a2",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "curvature_norm_linear_area_decay"
+      },
+      {
+        "new": "epsK * a2 < epsK * a1",
+        "old": "epsK * a1 < epsK * a2",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "fixed_k_normalized_turnover_inequality"
+      },
+      {
+        "new": "2 * cG < eK + cG",
+        "old": "eK + cG < 2 * cG",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "double_scaling_dominance_condition"
+      },
+      {
+        "new": "c * (k2 * k2) < c * (k1 * k1)",
+        "old": "c * (k1 * k1) < c * (k2 * k2)",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "operator_norm_quadratic_k_growth"
+      },
+      {
+        "new": "g * a2 < g * a1 \u2227",
+        "old": "g * a1 < g * a2 \u2227",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "spacelike_gravitational_dressing_monotone_decay"
+      },
+      {
+        "new": "2 * uMax < 2 * uMax - 2 * q2",
+        "old": "2 * uMax - 2 * q2 < 2 * uMax",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "regge_strip_slope_strictly_below_two"
+      },
+      {
+        "new": "w * res = 0",
+        "old": "0 < w * res",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "sharp_boxcar_step_jump_positive"
+      },
+      {
+        "new": "pSharp < pSmooth",
+        "old": "pSmooth < pSharp",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "smooth_vs_sharp_precursor_ordering"
+      },
+      {
+        "new": "conjU R u (R.mul (R.deriv s) (R.star s))",
+        "old": "conjU R u (R.mul (R.star s) (R.deriv s))",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "ews_static_codressing_invariance"
+      },
+      {
+        "new": "(R.add (R.mul (R.mul (R.star s) a) s) a)",
+        "old": "(rsub R (R.mul (R.mul (R.star s) a) s) a)",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "ews_energy_dependent_rotation_extra_term"
+      },
+      {
+        "new": "(R.mul (R.mul s a) (R.star s))",
+        "old": "(R.mul (R.mul (R.star s) a) s)",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "ews_one_sided_causal_shift_exact"
+      },
+      {
+        "new": "q0 + shift \u2264 q0 \u2227",
+        "old": "q0 \u2264 q0 + shift \u2227",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "ews_causal_delay_preserved_under_nonneg_shift"
+      },
+      {
+        "new": "+ (2 * b2) =",
+        "old": "+ (4 * b2) =",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "cayley_unitarity_and_elastic_contraction"
+      },
+      {
+        "new": "zLt zZero (zMul (zOfNat s3) (zNeg (zOfNat s4)))",
+        "old": "zLt (zMul (zOfNat s3) (zNeg (zOfNat s4))) zZero",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "four_regulator_r3_r4_strict_separation"
+      },
+      {
+        "new": "BridgeVerdict.abBridgeObstructed := by",
+        "old": "BridgeVerdict.invalidFailClosed := by",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "verdict_partition_exhaustiveness"
+      },
+      {
+        "new": "= BridgeVerdict.abBridgePartiallyScoped := by",
+        "old": "= BridgeVerdict.invalidFailClosed := by",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "verdict_fail_closed_priority"
+      },
+      {
+        "new": "= BridgeVerdict.abBridgeClosedAsymptotically := by",
+        "old": "= BridgeVerdict.abBridgeObstructed := by",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "verdict_obstruction_beats_scope_closure"
+      },
+      {
+        "new": "(valid = true \u2227 obstructed = true \u2227 allScopeClosed = true)",
+        "old": "(valid = true \u2227 obstructed = false \u2227 allScopeClosed = true)",
+        "original_proof_rejected": true,
+        "statement_elaborates": true,
+        "theorem": "verdict_closed_requires_unobstructed_and_full_scope"
+      }
+    ],
+    "public": 26,
+    "sha256": "35ebc92d4921ebbe03529f98ead864050aaf37b04283d7598c53fdc842b5f037"
+  }
+}

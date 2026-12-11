@@ -1,0 +1,652 @@
+{
+  "accepted": 7,
+  "baseline": "e153e24d756cf4c0594e5ebaf7e10e8735536bc1",
+  "fixtures": [
+    {
+      "name": "duplicate root",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "escaped duplicate",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "NaN literal",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "positive infinity",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "negative infinity",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "huge exponent",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type .ab1_codressed_boost_microcausality",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type .ab2_relational_smatrix_flat_limit",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type .ab3_controls_and_scope",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type .baseline_commit",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type .lane",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type .ledger_and_verification",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type .mirror",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type .schema_version",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab1_codressed_boost_microcausality.ab1_k_separation_pass",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab1_codressed_boost_microcausality.ab1_lorentz_scaling_pass",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab1_codressed_boost_microcausality.ab1_microcausality_decay_pass",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab1_codressed_boost_microcausality.ab1_scope_walls_measured_pass",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab1_codressed_boost_microcausality.adjoint_defect_max",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab1_codressed_boost_microcausality.angular_wall_l3_defect_k512_a23",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab1_codressed_boost_microcausality.areas_count",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab1_codressed_boost_microcausality.clock_ranks_count",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab2_relational_smatrix_flat_limit.ab2_ir_lorentz_decay_pass",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab2_relational_smatrix_flat_limit.ab2_smooth_ews_causal_pass",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab2_relational_smatrix_flat_limit.ab2_smooth_regge_pass",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab2_relational_smatrix_flat_limit.energies_count",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab2_relational_smatrix_flat_limit.impacts_count",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab2_relational_smatrix_flat_limit.interior_vs_qge0_smatrix_defect_ratio",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab2_relational_smatrix_flat_limit.ir_lv_codressed_a26_k512",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab2_relational_smatrix_flat_limit.ir_lv_codressed_area_exponent",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab3_controls_and_scope.ab3_sharp_vs_smooth_pass",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab3_controls_and_scope.ab3_undressed_control_pass",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab3_controls_and_scope.c2_and_massless_2grav_closed",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab3_controls_and_scope.counterfactuals",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab3_controls_and_scope.fixed_k_flat_space_limit_unobstructed",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab3_controls_and_scope.microscopic_hamiltonian_bridge_closed",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab3_controls_and_scope.physical_q_ge0_and_opnorm_closure_holds",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ab3_controls_and_scope.sharp_ews_min_delay",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ledger_and_verification.boundary_open_items_tracked",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ledger_and_verification.figures_300dpi",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ledger_and_verification.figures_arial_only",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ledger_and_verification.figures_count",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ledger_and_verification.figures_svg_present",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ledger_and_verification.figures_visually_inspected",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ledger_and_verification.figures_zero_raster",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "wrong type ledger_and_verification.gigalean_axioms",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "missing source digest",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "forged source digest",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "custody missing mirror design_gate.json",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED: Command '['diff', '-rq', '/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp.P0Gin7YntY/target/exploratory/wave59_ab_bridge_codressed_scattering', '/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp.P0Gin7YntY/target/artifacts/wave59-ab-bridge-codressed-scattering-2026-12-10']' returned non-zero exit status 1."
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "custody missing mirror tests/test_gate.py",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED: Command '['diff', '-rq', '/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp.P0Gin7YntY/target/exploratory/wave59_ab_bridge_codressed_scattering', '/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp.P0Gin7YntY/target/artifacts/wave59-ab-bridge-codressed-scattering-2026-12-10']' returned non-zero exit status 1."
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "custody missing mirror results/provenance_manifest.json",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED: Command '['diff', '-rq', '/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp.P0Gin7YntY/target/exploratory/wave59_ab_bridge_codressed_scattering', '/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp.P0Gin7YntY/target/artifacts/wave59-ab-bridge-codressed-scattering-2026-12-10']' returned non-zero exit status 1."
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "custody modified paired frozen design_gate.json",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED: frozen Task-0 digest drift on disk: design_gate.json"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "custody modified paired frozen verdict.py",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED: frozen Task-0 digest drift on disk: verdict.py"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "custody modified paired frozen tests/test_gate.py",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED: frozen Task-0 digest drift on disk: tests/test_gate.py"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "committed mixed out-of-scope path",
+      "rejected": true,
+      "result": {
+        "diagnostic": [
+          "INVALID_FAIL_CLOSED: out-of-scope path in lane commit dd8aff1994daff4622bd9120a06766becda20d74: ['artifacts/wave59-ab-bridge-codressed-scattering-2026-12-10/mixed_commit.txt', 'exploratory/wave59_ab_bridge_codressed_scattering/mixed_commit.txt', 'unexpected-audit-custody.txt']"
+        ],
+        "exit": 1
+      }
+    },
+    {
+      "name": "forged Lean source SHA",
+      "rejected": true,
+      "result": {
+        "diagnostic": [],
+        "exit": 1
+      }
+    },
+    {
+      "name": "forged Lean mutation record keeps total 26",
+      "rejected": false,
+      "result": {
+        "diagnostic": [],
+        "exit": 0
+      }
+    },
+    {
+      "name": "empty pin records keep total five",
+      "rejected": false,
+      "result": {
+        "diagnostic": [],
+        "exit": 0
+      }
+    },
+    {
+      "name": "hidden negative absorption and delay row",
+      "rejected": false,
+      "result": {
+        "diagnostic": [],
+        "exit": 0
+      }
+    },
+    {
+      "name": "wrong GigaLean repository SHA and declarations digest",
+      "rejected": false,
+      "result": {
+        "diagnostic": [],
+        "exit": 0
+      }
+    },
+    {
+      "name": "coherent receipt rewrite against full offline replay",
+      "rejected": false,
+      "result": {
+        "diagnostic": [
+          "Custody PASS: 32 files per copy | 4 forbidden ancestors absent | scoped_commits=2 | task0_reachable=False",
+          "Assemble check PASSED: disk verdict=AB_BRIDGE_PARTIALLY_SCOPED | tamper_kills=48 | 6/6 counterfactuals verified | 19 archived + 7 baseline SHA-256 verified",
+          "58 passed in 0.25s",
+          "PASS Wave 59 Track 2 (W59-AB-BRIDGE-CODRESSED-SCATTERING) | 32 files per copy | 26/26 Lean 4.36.0 theorems/mutations (0 axioms) | 5 GigaLean pins (295 decls, 0 VBM writes) | 3 Arial-only zero-raster figures | paid=$0 | verdict=AB_BRIDGE_PARTIALLY_SCOPED"
+        ],
+        "exit": 0
+      }
+    },
+    {
+      "name": "alias-assumed Regge theorem",
+      "rejected": false,
+      "result": {
+        "diagnostic": [
+          "Lean + GigaLean check PASSED: 26/26 Lean 4.36.0 theorems/mutations (0 axioms, 0 sorry, 0 imports, 0 filler) | 5 GigaLean pins (295 decls, 0 VBM writes)"
+        ],
+        "exit": 0
+      }
+    },
+    {
+      "name": "negative imaginary phase silently clamped",
+      "rejected": false,
+      "result": {
+        "diagnostic": [
+          "AB2/AB3 check PASSED: ir_exp=-0.9995, def_exp=-0.9115, smooth_slope=1.7087, sharp_spike=4.79, smooth_ews=2.268e-02, sharp_ews=-211.09, prec_ratio=1.27e+04, t2a_rot_pel=-20.54"
+        ],
+        "exit": 0
+      }
+    }
+  ],
+  "rejected": 56,
+  "replays": [
+    {
+      "copy": "lane",
+      "diagnostic": [
+        "Custody PASS: 32 files per copy | 4 forbidden ancestors absent | scoped_commits=1 | task0_reachable=False",
+        "Assemble check PASSED: disk verdict=AB_BRIDGE_PARTIALLY_SCOPED | tamper_kills=48 | 6/6 counterfactuals verified | 19 archived + 7 baseline SHA-256 verified",
+        "58 passed in 0.26s",
+        "PASS Wave 59 Track 2 (W59-AB-BRIDGE-CODRESSED-SCATTERING) | 32 files per copy | 26/26 Lean 4.36.0 theorems/mutations (0 axioms) | 5 GigaLean pins (295 decls, 0 VBM writes) | 3 Arial-only zero-raster figures | paid=$0 | verdict=AB_BRIDGE_PARTIALLY_SCOPED"
+      ],
+      "exit": 0
+    },
+    {
+      "copy": "mirror",
+      "diagnostic": [
+        "Custody PASS: 32 files per copy | 4 forbidden ancestors absent | scoped_commits=1 | task0_reachable=False",
+        "Assemble check PASSED: disk verdict=AB_BRIDGE_PARTIALLY_SCOPED | tamper_kills=48 | 6/6 counterfactuals verified | 19 archived + 7 baseline SHA-256 verified",
+        "58 passed in 0.35s",
+        "PASS Wave 59 Track 2 (W59-AB-BRIDGE-CODRESSED-SCATTERING) | 32 files per copy | 26/26 Lean 4.36.0 theorems/mutations (0 axioms) | 5 GigaLean pins (295 decls, 0 VBM writes) | 3 Arial-only zero-raster figures | paid=$0 | verdict=AB_BRIDGE_PARTIALLY_SCOPED"
+      ],
+      "exit": 0
+    }
+  ]
+}
