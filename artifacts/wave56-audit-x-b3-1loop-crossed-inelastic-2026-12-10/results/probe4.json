@@ -1,0 +1,392 @@
+{
+  "audit_lean": {
+    "axioms": 0,
+    "file": "Wave56XB3Audit.lean",
+    "ground_arithmetic_filler": 0,
+    "imports": 0,
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "mutations": [
+      {
+        "killed": true,
+        "new": "= R.one := by",
+        "old": "= R.zero := by",
+        "theorem": "deriv_unitary_anti_hermitian"
+      },
+      {
+        "killed": true,
+        "new": "(R.mul (R.mul s a) (R.star s)) := by",
+        "old": "(R.mul (R.mul (R.star s) a) s) := by",
+        "theorem": "ews_one_sided_gauge_shift"
+      },
+      {
+        "killed": true,
+        "new": "(R.add (R.mul (R.mul (R.star s) a) s) a) := by",
+        "old": "(rsub R (R.mul (R.mul (R.star s) a) s) a) := by",
+        "theorem": "ews_two_sided_conjugation_shift"
+      },
+      {
+        "killed": true,
+        "new": "= R.one := by",
+        "old": "= R.zero := by",
+        "theorem": "ews_projector_shift_commuting_vanishes"
+      },
+      {
+        "killed": true,
+        "new": ".a11 = s.a22 := by",
+        "old": ".a11 = s.a11 := by",
+        "theorem": "block_elastic_invariance_under_gauge"
+      },
+      {
+        "killed": true,
+        "new": "= R.mul (R.star s.a11) s.a11 := by",
+        "old": "= R.mul (R.star s.a21) s.a21 := by",
+        "theorem": "block_flux_invariance_under_gauge"
+      },
+      {
+        "killed": true,
+        "new": "= R.one := by",
+        "old": "= R.zero := by",
+        "theorem": "delta_block_square_offdiag_zero"
+      },
+      {
+        "killed": true,
+        "new": "= R.zero := by",
+        "old": "= d11 := by",
+        "theorem": "delta_block_square_top_left_is_flux"
+      },
+      {
+        "killed": true,
+        "new": "zLt (zOfNat q2) (zMul (zOfNat 2) (zSub (zOfNat q2) (zOfNat M2)))",
+        "old": "zLt (zMul (zOfNat 2) (zSub (zOfNat q2) (zOfNat M2))) (zOfNat q2)",
+        "theorem": "heavy_cut_strip_physical_tneg"
+      },
+      {
+        "killed": true,
+        "new": "q2 \u2264 2 * M2 := by",
+        "old": "q2 < 2 * M2 := by",
+        "theorem": "heavy_cut_strip_iff_sharp"
+      },
+      {
+        "killed": true,
+        "new": "zLt (zNeg (zOfNat tNeg)) (zMul (zOfNat 2) (zSub (zNeg (zOfNat M2)) (zOfNat tNeg)))",
+        "old": "zLt (zMul (zOfNat 2) (zSub (zNeg (zOfNat M2)) (zOfNat tNeg))) (zNeg (zOfNat tNeg))",
+        "theorem": "heavy_cut_strip_literal_neg_t"
+      },
+      {
+        "killed": true,
+        "new": "zLt zZero (zNeg gap) \u2227 zLt zZero gap",
+        "old": "zLt (zNeg gap) zZero \u2227 zLt zZero gap",
+        "theorem": "crossing_nu_gap_symmetric_pos"
+      },
+      {
+        "killed": true,
+        "new": "0 \u2264 q2 \u2227 2 * q2 \u2264 q2",
+        "old": "0 \u2264 q2 \u2227 q2 \u2264 2 * q2",
+        "theorem": "massless_cut_overlap_obstruction"
+      },
+      {
+        "killed": true,
+        "new": "zLe (zSub (zOfNat (2 * M2)) (zOfNat q2a)) (zSub (zOfNat (2 * M2)) (zOfNat q2b))",
+        "old": "zLe (zSub (zOfNat (2 * M2)) (zOfNat q2b)) (zSub (zOfNat (2 * M2)) (zOfNat q2a))",
+        "theorem": "heavy_gap_monotone_in_tneg"
+      },
+      {
+        "killed": true,
+        "new": "+ nu * nu := by",
+        "old": "+ 2 * (nu * nu) := by",
+        "theorem": "dispersion_twice_subtracted_identity"
+      },
+      {
+        "killed": true,
+        "new": "0 < 2 * zSqNat nu \u2227 0 > d * (d * d - zSqNat nu)",
+        "old": "0 < 2 * zSqNat nu \u2227 0 < d * (d * d - zSqNat nu)",
+        "theorem": "dispersion_kernel_strict_pos_on_strip"
+      },
+      {
+        "killed": true,
+        "new": "= 0 \u2227",
+        "old": "= 2 * zSqNat nu \u2227",
+        "theorem": "dispersion_kernel_even_in_nu"
+      },
+      {
+        "killed": true,
+        "new": "\u2265 (nu2 * nu2) * (d * d - nu1 * nu1)",
+        "old": "\u2264 (nu2 * nu2) * (d * d - nu1 * nu1)",
+        "theorem": "dispersion_kernel_monotone_in_nu"
+      },
+      {
+        "killed": true,
+        "new": "\u2227 0 > c2 * zSqNat nu := by",
+        "old": "\u2227 0 < c2 * zSqNat nu := by",
+        "theorem": "dispersion_c2_shift_even_and_pos"
+      },
+      {
+        "killed": true,
+        "new": "+ (2 * b2) =",
+        "old": "+ (4 * b2) =",
+        "theorem": "kmatrix_cayley_exact_unitarity"
+      },
+      {
+        "killed": true,
+        "new": "+ h2 \u2265 (1 + b2)",
+        "old": "+ h2 \u2264 (1 + b2)",
+        "theorem": "kmatrix_cayley_elastic_contraction"
+      },
+      {
+        "killed": true,
+        "new": "+ h2 > (1 + b2)",
+        "old": "+ h2 < (1 + b2)",
+        "theorem": "kmatrix_cayley_strict_contraction_inelastic"
+      },
+      {
+        "killed": true,
+        "new": "\u2194 zEq h zZero := by",
+        "old": "\u2194 zEq b zZero := by",
+        "theorem": "kmatrix_cayley_pure_elastic_iff"
+      },
+      {
+        "killed": true,
+        "new": "zEq (zAdd (zMul h two_b) (zMul two_b h)) zZero",
+        "old": "zEq (zAdd (zMul h two_b) (zMul two_b (zNeg h))) zZero",
+        "theorem": "kmatrix_cayley_offdiag_orthogonality"
+      },
+      {
+        "killed": true,
+        "new": "2 * ((b2 * (1 + b2) + h2) - (h2 + b2 * b2)) =",
+        "old": "4 * ((b2 * (1 + b2) + h2) - (h2 + b2 * b2)) =",
+        "theorem": "kmatrix_cayley_optical_T_exact"
+      }
+    ],
+    "mutations_killed": 25,
+    "private_helpers": 16,
+    "public_theorems": 25,
+    "sorry": 0,
+    "source_sha256": "fff48142a33d1d5e28ff1c488429b49205e9d98fbbd116cc7c4e71f1939805eb",
+    "substantive_parametric": 25,
+    "warnings": 0
+  },
+  "gigalean": {
+    "all_match_pr139": true,
+    "all_zero_sorry_zero_axiom": true,
+    "mode": "read_only_https_get",
+    "pins_checked": 3,
+    "records": [
+      {
+        "axiom_count": 0,
+        "declaration_count": 10,
+        "live_sha": "c023b122913af98d2d33f8f20ace221de3b6688b",
+        "names_match_pr139": true,
+        "path": "Mathlib/Algebra/Order/Ring/Defs.lean",
+        "pr139_declaration_count": 10,
+        "pr139_sha": "c023b122913af98d2d33f8f20ace221de3b6688b",
+        "repo": "leanprover-community/mathlib4",
+        "scope": "ordered positivity",
+        "sha_matches_pr139": true,
+        "sorry_count": 0,
+        "url": "https://github.com/leanprover-community/mathlib4/blob/c023b122913af98d2d33f8f20ace221de3b6688b/Mathlib/Algebra/Order/Ring/Defs.lean"
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 15,
+        "live_sha": "8ae4e25ce59094b0a9005e48bd44e8be02d71f3c",
+        "names_match_pr139": true,
+        "path": "exploratory/wave49_cinf_eikonal_3pm_bridge/lean/Wave49.lean",
+        "pr139_declaration_count": 15,
+        "pr139_sha": "8ae4e25ce59094b0a9005e48bd44e8be02d71f3c",
+        "repo": "ricfulop/fuzzy-null-cone-gravity",
+        "scope": "PM scaling",
+        "sha_matches_pr139": true,
+        "sorry_count": 0,
+        "url": "https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/8ae4e25ce59094b0a9005e48bd44e8be02d71f3c/exploratory/wave49_cinf_eikonal_3pm_bridge/lean/Wave49.lean"
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 36,
+        "live_sha": "8ae4e25ce59094b0a9005e48bd44e8be02d71f3c",
+        "names_match_pr139": true,
+        "path": "exploratory/wave25_X_U2_T1_photon_control_audit/lean/PhotonControlAudit.lean",
+        "pr139_declaration_count": 36,
+        "pr139_sha": "8ae4e25ce59094b0a9005e48bd44e8be02d71f3c",
+        "repo": "ricfulop/fuzzy-null-cone-gravity",
+        "scope": "optical flux",
+        "sha_matches_pr139": true,
+        "sorry_count": 0,
+        "url": "https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/8ae4e25ce59094b0a9005e48bd44e8be02d71f3c/exploratory/wave25_X_U2_T1_photon_control_audit/lean/PhotonControlAudit.lean"
+      }
+    ],
+    "total_declarations": 61,
+    "vbm_writes": 0
+  },
+  "target_lean": {
+    "axioms": 0,
+    "file": "Wave56B3CrossedInelastic.lean",
+    "ground_arithmetic_filler": 0,
+    "imports": 0,
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "mutations": [
+      {
+        "killed": true,
+        "new": "x * (x + y)",
+        "old": "(x + x) * (x + y)",
+        "theorem": "crossed_kernel_common_numerator"
+      },
+      {
+        "killed": true,
+        "new": "+ y * y =",
+        "old": "+ x * x =",
+        "theorem": "twice_subtracted_remainder"
+      },
+      {
+        "killed": true,
+        "new": "0 > y *",
+        "old": "0 < y *",
+        "theorem": "even_denominator_positive"
+      },
+      {
+        "killed": true,
+        "new": "0 > (x * x",
+        "old": "0 < (x * x",
+        "theorem": "paired_kernel_positive"
+      },
+      {
+        "killed": true,
+        "new": "d * r1 \u2265",
+        "old": "d * r1 \u2264",
+        "theorem": "paired_kernel_nondecreasing"
+      },
+      {
+        "killed": true,
+        "new": "+ shift",
+        "old": "+ shift * (x * x)",
+        "theorem": "subtraction_c2_shift"
+      },
+      {
+        "killed": true,
+        "new": "equal (plus x x)",
+        "old": "equal (plus x (flip x))",
+        "theorem": "crossing_odd_cancellation"
+      },
+      {
+        "killed": true,
+        "new": "(plus odd odd) := by",
+        "old": "(plus e e) := by",
+        "theorem": "crossing_even_projection"
+      },
+      {
+        "killed": true,
+        "new": "(plus e e) := by",
+        "old": "(plus odd odd) := by",
+        "theorem": "crossing_odd_projection"
+      },
+      {
+        "killed": true,
+        "new": "cross e (scale r odd)",
+        "old": "cross (scale r e) (scale r odd)",
+        "theorem": "crossing_commutes_with_weight"
+      },
+      {
+        "killed": true,
+        "new": "(o.mul b ai)) (o.mul ai a)",
+        "old": "(o.mul b ai)) (o.mul b ai)",
+        "theorem": "cayley_left_unitary"
+      },
+      {
+        "killed": true,
+        "new": "(o.mul a ai) (o.star",
+        "old": "(o.mul b ai) (o.star",
+        "theorem": "cayley_right_unitary"
+      },
+      {
+        "killed": true,
+        "new": "o.mul ai b = o.mul a ai := by",
+        "old": "o.mul ai b = o.mul b ai := by",
+        "theorem": "cayley_orientations_coincide"
+      },
+      {
+        "killed": true,
+        "new": "= o.mul a bi := by",
+        "old": "= o.mul bi a := by",
+        "theorem": "cayley_star_is_inverse"
+      },
+      {
+        "killed": true,
+        "new": "(o.mul s t)) (o.mul t s)",
+        "old": "(o.mul s t)) (o.mul s t)",
+        "theorem": "cayley_product_left_isometry"
+      },
+      {
+        "killed": true,
+        "new": "= o.mul (o.star s) b := by",
+        "old": "= o.mul (o.star b) b := by",
+        "theorem": "cayley_preserves_gram"
+      },
+      {
+        "killed": true,
+        "new": "= squaredNorm v * squaredNorm w",
+        "old": "= squaredNorm v + squaredNorm w",
+        "theorem": "squared_norm_split"
+      },
+      {
+        "killed": true,
+        "new": "squaredNorm inel * squaredNorm el =",
+        "old": "squaredNorm inel + squaredNorm el =",
+        "theorem": "optical_flux_identity"
+      },
+      {
+        "killed": true,
+        "new": "squaredNorm el \u2265 squaredNorm inc",
+        "old": "squaredNorm el \u2264 squaredNorm inc",
+        "theorem": "elastic_contraction"
+      },
+      {
+        "killed": true,
+        "new": "squaredNorm el > squaredNorm inc",
+        "old": "squaredNorm el < squaredNorm inc",
+        "theorem": "elastic_contraction_strict"
+      },
+      {
+        "killed": true,
+        "new": "re * re + im * im < im",
+        "old": "re * re + im * im \u2264 im",
+        "theorem": "optical_T_bound"
+      },
+      {
+        "killed": true,
+        "new": "re * re + im * im > im",
+        "old": "re * re + im * im < im",
+        "theorem": "optical_T_strict"
+      },
+      {
+        "killed": true,
+        "new": "= hornerFrom x xs (hornerFrom x ys acc)",
+        "old": "= hornerFrom x ys (hornerFrom x xs acc)",
+        "theorem": "horner_append"
+      },
+      {
+        "killed": true,
+        "new": "= hornerFrom x highToLow acc",
+        "old": "= hornerFrom x highToLow acc * x",
+        "theorem": "horner_drop_zero_constant"
+      },
+      {
+        "killed": true,
+        "new": "* x := by",
+        "old": "* (x * x) := by",
+        "theorem": "horner_double_zero_extra_factor"
+      },
+      {
+        "killed": true,
+        "new": "acc > hornerFrom",
+        "old": "acc < hornerFrom",
+        "theorem": "horner_zero_extra_factor_strict"
+      }
+    ],
+    "mutations_killed": 26,
+    "private_helpers": 3,
+    "public_theorems": 26,
+    "sorry": 0,
+    "source_sha256": "12f745cb32187650088de0ff82f63ac787109c00374c9398b825a30a3cae88b8",
+    "substantive_parametric": 26,
+    "warnings": 0
+  }
+}

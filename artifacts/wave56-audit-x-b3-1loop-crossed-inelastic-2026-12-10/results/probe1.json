@@ -1,0 +1,277 @@
+{
+  "fresh_replay": {
+    "clone_head_sha": "8c06633efdd9e9850d80b80a9e7e0f14db56069e",
+    "fresh_replay_pass": true,
+    "lane_mirror_diff_rc": 0,
+    "lane_pytest_passed": 32,
+    "lane_pytest_rc": 0,
+    "lane_pytest_summary": "32 passed in 0.15s",
+    "lane_reproduce_rc": 0,
+    "lane_reproduce_stderr": "",
+    "lane_reproduce_stdout": "PASS Wave 56 custody and evidence | 34 files per copy | 26/26 Lean theorems/mutations, 0 axioms | 3 declaration pins (61 declarations) | 2 verified figures | INVALID_FAIL_CLOSED",
+    "mirror_pytest_passed": 32,
+    "mirror_pytest_rc": 0,
+    "mirror_reproduce_rc": 0,
+    "mirror_reproduce_stdout": "PASS Wave 56 custody and evidence | 34 files per copy | 26/26 Lean theorems/mutations, 0 axioms | 3 declaration pins (61 declarations) | 2 verified figures | INVALID_FAIL_CLOSED",
+    "target_commit_matches": true
+  },
+  "tamper_audit": {
+    "bypass_ids": [
+      "T14",
+      "T22",
+      "T23",
+      "T24",
+      "T25"
+    ],
+    "bypasses_found": 5,
+    "fixtures": [
+      {
+        "error": "expected nonnegative integer",
+        "id": "T01",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Python bool True in proofs.theorems and False in proofs.axioms"
+      },
+      {
+        "error": "expected finite number",
+        "id": "T02",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Python bool True as float in anchors[0].tree_drift and physical.drift"
+      },
+      {
+        "error": "non-finite JSON number",
+        "id": "T03",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "NaN in anchors[0].physical.delay"
+      },
+      {
+        "error": "non-finite JSON number",
+        "id": "T04",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Infinity / 1e999 overflow in anchors[0].physical.norm"
+      },
+      {
+        "error": "expected finite number",
+        "id": "T05",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Stringified numbers in proofs.theorems and anchors[0].tree_drift"
+      },
+      {
+        "error": "expected nonnegative integer",
+        "id": "T06",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Negative integer count in proofs.pins (-1)"
+      },
+      {
+        "error": "expected nonnegative number",
+        "id": "T07",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Negative norm in anchors[0].physical.norm (-0.25) and blocks[0].physical.gram_error (-1e-12)"
+      },
+      {
+        "error": "duplicate key: axioms",
+        "id": "T08",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Duplicate JSON key in proofs (axioms=1 then axioms=0)"
+      },
+      {
+        "error": "strong witness outside strong regime",
+        "id": "T09",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Out-of-range witness origin 'strong' at weak-curvature impact b=5 (>2)"
+      },
+      {
+        "error": "bump witness outside bump",
+        "id": "T10",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Out-of-range witness origin 'bump' at alpha=10.0 (outside [1, 2.5])"
+      },
+      {
+        "error": "subtraction does not change sign",
+        "id": "T11",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Origin 'subtraction' with strictly negative bracket [-2, -1] (no zero crossing)"
+      },
+      {
+        "error": "invalid subtraction bracket",
+        "id": "T12",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Inverted subtraction bracket (delay_low > delay) in anchors[0].physical"
+      },
+      {
+        "error": "invalid keys, expected gram_error optical_error minimum_flux norm",
+        "id": "T13",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Undeclared extra key injected into blocks[0].physical and top-level envelope"
+      },
+      {
+        "error": "",
+        "id": "T14",
+        "is_bypass": true,
+        "observed_verdict": "BOUNDARY3_1LOOP_CAUSAL_UNITARY_CLOSED",
+        "status": "bypass",
+        "surface": "verdict.py:classify",
+        "title": "Unitarity violation physical.elastic_norm=999.0 with physical.norm=1.0 (verdict.py never checks elastic_norm <= 1+tol)"
+      },
+      {
+        "error": "expected finite number",
+        "finite_huge_deficit_verdict": "BOUNDARY3_1LOOP_CAUSAL_UNITARY_CLOSED",
+        "id": "T15",
+        "is_bypass": false,
+        "observed_verdict": "INVALID_FAIL_CLOSED",
+        "status": "rejected",
+        "surface": "verdict.py:classify",
+        "title": "Bool False in blocks[0].control_deficit (and finite -1e12 accepted as non-gating toy field)"
+      },
+      {
+        "id": "T16",
+        "is_bypass": false,
+        "returncode": 1,
+        "status": "rejected",
+        "stderr": "INVALID_FAIL_CLOSED: source manifest digest mismatch",
+        "stdout": "",
+        "surface": "reproduce.py:--check",
+        "title": "Forged source_pins.json committed in clone (hits PINS_DIGEST check)"
+      },
+      {
+        "id": "T17",
+        "is_bypass": false,
+        "returncode": 1,
+        "status": "rejected",
+        "stderr": "INVALID_FAIL_CLOSED: unexpected execution receipt",
+        "stdout": "",
+        "surface": "reproduce.py:--check",
+        "title": "Forged results/execution.json (paid_spend_usd=42) with updated pins (hits receipt guard)"
+      },
+      {
+        "id": "T18",
+        "is_bypass": false,
+        "returncode": 1,
+        "status": "rejected",
+        "stderr": "INVALID_FAIL_CLOSED: Lean replay drift",
+        "stdout": "",
+        "surface": "reproduce.py:--check",
+        "title": "Forged results/lean.json with updated pins (tests live Lean replay catch)"
+      },
+      {
+        "id": "T19",
+        "is_bypass": false,
+        "returncode": 1,
+        "status": "rejected",
+        "stderr": "INVALID_FAIL_CLOSED: declaration evidence incomplete",
+        "stdout": "",
+        "surface": "reproduce.py:--check",
+        "title": "Forged results/gigalean.json (sorry_count=1) with updated pins"
+      },
+      {
+        "id": "T20",
+        "is_bypass": false,
+        "returncode": 1,
+        "status": "rejected",
+        "stderr": "INVALID_FAIL_CLOSED: source drift on disk: results/anchors.csv",
+        "stdout": "",
+        "surface": "reproduce.py:--check",
+        "title": "Mutated unpicked column in results/anchors.csv committed (caught by source_pins.json)"
+      },
+      {
+        "id": "T21",
+        "is_bypass": false,
+        "returncode": 1,
+        "status": "rejected",
+        "stderr": "INVALID_FAIL_CLOSED: source drift on disk: results/triangle.csv",
+        "stdout": "",
+        "surface": "reproduce.py:--check",
+        "title": "Mutated results/triangle.csv geodesic_coefficient=999 committed (caught by source_pins.json)"
+      },
+      {
+        "id": "T22",
+        "is_bypass": true,
+        "returncode": 0,
+        "same_evidence": true,
+        "same_summary": true,
+        "status": "bypass",
+        "surface": "summarize.py:build",
+        "title": "Mutated unpicked results/anchors.csv columns (toy_dilation_elastic_norm=999, max_connection_norm=-999)"
+      },
+      {
+        "id": "T23",
+        "is_bypass": true,
+        "returncode": 0,
+        "same_evidence": true,
+        "same_summary": true,
+        "status": "bypass",
+        "surface": "summarize.py:build",
+        "title": "Mutated unpicked results/blocks.csv columns (cut_norm=-999, dilation_flux_min=-999)"
+      },
+      {
+        "id": "T24",
+        "is_bypass": true,
+        "returncode": 0,
+        "same_evidence": true,
+        "same_summary": true,
+        "status": "bypass",
+        "surface": "summarize.py:build",
+        "title": "Corrupted results/triangle.csv, triangle.json, and horner.json (never read by summarize.py)"
+      },
+      {
+        "id": "T25",
+        "is_bypass": true,
+        "returncode": 0,
+        "same_evidence": true,
+        "status": "bypass",
+        "surface": "summarize.py:build + reproduce.py",
+        "title": "Hardcoded tamper_kills=30 in summarize.py:63 (reproduce.py never executes pytest; emptying test_gate.py still emits tamper_kills=30)"
+      },
+      {
+        "id": "T26",
+        "is_bypass": false,
+        "returncode": 1,
+        "status": "rejected",
+        "stderr": "ValueError: physical CSV requires an evidence mapping",
+        "surface": "summarize.py:build",
+        "title": "Non-empty physical_elastic_delay injected into results/anchors.csv"
+      }
+    ],
+    "rejected": 21,
+    "total": 26
+  },
+  "target_commit": "8c06633efdd9e9850d80b80a9e7e0f14db56069e"
+}
