@@ -1,0 +1,664 @@
+{
+  "baseline": {
+    "assemble": true,
+    "assemble_error": null,
+    "custody_error": null,
+    "reproduce_custody": true,
+    "standalone": {
+      "any_c1a_n1_uv_fp_exists": true,
+      "frg_finite_gamma_fp_scheme_robust": false,
+      "frg_no_scheme_breakdown": false,
+      "frg_uniquely_fixes_ir_gamma0": false,
+      "lhc_minimal_canonical_pass": true,
+      "lvk_canonical_natural_pass": true,
+      "r1_r4_non_conflation_preserved": true,
+      "symbolic_bridge_exact": true,
+      "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+    }
+  },
+  "counterfactuals": {
+    "F0": {
+      "any_c1a_n1_uv_fp_exists": true,
+      "frg_finite_gamma_fp_scheme_robust": false,
+      "frg_no_scheme_breakdown": false,
+      "frg_uniquely_fixes_ir_gamma0": false,
+      "lhc_minimal_canonical_pass": true,
+      "lvk_canonical_natural_pass": true,
+      "r1_r4_non_conflation_preserved": true,
+      "symbolic_bridge_exact": true,
+      "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+    },
+    "F1": {
+      "any_c1a_n1_uv_fp_exists": true,
+      "frg_finite_gamma_fp_scheme_robust": false,
+      "frg_no_scheme_breakdown": false,
+      "frg_uniquely_fixes_ir_gamma0": false,
+      "lhc_minimal_canonical_pass": true,
+      "lvk_canonical_natural_pass": true,
+      "r1_r4_non_conflation_preserved": true,
+      "symbolic_bridge_exact": false,
+      "verdict": "MASTER_HOLST_OBSTRUCTED"
+    },
+    "F123": {
+      "any_c1a_n1_uv_fp_exists": false,
+      "frg_finite_gamma_fp_scheme_robust": false,
+      "frg_no_scheme_breakdown": false,
+      "frg_uniquely_fixes_ir_gamma0": false,
+      "lhc_minimal_canonical_pass": false,
+      "lvk_canonical_natural_pass": true,
+      "r1_r4_non_conflation_preserved": true,
+      "symbolic_bridge_exact": false,
+      "verdict": "MASTER_HOLST_OBSTRUCTED"
+    },
+    "F2": {
+      "any_c1a_n1_uv_fp_exists": false,
+      "frg_finite_gamma_fp_scheme_robust": false,
+      "frg_no_scheme_breakdown": false,
+      "frg_uniquely_fixes_ir_gamma0": false,
+      "lhc_minimal_canonical_pass": true,
+      "lvk_canonical_natural_pass": true,
+      "r1_r4_non_conflation_preserved": true,
+      "symbolic_bridge_exact": true,
+      "verdict": "MASTER_HOLST_OBSTRUCTED"
+    },
+    "F3": {
+      "any_c1a_n1_uv_fp_exists": true,
+      "frg_finite_gamma_fp_scheme_robust": false,
+      "frg_no_scheme_breakdown": false,
+      "frg_uniquely_fixes_ir_gamma0": false,
+      "lhc_minimal_canonical_pass": false,
+      "lvk_canonical_natural_pass": true,
+      "r1_r4_non_conflation_preserved": true,
+      "symbolic_bridge_exact": true,
+      "verdict": "MASTER_HOLST_OBSTRUCTED"
+    },
+    "flag_only_control": {
+      "error": "m2.any_c1a_n1_uv_fp_exists inconsistent with scheme rows",
+      "verdict": "INVALID_FAIL_CLOSED"
+    },
+    "physical_sign": {
+      "any_c1a_n1_uv_fp_exists": false,
+      "frg_finite_gamma_fp_scheme_robust": false,
+      "frg_no_scheme_breakdown": false,
+      "frg_uniquely_fixes_ir_gamma0": false,
+      "lhc_minimal_canonical_pass": true,
+      "lvk_canonical_natural_pass": true,
+      "r1_r4_non_conflation_preserved": true,
+      "symbolic_bridge_exact": true,
+      "verdict": "MASTER_HOLST_OBSTRUCTED"
+    }
+  },
+  "fixtures": {
+    "bool_as_real_gamma": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "m1.gamma_0_SU2 must be real number (got bool)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "bool_as_scalar_count": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "m1.N_S must be exact int (got bool)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "digest_path_traversal": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "source_digests has undeclared keys: ['../outside']",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "duplicate_key": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "duplicate JSON key: lane",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "execution_hash_drift": {
+      "assemble": false,
+      "assemble_error": "ValueError: execution.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "float_as_integer_count": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "m1.N_S must be exact int (got Decimal)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "forged_actual_gpu": {
+      "assemble": false,
+      "assemble_error": "ValueError: execution.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "forged_actual_spend": {
+      "assemble": false,
+      "assemble_error": "ValueError: execution.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "forged_lean_sha": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "forged_lean_warn_count": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence failed frozen gate: {'verdict': 'INVALID_FAIL_CLOSED', 'error': 'Lean hygiene gate failed'}",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "forged_pin_declarations": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "forged_pin_signature": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "forged_spend_bool": {
+      "assemble": false,
+      "assemble_error": "ValueError: execution.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "inflated_tamper_kills": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "invented_lean_theorem_name": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "lane_relative_path_traversal": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "lane mismatch",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "m1_summary_disagrees": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "m1.symbolic_bridge_exact inconsistent with symbolic flags",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "m1_undeclared_top": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "m1_unpicked_contact": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "m2_robust_flag_forged": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "forged frg_finite_gamma_fp_scheme_robust contradicts scheme rows",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "m2_submetric_Btot_wrong_sign": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "m2_summary_disagrees": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "m2.any_c1a_n1_uv_fp_exists inconsistent with scheme rows",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "m2_undeclared_top": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "m2_unpicked_holst": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "m3_area_submetric_unit_value": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "m3_lhc_summary_disagrees": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "m3.lhc_minimal_canonical_pass inconsistent with torsion scales",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "m3_omega_submetric_inflation": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "m3_undeclared_top": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "m3_unpicked_frequency": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "numeric_-Infinity": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "nonfinite JSON token",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "numeric_1e999": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "nonfinite float conversion",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "numeric_Inf": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "invalid JSON token: 'Inf'",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "numeric_Infinity": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "nonfinite JSON token",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "numeric_NaN": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "nonfinite JSON token",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "numeric_as_boolean": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "m1.symbolic_bridge_exact must be bool (got int)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "r4_submetric_vs_summary": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "rehashed_budget_forge": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "compute budget violated",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "rehashed_gigalean_count": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "rehashed_lean_counts": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "rehashed_selected_Btot": {
+      "assemble": true,
+      "assemble_error": null,
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "any_c1a_n1_uv_fp_exists": true,
+        "frg_finite_gamma_fp_scheme_robust": false,
+        "frg_no_scheme_breakdown": false,
+        "frg_uniquely_fixes_ir_gamma0": false,
+        "lhc_minimal_canonical_pass": true,
+        "lvk_canonical_natural_pass": true,
+        "r1_r4_non_conflation_preserved": true,
+        "symbolic_bridge_exact": true,
+        "verdict": "MASTER_HOLST_PARTIALLY_BRIDGED"
+      }
+    },
+    "undeclared": {
+      "assemble": false,
+      "assemble_error": "ValueError: evidence.json replay drift",
+      "custody_error": "lane vs mirror byte mismatch on disk",
+      "reproduce_custody": false,
+      "standalone": {
+        "error": "evidence has undeclared keys: ['undeclared']",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    }
+  }
+}
