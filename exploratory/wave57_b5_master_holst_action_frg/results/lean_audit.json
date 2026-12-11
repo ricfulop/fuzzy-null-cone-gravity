@@ -1,0 +1,155 @@
+{
+  "all_parametric": true,
+  "axioms": 0,
+  "external_imports": 0,
+  "mutations": {
+    "cs_level_brown_york_identity": {
+      "killed": true,
+      "mutated": "* (G * Emax) :=",
+      "original": "* (G * Emax * Emax) :="
+    },
+    "extensive_puncture_area_cancellation": {
+      "killed": true,
+      "mutated": "* (R2 * aBar) :=",
+      "original": "* (4 * R2 * aBar) :="
+    },
+    "frg_bs_lorentzian_beta_gamma_neg_below_fp": {
+      "killed": true,
+      "mutated": "sPos (sMul",
+      "original": "sNegP (sMul"
+    },
+    "frg_bs_lorentzian_beta_gamma_pos_above_fp": {
+      "killed": true,
+      "mutated": "sNegP (sMul",
+      "original": "sPos (sMul"
+    },
+    "frg_daum_reuter_dual_chart_identity": {
+      "killed": true,
+      "mutated": "(sSub fMinus (sMul ghat fPlus))) :=",
+      "original": "(sSub (sMul ghat fPlus) fMinus)) :="
+    },
+    "frg_holst_gamma_reflection_antisymmetry": {
+      "killed": true,
+      "mutated": "(sMul (sMul g gamma)",
+      "original": "sNeg (sMul (sMul g gamma)"
+    },
+    "frg_holst_gamma_zero_fixed_point": {
+      "killed": true,
+      "mutated": ") (sOfNat 1) :=",
+      "original": ") sZero :="
+    },
+    "frg_minimal_matter_destabilizes_beyond_grav": {
+      "killed": true,
+      "mutated": "sNegP (sSub",
+      "original": "sPos (sSub"
+    },
+    "frg_nonminimal_scalar_restores_antiscreening": {
+      "killed": true,
+      "mutated": "sPos (sSub",
+      "original": "sNegP (sSub"
+    },
+    "frg_uv_fp_requires_antiscreening": {
+      "killed": true,
+      "mutated": "sPos Btot :=",
+      "original": "sNegP Btot :="
+    },
+    "holst_bivector_det_pos_for_real_gamma": {
+      "killed": true,
+      "mutated": "0 > (p * p + q * q)",
+      "original": "0 < (p * p + q * q)"
+    },
+    "horizon_area_inverse_square_antimonotone": {
+      "killed": true,
+      "mutated": "C * (e1 * e1) > C",
+      "original": "C * (e1 * e1) < C"
+    },
+    "lvk_tighter_kerr_bound_raises_stiffness_floor": {
+      "killed": true,
+      "mutated": "base * eps1 > kMap",
+      "original": "base * eps1 < kMap"
+    },
+    "mercuri_nieh_yan_gamma_cancellation": {
+      "killed": true,
+      "mutated": "(p * p), 0\u27e9 :=",
+      "original": "(p * p + q * q), 0\u27e9 :="
+    },
+    "nonextensive_suppressed_by_puncture_count": {
+      "killed": true,
+      "mutated": "omegaSqNonext > omegaSqNonext * Np",
+      "original": "omegaSqNonext < omegaSqNonext * Np"
+    },
+    "omega_c_sq_radius_invariant": {
+      "killed": true,
+      "mutated": "* (4 * R2sq) :=",
+      "original": "* (4 * R1sq) :="
+    },
+    "omega_c_sq_strict_monotone_in_stiffness": {
+      "killed": true,
+      "mutated": "gJ * g1 > pi",
+      "original": "gJ * g1 < pi"
+    },
+    "r3_r4_canonical_slope_gap": {
+      "killed": true,
+      "mutated": "sEq (sMul s3 s4) (sOfNat 2)",
+      "original": "sEq (sMul s3 s4) (sNegNat 2)"
+    },
+    "r3_r4_opposite_slope_product_neg": {
+      "killed": true,
+      "mutated": "sPos (sMul s3 s4)",
+      "original": "sNegP (sMul s3 s4)"
+    },
+    "running_G_gamma_preserves_r4_monotone_order": {
+      "killed": true,
+      "mutated": "A * (G1 * g1) > A",
+      "original": "A * (G1 * g1) < A"
+    },
+    "species_weight_weyl_dirac_equivalence": {
+      "killed": true,
+      "mutated": "nS + 3 * nD + 12 * nV",
+      "original": "nS + 6 * nD + 12 * nV"
+    },
+    "sub_species_energy_exceeds_area_floor": {
+      "killed": true,
+      "mutated": "AH < Amin :=",
+      "original": "Amin < AH :="
+    },
+    "torsion_denom_pos": {
+      "killed": true,
+      "mutated": "0 > p * p + q * q",
+      "original": "0 < p * p + q * q"
+    },
+    "torsion_einstein_cartan_gap_strict_antitone": {
+      "killed": true,
+      "mutated": ") > (q1 * q1)",
+      "original": ") < (q1 * q1)"
+    },
+    "torsion_prefactor_complement_exact": {
+      "killed": true,
+      "mutated": "= s :=",
+      "original": "= s * s :="
+    },
+    "torsion_prefactor_lt_one": {
+      "killed": true,
+      "mutated": "p * p > p * p + q * q",
+      "original": "p * p < p * p + q * q"
+    },
+    "torsion_prefactor_pos_of_pos_gamma": {
+      "killed": true,
+      "mutated": "0 < p * p \u2227 p * p > p * p + q * q",
+      "original": "0 < p * p \u2227 p * p < p * p + q * q"
+    },
+    "torsion_prefactor_strict_monotone": {
+      "killed": true,
+      "mutated": ") > (p2 * p2)",
+      "original": ") < (p2 * p2)"
+    }
+  },
+  "mutations_killed": 28,
+  "private_helpers": 12,
+  "sorry": 0,
+  "source_relpath": "lean/Wave57B5MasterHolst.lean",
+  "source_sha256": "35dd6453368802a71b18b25af0f2a62e8746fb9d65a0b5769f7b962d253903bc",
+  "theorems": 28,
+  "version": "4.36.0",
+  "warnings": 0
+}
