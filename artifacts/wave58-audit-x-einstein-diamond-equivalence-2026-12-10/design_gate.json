@@ -1,0 +1,112 @@
+{
+  "schema": "5",
+  "revision": "4",
+  "track": "W58-XEINSTEIN-DIAMOND-EQUIVALENCE-RELATIONAL",
+  "audit_model_family": "gemini-4-neon-xhigh",
+  "target": {
+    "pr": 150,
+    "commit": "f1f59cb8db1f9e1e2bd6727f11dfa33cc76028e6",
+    "lane": "exploratory/wave58_einstein_diamond_equivalence_relational",
+    "mirror": "artifacts/wave58-einstein-diamond-equivalence-relational-2026-12-10",
+    "verdict": "EINSTEIN_DIAMOND_PARTIALLY_CLOSED"
+  },
+  "custody": {
+    "base_commit": "f1f59cb8db1f9e1e2bd6727f11dfa33cc76028e6",
+    "lane": "exploratory/wave58_audit_x_einstein_diamond_equivalence",
+    "mirror": "artifacts/wave58-audit-x-einstein-diamond-equivalence-2026-12-10",
+    "forbidden_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a2850eb7ae417347029945",
+      "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+    ],
+    "frozen_files": [
+      "design_gate.json",
+      "verdict.py",
+      "tests/test_gate.py"
+    ]
+  },
+  "regulators_non_equated": {
+    "R1": "Paper I angular coefficient Galerkin band cutoff (distinct from D1/D2)",
+    "R2": "Paper II projected binary Gaunt product cutoff (distinct from D1/D2)",
+    "R3": "Dimensionful FRG/EFT renormalization scale (distinct from D1/D2)",
+    "R4": "Discrete cavity representation level k_cav = A / (4 l_P^2) (distinct from k_IH)",
+    "k_IH": "Isolated-horizon SU(2)_k level k_IH = A / (4 pi gamma l_P^2) (distinct from R1..R4)"
+  },
+  "custody_keys": [
+    "base_anchored",
+    "forbidden_ancestors_absent",
+    "scope_and_mirror",
+    "task0_freeze_immutable",
+    "hygiene_clean",
+    "local_zero_spend_custody",
+    "independent_zero_import_rebuild"
+  ],
+  "verification_keys": [
+    "probe1_fresh_replay",
+    "probe1_tamper_suite",
+    "probe2_d1_diamond_rebuild",
+    "probe2_weyl_and_discrete_stress",
+    "probe3_d2_boost_rebuild",
+    "probe3_codressed_stress_tests",
+    "probe4_lean_and_live_pins",
+    "probe5_counterfactuals",
+    "probe5_figures",
+    "probe5_triple_replay"
+  ],
+  "decisive_keys": [
+    "fresh_replay_failure",
+    "d1_diamond_contradiction",
+    "d2_boost_contradiction",
+    "counterfactual_verdict_flip",
+    "lean_or_pin_contradiction"
+  ],
+  "counterfactual_keys": [
+    "F0",
+    "F1",
+    "F2",
+    "F3",
+    "F123"
+  ],
+  "allowed_target_verdicts": [
+    "EINSTEIN_DIAMOND_RELATIONAL_VERIFIED",
+    "EINSTEIN_DIAMOND_PARTIALLY_CLOSED",
+    "EINSTEIN_DIAMOND_OBSTRUCTED",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "verdict_taxonomy": [
+    "VERIFIED",
+    "AMENDED",
+    "REFUTED",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "counterfactual_rules": {
+    "F0": "Replay PR 150 archived results/evidence.json unchanged through PR 150 unchanged verdict.py; expect EINSTEIN_DIAMOND_PARTIALLY_CLOSED.",
+    "F1": "Substitute independently rebuilt Probe 2 D1 diamond fields into PR 150 unchanged verdict.py; expect EINSTEIN_DIAMOND_PARTIALLY_CLOSED.",
+    "F2": "Substitute independently rebuilt Probe 3 D2 shared-clock, faithful, tapered, and control fields into PR 150 unchanged verdict.py; expect EINSTEIN_DIAMOND_PARTIALLY_CLOSED.",
+    "F3": "Substitute independently rebuilt Probe 3 D2 co-dressed factorized benchmark fields into PR 150 unchanged verdict.py; expect EINSTEIN_DIAMOND_PARTIALLY_CLOSED.",
+    "F123": "Simultaneously substitute all independently rebuilt Probe 2 and Probe 3 fields into PR 150 unchanged verdict.py; expect EINSTEIN_DIAMOND_PARTIALLY_CLOSED."
+  },
+  "verdict_rules": {
+    "INVALID_FAIL_CLOSED": "Evidence schema is malformed, strict type checks fail, counts or certificates contradict invariants, regulators are conflated, VBM writes are nonzero, audit Lean certificates fail, or any custody check fails or remains unresolved.",
+    "REFUTED": "Custody passes and at least one decisive key has a reproducible witness falsifying PR 150 fresh replay, D1 causal-diamond physics claims, D2 relational boost claims, counterfactual stability (F0..F123), 30/30 target Lean proof/mutation integrity, or 4/4 live GigaLean pin integrity.",
+    "AMENDED": "Custody passes, zero decisive contradictions are established, and all F0..F123 counterfactuals hold, but at least one verification check fails or remains unresolved, a decisive key remains unresolved, an adversarial tamper or mutation audit exposes a verifier hardening gap, or physics stress tests require a scope amendment.",
+    "VERIFIED": "Custody and every verification check pass, every decisive key is clear, all F0..F123 counterfactuals yield EINSTEIN_DIAMOND_PARTIALLY_CLOSED, zero verifier hardening gaps are found, and no scope amendment is required."
+  },
+  "tolerances": {
+    "d1_geometry_abs_tol": 1e-06,
+    "d1_slope_rel_tol": 1e-10,
+    "d2_benchmark_rel_tol": 1e-05,
+    "d2_scalar_floor_abs_tol": 1e-12,
+    "d2_constraint_abs_tol": 1e-12,
+    "d2_adjoint_abs_tol": 1e-10
+  },
+  "minimum_counts": {
+    "target_pytest_passed": 35,
+    "tamper_fixtures_total": 25,
+    "target_lean_theorems": 30,
+    "audit_lean_theorems": 24,
+    "gigalean_pins_checked": 4,
+    "figures_rendered": 2
+  }
+}
