@@ -1,0 +1,141 @@
+{
+  "allowed_verdicts": [
+    "AB_BRIDGE_CLOSED_ASYMPTOTICALLY",
+    "AB_BRIDGE_PARTIALLY_SCOPED",
+    "AB_BRIDGE_OBSTRUCTED",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "baseline_commit": "dcb589b52578da2f167aea38dc118fdf794c2d74",
+  "baseline_pr": 153,
+  "compute_policy": {
+    "max_paid_usd": 0,
+    "max_spark_launches": 0,
+    "max_vbm_writes": 0
+  },
+  "counterfactual_keys": [
+    "F0_baseline",
+    "F1_all_scope_closed",
+    "F2_undressed_only",
+    "F3_sharp_truncation_only",
+    "F4_microcausality_nondecay",
+    "F5_r_conflated"
+  ],
+  "figures": {
+    "font_family": "Arial",
+    "max_count": 4,
+    "max_raster_images_in_pdf": 0,
+    "min_count": 2,
+    "required_dpi": 300,
+    "required_formats": [
+      "pdf",
+      "png",
+      "svg"
+    ]
+  },
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "forbidden_byte_sequences": [
+    [47, 85, 115, 101, 114, 115, 47],
+    [47, 117, 115, 101, 114, 115, 47],
+    [47, 104, 111, 109, 101, 47],
+    [47, 112, 114, 105, 118, 97, 116, 101, 47, 116, 109, 112, 47],
+    [47, 112, 114, 105, 118, 97, 116, 101, 47, 118, 97, 114, 47],
+    [47, 118, 111, 108, 117, 109, 101, 115, 47],
+    [47, 109, 110, 116, 47],
+    [111, 114, 120]
+  ],
+  "lane": "exploratory/wave59_ab_bridge_codressed_scattering",
+  "minimum_gigalean_pins": 4,
+  "minimum_lean_theorems": 24,
+  "minimum_tamper_kills": 25,
+  "mirror": "artifacts/wave59-ab-bridge-codressed-scattering-2026-12-10",
+  "pinned_baseline_inputs": {
+    "exploratory/wave56_audit_x_b2_edge_mode_lorentz/physics.py": "25c7496e6362163fbb598a092150f48a73feaa1e475478a58ac2c36a997de2eb",
+    "exploratory/wave58_einstein_diamond_equivalence_relational/lorentz.py": "e2eae0bd85c81018d50e102874ccc2871e62f0311c8fd4bfed44f1dc36dce064",
+    "exploratory/wave58_einstein_diamond_equivalence_relational/results/evidence.json": "ef300351b576e7d5230761d0bf26eeda94474794d32aedbd1390c31a36d10d0e",
+    "exploratory/wave58_einstein_lightbending_1loop_dispersion/kernel_l1.py": "ac178cc6280678713d7a09a37a2cb645c99cd402d5ee6f6f8d956fa85505a3df",
+    "exploratory/wave58_einstein_lightbending_1loop_dispersion/pillar_l2.py": "4cdabffe45076fabb522f84416b29821a17559e29d65fc07b636aa14792feb58",
+    "exploratory/wave58_einstein_lightbending_1loop_dispersion/results/evidence.json": "fc0a60cc4585d68e754a112e0dbf492d8495bfe0eddd52c55d64545657fe473b",
+    "paper5/paper5_ncqg.tex": "1e62ad6ed2421caec8d38e1468a86f28b25e8e0c73ec2ada6dcca90db8bdcc3e"
+  },
+  "policy": {
+    "AB_BRIDGE_CLOSED_ASYMPTOTICALLY": "Triggered only if all AB1 (exact Taylor/mpmath co-dressed boost scaling with full Delta-omega, K-truncation separation, spacelike microcausality decay, and scope-wall measurements), AB2 (flat-space 2-to-2 IR Lorentz decay, smooth Friedrichs Regge slope < 2, causal EWS/Shapiro delay >= 0, unitarity), and AB3 (undressed ~1e5 breakdown control, sharp-vs-smooth Gibbs/acausal contrast, R1..R4 non-conflation) checks pass with zero obstructions AND fixed-K flat-space scaling, physical q>=0 + full operator-norm closure, microscopic Hamiltonian identification, and PR #153 c_2(t)/massless 2-graviton boundaries are all closed.",
+    "AB_BRIDGE_OBSTRUCTED": "Triggered if any AB1, AB2, or AB3 interior asymptotic coexistence requirement fails, including non-decaying Lorentz violation or spacelike commutator leakage in the double-scaling limit, smooth Regge slope >= 2, negative smooth EWS delay or elastic unitarity excess, failure of mandatory negative controls, R1..R4 conflation, or untracked open boundaries.",
+    "AB_BRIDGE_PARTIALLY_SCOPED": "Triggered if all AB1, AB2, and AB3 interior asymptotic double-scaling smooth-bandwidth coexistence checks and mandatory controls pass with zero obstructions, while one or more honest scope boundaries (fixed-K turnover requiring double scaling K(A) -> inf, physical q>=0 projection explosion + O(K^2) full operator-norm blowup + l=3 wall failure, finite-sector co-dressed microscopic Hamiltonian identification, or PR #153 c_2(t) and massless two-graviton remainder) remain explicitly open and tracked.",
+    "INVALID_FAIL_CLOSED": "Any schema, exact-Decimal, type-strictness, duplicate-key, undeclared-key, digest, custody, Lean, GigaLean, figure, tamper-count, compute-budget, counterfactual-consistency, or flag-vs-metric inconsistency rejects immediately."
+  },
+  "required_r_mass_dims": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 1,
+    "R4": 0
+  },
+  "required_r_slopes": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 1,
+    "R4": -2
+  },
+  "schema_version": 1,
+  "tolerances": {
+    "ab1_adjoint_defect_max": 1e-10,
+    "ab1_angular_wall_l3_min": 1000.0,
+    "ab1_codressed_norm_a23_k128_max": 1e-5,
+    "ab1_codressed_norm_a26_k512_max": 1e-5,
+    "ab1_fiber_constraint_max": 1e-12,
+    "ab1_full_vs_trunc_omega_diff_max": 0.2,
+    "ab1_full_vs_trunc_omega_diff_min": 0.03,
+    "ab1_k_suppression_ratio_min": 10000.0,
+    "ab1_k_trunc_raw_k512_max": 1e-11,
+    "ab1_neg_q_spill_max": 0.65,
+    "ab1_neg_q_spill_min": 0.25,
+    "ab1_norm_area_exp_max": -0.85,
+    "ab1_norm_area_exp_min": -1.15,
+    "ab1_opnorm_k256_min": 1000000000.0,
+    "ab1_opnorm_k64_min": 100000000.0,
+    "ab1_opnorm_k_exp_max": 2.15,
+    "ab1_opnorm_k_exp_min": 1.85,
+    "ab1_phys_qge0_defect_min": 10000.0,
+    "ab1_raw_area_exp_max": -1.85,
+    "ab1_raw_area_exp_min": -2.15,
+    "ab1_roundtrip_err_max": 1e-12,
+    "ab1_signed_q_shape4_max": 1e-4,
+    "ab1_sinh_taylor_mpmath_max": 1e-12,
+    "ab1_spacelike_grav_lin_a26_max": 1e-4,
+    "ab1_spacelike_grav_lin_exp_max": -0.85,
+    "ab1_spacelike_grav_lin_exp_min": -1.15,
+    "ab1_spacelike_grav_nonlin_exp_max": -1.85,
+    "ab1_spacelike_grav_nonlin_exp_min": -2.15,
+    "ab1_spacelike_ideal_max": 1e-13,
+    "ab1_spacelike_k_boundary_k512_max": 1e-10,
+    "ab2_elastic_norm_max": 1.000000001,
+    "ab2_ews_delay_floor": -1e-10,
+    "ab2_interior_vs_qge0_ratio_min": 10000.0,
+    "ab2_ir_codressed_a26_max": 1e-4,
+    "ab2_ir_codressed_exp_max": -0.8,
+    "ab2_ir_horizon_deflection_a26_max": 1e-3,
+    "ab2_ir_horizon_deflection_exp_max": -0.75,
+    "ab2_opnorm_smatrix_defect_min": 10000.0,
+    "ab2_optical_err_max": 1e-12,
+    "ab2_smooth_precursor_max": 1e-4,
+    "ab2_smooth_regge_local_max": 2.0,
+    "ab2_smooth_regge_pr153_diff_max": 1e-6,
+    "ab2_smooth_regge_q2_0p25_max": 1.8,
+    "ab2_smooth_regge_strip_max": 2.0,
+    "ab2_unitarity_err_max": 1e-12,
+    "ab3_sharp_ews_negative_max": -1e-3,
+    "ab3_sharp_precursor_ratio_min": 10.0,
+    "ab3_sharp_regge_spike_min": 2.0,
+    "ab3_undressed_exc_max": 230000.0,
+    "ab3_undressed_exc_min": 180000.0,
+    "ab3_undressed_ir_lv_min": 0.01,
+    "ab3_undressed_low_max": 115000.0,
+    "ab3_undressed_low_min": 90000.0,
+    "ab3_undressed_suppression_min": 1000000000.0
+  },
+  "track": "W59-AB-BRIDGE-CODRESSED-SCATTERING"
+}
