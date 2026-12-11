@@ -1,0 +1,41 @@
+{
+  "F4_unboxed_c3_target_gate_response": "CONCEPT_C_OBSTRUCTED",
+  "audit_gate_controls": {
+    "G0_measured": {
+      "details": [
+        "c2p_closes_cpl_gap",
+        "c3_unboxed_box_truncation",
+        "perturbation_closure_scope",
+        "target_lean_signed_scope_gap",
+        "verifier_hardening_gap"
+      ],
+      "reason": "audit_amendment",
+      "verdict": "AMENDED"
+    },
+    "G1_clean_confirmed": {
+      "details": [],
+      "reason": "all_checks_confirmed",
+      "verdict": "CONFIRMED"
+    },
+    "G2_gauge_refuted": {
+      "details": [
+        "probe3_gauge_invariance"
+      ],
+      "reason": "core_refutation",
+      "verdict": "REFUTED"
+    },
+    "G3_budget_invalid": {
+      "details": [
+        "budget_vbm_writes_int"
+      ],
+      "reason": "invalid_evidence",
+      "verdict": "REFUTED"
+    }
+  },
+  "target_verdict_counterfactuals": {
+    "F0_archived_replay": "CONCEPT_C_PARTIALLY_VIABLE",
+    "F1_independent_likelihood": "CONCEPT_C_PARTIALLY_VIABLE",
+    "F2_independent_perturbations": "CONCEPT_C_PARTIALLY_VIABLE",
+    "F3_combined_independent": "CONCEPT_C_PARTIALLY_VIABLE"
+  }
+}

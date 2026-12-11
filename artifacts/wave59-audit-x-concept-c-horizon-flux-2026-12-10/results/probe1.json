@@ -1,0 +1,309 @@
+{
+  "clone": {
+    "clone_removed": true,
+    "custody_tamper_rejected": true,
+    "fresh_clone_passed": true,
+    "squash_clone_passed": true,
+    "squash_pytest_passed": 59,
+    "squash_reproduce_stdout": [
+      "task0_reachable=False owned_commits=1 frozen_files=6",
+      "CONCEPT_C_PARTIALLY_VIABLE",
+      "6 byte-identical records, 28 kernel checks, 28 Lean mutations, 5 archived HTTPS pins"
+    ],
+    "target_mirror_files": 57,
+    "target_mirror_identical": true,
+    "target_pytest_passed": 59,
+    "target_reproduce_passed": true,
+    "target_reproduce_stdout": [
+      "task0_reachable=False owned_commits=1 frozen_files=6",
+      "CONCEPT_C_PARTIALLY_VIABLE",
+      "6 byte-identical records, 28 kernel checks, 28 Lean mutations, 5 archived HTTPS pins"
+    ],
+    "verdict_tamper_rejected": true
+  },
+  "tamper": {
+    "bypassed_cases": [
+      "verdict_bg_unconverged_surviving_model",
+      "verdict_bg_huge_chi2_surviving_model",
+      "verdict_negative_h_parameter",
+      "verdict_negative_omega_c_parameter",
+      "verdict_negative_sigma8_parameter",
+      "verdict_negative_rd_parameter",
+      "verdict_design_extra_key",
+      "verdict_design_bool_threshold_zero",
+      "verdict_design_bool_transition_z",
+      "verdict_n_joint_less_than_bg",
+      "verdict_doom_factor_tiny",
+      "json_duplicate_key_accepted",
+      "json_duplicate_key_unicode_escape",
+      "pins_url_spoofed",
+      "pins_bool_sorries_axioms",
+      "pins_bool_vbm_writes",
+      "lean_indented_uncertified_theorem"
+    ],
+    "tamper_bypasses": 17,
+    "tamper_cases": 37,
+    "tamper_records": [
+      {
+        "bypassed": true,
+        "case": "verdict_bg_unconverged_surviving_model",
+        "note": "Set DESY5 background C-I converged=False; partial branch ignores background convergence.",
+        "outcome": "CONCEPT_C_PARTIALLY_VIABLE",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": true,
+        "case": "verdict_bg_huge_chi2_surviving_model",
+        "note": "Inflated DESY5 background C-I chi2 by +1e6; partial ignores background competitiveness.",
+        "outcome": "CONCEPT_C_PARTIALLY_VIABLE",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": true,
+        "case": "verdict_negative_h_parameter",
+        "note": "Negative Hubble parameter h=-0.674 accepted by row_check().",
+        "outcome": "CONCEPT_C_PARTIALLY_VIABLE",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": true,
+        "case": "verdict_negative_omega_c_parameter",
+        "note": "Negative CDM density omega_c=-0.12 accepted by row_check().",
+        "outcome": "CONCEPT_C_PARTIALLY_VIABLE",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": true,
+        "case": "verdict_negative_sigma8_parameter",
+        "note": "Negative amplitude sigma8=-0.79 accepted by row_check().",
+        "outcome": "CONCEPT_C_PARTIALLY_VIABLE",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": true,
+        "case": "verdict_negative_rd_parameter",
+        "note": "Negative drag sound horizon rd=-147.0 accepted by row_check().",
+        "outcome": "CONCEPT_C_PARTIALLY_VIABLE",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": true,
+        "case": "verdict_design_extra_key",
+        "note": "Injected extra top-level key in design_gate.json accepted by frozen_design().",
+        "outcome": "CONCEPT_C_PARTIALLY_VIABLE",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": true,
+        "case": "verdict_design_bool_threshold_zero",
+        "note": "Boolean False == 0.0 in design thresholds accepted by frozen_design().",
+        "outcome": "CONCEPT_C_PARTIALLY_VIABLE",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": true,
+        "case": "verdict_design_bool_transition_z",
+        "note": "Boolean True == 1.0 in design transition_z accepted by frozen_design().",
+        "outcome": "CONCEPT_C_PARTIALLY_VIABLE",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": true,
+        "case": "verdict_n_joint_less_than_bg",
+        "note": "Joint n=25 < background n=1842 accepted because n is not checked across modes.",
+        "outcome": "CONCEPT_C_PARTIALLY_VIABLE",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": true,
+        "case": "verdict_doom_factor_tiny",
+        "note": "Inconsistent doom_factor=1e-12 for w=-0.99 accepted because only > 0 is checked.",
+        "outcome": "CONCEPT_C_PARTIALLY_VIABLE",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": false,
+        "case": "verdict_zero_beta_relabeled",
+        "note": "Zero beta must be blocked.",
+        "outcome": "CONCEPT_C_OBSTRUCTED",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": false,
+        "case": "verdict_nan_chi2",
+        "note": "NaN chi2 must be blocked.",
+        "outcome": "CONCEPT_C_OBSTRUCTED",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": false,
+        "case": "verdict_bool_schema",
+        "note": "Boolean schema must be blocked.",
+        "outcome": "CONCEPT_C_OBSTRUCTED",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": false,
+        "case": "verdict_gsl_negative_all",
+        "note": "Negative GSL on all models must block.",
+        "outcome": "CONCEPT_C_OBSTRUCTED",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": false,
+        "case": "verdict_fifth_force_gamma_all",
+        "note": "gamma_PPN!=1 on all models must block.",
+        "outcome": "CONCEPT_C_OBSTRUCTED",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": false,
+        "case": "verdict_aic_inconsistent",
+        "note": "Inconsistent AIC must block.",
+        "outcome": "CONCEPT_C_OBSTRUCTED",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": false,
+        "case": "verdict_bic_inconsistent",
+        "note": "Inconsistent BIC must block.",
+        "outcome": "CONCEPT_C_OBSTRUCTED",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": false,
+        "case": "verdict_lean_mutation_deficit",
+        "note": "Lean mutation deficit must block.",
+        "outcome": "CONCEPT_C_OBSTRUCTED",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": false,
+        "case": "verdict_pin_deficit",
+        "note": "Pin count < 4 must block.",
+        "outcome": "CONCEPT_C_OBSTRUCTED",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": false,
+        "case": "verdict_c3_missing_crossing_all",
+        "note": "Missing C-III crossing + failing C-I/II must block.",
+        "outcome": "CONCEPT_C_OBSTRUCTED",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": false,
+        "case": "verdict_component_sum_mismatch",
+        "note": "Component sum mismatch must block.",
+        "outcome": "CONCEPT_C_OBSTRUCTED",
+        "surface": "verdict.py"
+      },
+      {
+        "bypassed": true,
+        "case": "json_duplicate_key_accepted",
+        "note": "experiment.load() uses bare json.loads without duplicate-key rejection.",
+        "outcome": "accepted",
+        "surface": "experiment.load"
+      },
+      {
+        "bypassed": true,
+        "case": "json_duplicate_key_unicode_escape",
+        "note": "experiment.load() silently accepts unicode-escaped duplicate JSON keys.",
+        "outcome": "accepted",
+        "surface": "experiment.load"
+      },
+      {
+        "bypassed": true,
+        "case": "pins_url_spoofed",
+        "note": "pin_count() does not verify record URL matches inputs/pins.json repo/path.",
+        "outcome": "accepted",
+        "surface": "reproduce.pin_count"
+      },
+      {
+        "bypassed": true,
+        "case": "pins_bool_sorries_axioms",
+        "note": "pin_count() uses == 0 without type check; False == 0 bypasses sorry/axiom check.",
+        "outcome": "accepted",
+        "surface": "reproduce.pin_count"
+      },
+      {
+        "bypassed": true,
+        "case": "pins_bool_vbm_writes",
+        "note": "pin_count() checks vbm_writes != 0; False != 0 is False so boolean bypasses check.",
+        "outcome": "accepted",
+        "surface": "reproduce.pin_count"
+      },
+      {
+        "bypassed": false,
+        "case": "pins_nonzero_vbm_writes",
+        "note": "Nonzero VBM writes must fail.",
+        "outcome": "rejected",
+        "surface": "reproduce.pin_count"
+      },
+      {
+        "bypassed": false,
+        "case": "pins_bad_digest",
+        "note": "Mismatched signature digest must fail.",
+        "outcome": "rejected",
+        "surface": "reproduce.pin_count"
+      },
+      {
+        "bypassed": false,
+        "case": "pins_http_500",
+        "note": "Non-200 HTTP status must fail.",
+        "outcome": "rejected",
+        "surface": "reproduce.pin_count"
+      },
+      {
+        "bypassed": true,
+        "case": "lean_indented_uncertified_theorem",
+        "note": "Indented theorem bypasses ^theorem regex and skips witness/axiom/mutation checks.",
+        "outcome": "accepted",
+        "surface": "lean_verify.run"
+      },
+      {
+        "bypassed": false,
+        "case": "lean_sorry_rejected",
+        "note": "Injected sorry must be rejected.",
+        "outcome": "rejected",
+        "surface": "lean_verify.run"
+      },
+      {
+        "bypassed": false,
+        "case": "lean_axiom_rejected",
+        "note": "Injected axiom must be rejected.",
+        "outcome": "rejected",
+        "surface": "lean_verify.run"
+      },
+      {
+        "bypassed": false,
+        "case": "lean_import_rejected",
+        "note": "Injected import must be rejected.",
+        "outcome": "rejected",
+        "surface": "lean_verify.run"
+      },
+      {
+        "bypassed": false,
+        "case": "lean_broken_proof_rejected",
+        "note": "Broken proof must be rejected.",
+        "outcome": "rejected",
+        "surface": "lean_verify.run"
+      },
+      {
+        "bypassed": false,
+        "case": "custody_modified_frozen_file",
+        "note": "Modifying frozen design_gate.json in clone must be rejected by custody().",
+        "outcome": "rejected",
+        "surface": "custody.custody"
+      },
+      {
+        "bypassed": false,
+        "case": "reproduce_tampered_verdict_txt",
+        "note": "Altering results/verdict.txt in clone must be rejected by reproduce.py --check.",
+        "outcome": "rejected",
+        "surface": "reproduce.py"
+      }
+    ],
+    "tamper_rejected": 20
+  }
+}
