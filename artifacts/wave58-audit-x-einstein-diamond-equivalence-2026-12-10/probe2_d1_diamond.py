@@ -202,7 +202,7 @@ def anisotropic_bianchi1_check():
             v_coord = math.pi * float(np.sum(chi_w * (rho_t**2) * (-dz_t)))
             vol_fac = math.cosh(sk * t_val) * (math.cos(sk * t_val) ** 2)
             v_sum += w_t * L * vol_fac * v_coord
-        V4 = 2.0 * v_sum
+        V4 = float(2.0 * v_sum)
         return A, V4
 
     pred = Fraction(1, 45)
@@ -393,7 +393,7 @@ def pure_weyl_kasner_vacuum_check():
                 F_val = t_val + 0.5 * eps * t_val * t_val
                 v_plus += chi_w[i] * w_t * span * F_val * r_val * abs(jac)
 
-        V4 = 2.0 * math.pi * (v_plus + v_minus)
+        V4 = float(2.0 * math.pi * (v_plus + v_minus))
         return A, V4
 
     rows = []
