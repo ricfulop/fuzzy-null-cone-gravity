@@ -1,0 +1,174 @@
+{
+  "all_parametric": true,
+  "axioms": 0,
+  "file": "Wave58EinsteinLightBending.lean",
+  "ground_filler": 0,
+  "imports": 0,
+  "lean_version": "4.36.0",
+  "lean_version_full": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": [
+    {
+      "killed": true,
+      "new": "(4 * g * m) * b2 < (4 * g * m) * b1",
+      "old": "(4 * g * m) * b1 < (4 * g * m) * b2",
+      "theorem": "einstein_1pm_deflection_equivalence"
+    },
+    {
+      "killed": true,
+      "new": "(15 * piN * rs) * b2 < (15 * piN * rs) * b1",
+      "old": "(15 * piN * rs) * b1 < (15 * piN * rs) * b2",
+      "theorem": "einstein_2pm_ratio_monotone_in_b"
+    },
+    {
+      "killed": true,
+      "new": "4 * gm * log2 \u2264 4 * gm * log1",
+      "old": "4 * gm * log1 \u2264 4 * gm * log2",
+      "theorem": "einstein_shapiro_positivity_and_monotonicity"
+    },
+    {
+      "killed": true,
+      "new": "b1 * b1 < ell * ell",
+      "old": "ell * ell < b1 * b1",
+      "theorem": "uv_suppression_quadratic_scaling"
+    },
+    {
+      "killed": true,
+      "new": "4 * b * (g * m) + c2 * (g * m) * (g * m) < 4 * b * (g * m)",
+      "old": "4 * b * (g * m) < 4 * b * (g * m) + c2 * (g * m) * (g * m)",
+      "theorem": "einstein_1pm_plus_2pm_strictly_exceeds_1pm"
+    },
+    {
+      "killed": true,
+      "new": "natMin y z = y",
+      "old": "natMin y z = natMin z y",
+      "theorem": "sinpi_eg_min_symmetry"
+    },
+    {
+      "killed": true,
+      "new": "y + z \u2264 2 * natMin y z",
+      "old": "2 * natMin y z \u2264 y + z",
+      "theorem": "sinpi_eg_bounded_by_half_sum"
+    },
+    {
+      "killed": true,
+      "new": "zEq (zAdd u t) zZero",
+      "old": "zEq (zAdd (zAdd u t) s) zZero",
+      "theorem": "mandelstam_su_crossing_involution"
+    },
+    {
+      "killed": true,
+      "new": "(zAdd (zAdd h1 h2) (zAdd h3 h3))",
+      "old": "(zAdd (zAdd h1 h2) (zAdd h3 h4))",
+      "theorem": "klt_crossed_channel_helicity_conservation"
+    },
+    {
+      "killed": true,
+      "new": "(zAdd (zMul (zOfNat 2) hL) (zMul (zNeg (zOfNat 2)) hR))",
+      "old": "(zAdd (zMul (zNeg (zOfNat 2)) hL) (zMul (zNeg (zOfNat 2)) hR))",
+      "theorem": "klt_little_group_weight_additivity"
+    },
+    {
+      "killed": true,
+      "new": "q2 \u2264 2 * M2 := by",
+      "old": "q2 < 2 * M2 := by",
+      "theorem": "heavy_cut_strip_open_iff"
+    },
+    {
+      "killed": true,
+      "new": "zLt zZero (zNeg gap) \u2227 zLt zZero gap",
+      "old": "zLt (zNeg gap) zZero \u2227 zLt zZero gap",
+      "theorem": "heavy_cut_nu_gap_strictly_pos"
+    },
+    {
+      "killed": true,
+      "new": "sHalf < q2 \u2227 q2 < 2 * M2",
+      "old": "q2 < sHalf \u2227 q2 < 2 * M2",
+      "theorem": "physical_strip_cap_respects_both_bounds"
+    },
+    {
+      "killed": true,
+      "new": "+ nu * nu := by",
+      "old": "+ 2 * (nu * nu) := by",
+      "theorem": "twice_subtracted_dispersion_kernel_identity"
+    },
+    {
+      "killed": true,
+      "new": "0 > d * (d * d - zSqNat nu)",
+      "old": "0 < d * (d * d - zSqNat nu)",
+      "theorem": "dispersion_kernel_pos_and_even_on_strip"
+    },
+    {
+      "killed": true,
+      "new": "b2 * (nu2 * nu2) \u2264 b1 * (nu1 * nu1)",
+      "old": "b1 * (nu1 * nu1) \u2264 b2 * (nu2 * nu2)",
+      "theorem": "dispersion_c2_subtraction_bound_monotone"
+    },
+    {
+      "killed": true,
+      "new": "(R.mul (R.mul s a) (R.star s)) := by",
+      "old": "(R.mul (R.mul (R.star s) a) s) := by",
+      "theorem": "ews_one_sided_ws_exact_shift"
+    },
+    {
+      "killed": true,
+      "new": "(R.add (R.mul (R.mul (R.star s) a) s) a) := by",
+      "old": "(rsub R (R.mul (R.mul (R.star s) a) s) a) := by",
+      "theorem": "ews_two_sided_conjugation_exact_shift"
+    },
+    {
+      "killed": true,
+      "new": "= R.mul (R.star s.a11) s.a11 := by",
+      "old": "= R.mul (R.star s.a21) s.a21 := by",
+      "theorem": "ews_projected_elastic_block_shift_is_flux"
+    },
+    {
+      "killed": true,
+      "new": "= R.one := by",
+      "old": "= R.zero := by",
+      "theorem": "ews_two_sided_delta_sq_offdiag_zero"
+    },
+    {
+      "killed": true,
+      "new": "= R.zero := by",
+      "old": "= d11 := by",
+      "theorem": "ews_two_sided_delta_sq_diag_equals_flux"
+    },
+    {
+      "killed": true,
+      "new": ".a11 = s.a22 \u2227",
+      "old": ".a11 = s.a11 \u2227",
+      "theorem": "block_elastic_and_flux_gauge_invariance"
+    },
+    {
+      "killed": true,
+      "new": "q0 + phiPrime * flux \u2264 q0",
+      "old": "q0 \u2264 q0 + phiPrime * flux",
+      "theorem": "causal_ews_positivity_preserved_under_psd_shift"
+    },
+    {
+      "killed": true,
+      "new": "+ (2 * b2) =",
+      "old": "+ (4 * b2) =",
+      "theorem": "cayley_elastic_unitarity_and_contraction"
+    },
+    {
+      "killed": true,
+      "new": "+ h2 > (1 + b2)",
+      "old": "+ h2 < (1 + b2)",
+      "theorem": "cayley_strict_inelastic_contraction"
+    },
+    {
+      "killed": true,
+      "new": "zLt zZero (zMul (zOfNat s3) (zNeg (zOfNat s4)))",
+      "old": "zLt (zMul (zOfNat s3) (zNeg (zOfNat s4))) zZero",
+      "theorem": "four_regulator_r3_r4_opposite_slope_separation"
+    }
+  ],
+  "mutations_killed": 26,
+  "private_helpers": 14,
+  "public_theorems": 26,
+  "sorry": 0,
+  "source_sha256": "239a414fa15851027fbd558e11e39f2a119572dfe6caa8e9f347fbe1ac1612e4",
+  "substantive_parametric": 26,
+  "warnings": 0
+}
