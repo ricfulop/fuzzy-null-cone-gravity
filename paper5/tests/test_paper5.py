@@ -18,6 +18,10 @@ def test_scattering_and_regulator_reconciliation():
     reproduce.check_physics()
 
 
+def test_sequestered_de_and_holst_frg_reconciliation():
+    reproduce.check_sequestered_and_holst()
+
+
 def test_roman_snapshot_and_manuscript_offline(monkeypatch):
     def unexpected_network(*args, **kwargs):
         pytest.fail("The offline check tried to create an HTTP client")

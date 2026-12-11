@@ -11,7 +11,7 @@ Run from this directory in a Git checkout using Python 3, pytest, Poppler and Te
     PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider
     python3 -B reproduce.py --check
 
-The check reads the pinned evidence at commit 8ae4e25ce59094b0a9005e48bd44e8be02d71f3c and rebuilds the manuscript in a temporary directory with pdfLaTeX and BibTeX. On the publication toolchain, the rebuilt PDF matches byte for byte. The two driver metrics use maximum matrix entries. The 60-digit comparison divides each operator's maximum entrywise error by its maximum reference entry.
+The check reads the pinned evidence at commit 2e6ebd772c36f6f740da8f6e2afa4dcfa628f4d3 and rebuilds the manuscript in a temporary directory with pdfLaTeX and BibTeX. On the publication toolchain, the rebuilt PDF matches byte for byte. The two driver metrics use maximum matrix entries. The 60-digit comparison divides each operator's maximum entrywise error by its maximum reference entry.
 
 Regenerate the six PDF, SVG and 300-dpi PNG triplets with Python, NumPy, Pillow and Matplotlib. The publication build used Python 3.13, Matplotlib 3.10.6 and Arial regular and bold. Set PAPER5_ARIAL_REGULAR and PAPER5_ARIAL_BOLD to the font files if Arial is outside the font index.
 

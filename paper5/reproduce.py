@@ -15,7 +15,7 @@ import tempfile
 import roman_s3_commissioning_audit as roman
 
 HERE = Path(__file__).resolve().parent
-BASE = "8ae4e25ce59094b0a9005e48bd44e8be02d71f3c"
+BASE = "2e6ebd772c36f6f740da8f6e2afa4dcfa628f4d3"
 EXCLUDED = {
     "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
     "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
@@ -73,11 +73,15 @@ def pinned(relative):
     return run("git", "show", f"{BASE}:{relative}")
 
 
-def ledger(name):
-    path = LEDGER / f"{name}.json"
+def pinned_json(relative):
+    path = Path(relative)
     blob = pinned(path)
-    require((HERE.parent / path).read_bytes() == blob, f"Working ledger differs from pinned {name}")
+    require((HERE.parent / path).read_bytes() == blob, f"Working file differs from pinned {path}")
     return json.loads(blob, parse_float=Decimal)
+
+
+def ledger(name):
+    return pinned_json(LEDGER / f"{name}.json")
 
 
 def manuscript():
@@ -117,14 +121,68 @@ def check_formal():
             and sum(row["declaration_count"] for row in records) == summary["total_declarations"] == 320
             and all(row["sorry_count"] == row["axiom_count"] == 0 for row in records),
             "Formal index audit differs")
+    p4_cuts = pinned_json("exploratory/wave56_audit_x_b3_1loop_crossed_inelastic/results/probe4.json")
+    for block, expected in ((p4_cuts["target_lean"], 26), (p4_cuts["audit_lean"], 25)):
+        require("4.36.0" in block["lean_version"]
+                and block["public_theorems"] == block["mutations_killed"] == expected
+                and block["axioms"] == block["sorry"] == block["imports"] == block["warnings"] == 0,
+                "Crossed-cut formal certificate differs")
+    p4_edge = pinned_json("exploratory/wave56_audit_x_b2_edge_mode_lorentz/results/lean.json")
+    require("4.36.0" in p4_edge["version"], "Edge-mode Lean version differs")
+    for block, expected in ((p4_edge["target"], 30), (p4_edge["audit"], 26)):
+        require(block["theorems"] == block["killed"] == expected
+                and block["axioms"] == []
+                and block["sorry"] == block["imports"] == block["warnings"] == 0,
+                "Edge-mode formal certificate differs")
+    p4_seq = pinned_json("exploratory/wave57_audit_x_b1_sequestered_diamond_cc/results/probe4_lean_pins.json")
+    for block, expected in ((p4_seq["target_lean_replay"], 26), (p4_seq["audit_lean_module"], 24)):
+        require(block["version"] == "4.36.0"
+                and block["theorems"] == block["killed"] == expected
+                and block["axioms"] == block["sorries"] == block["imports"] == block["warnings"] == 0,
+                "Sequestered dark-energy formal certificate differs")
+    seq_pins = p4_seq["live_gigalean_pins"]
+    require(seq_pins["verified"] == seq_pins["gets"] == 5 and seq_pins["vbm_writes"] == 0,
+            "Sequestered dark-energy index audit differs")
+    p4_holst = pinned_json("exploratory/wave57_b5_master_holst_action_frg/results/lean_audit.json")
+    require(p4_holst["version"] == "4.36.0"
+            and p4_holst["theorems"] == p4_holst["mutations_killed"] == 28
+            and p4_holst["axioms"] == p4_holst["sorry"] == p4_holst["external_imports"]
+            == p4_holst["warnings"] == 0,
+            "Palatini-Holst formal certificate differs")
+    p4_holst_audit = pinned_json("exploratory/wave57_audit_x_b5_master_holst_action_frg/results/formal.json")
+    require(p4_holst_audit["version"] == "4.36.0"
+            and p4_holst_audit["theorems"] == p4_holst_audit["killed"] == 23
+            and p4_holst_audit["axioms"] == p4_holst_audit["sorry"] == p4_holst_audit["imports"]
+            == p4_holst_audit["warnings"] == 0,
+            "Flow-sign audit formal certificate differs")
+    holst_pins = pinned_json("exploratory/wave57_b5_master_holst_action_frg/results/gigalean_pins.json")
+    require(holst_pins["total_pins"] == 4 and holst_pins["total_declarations"] == 110
+            and holst_pins["total_sorry"] == holst_pins["total_axioms"]
+            == holst_pins["vbm_writes_performed"] == 0,
+            "Palatini-Holst index audit differs")
+    frontier_new = (
+        p4_cuts["target_lean"]["public_theorems"] + p4_cuts["audit_lean"]["public_theorems"]
+        + p4_edge["target"]["theorems"] + p4_edge["audit"]["theorems"]
+        + p4_seq["target_lean_replay"]["theorems"] + p4_seq["audit_lean_module"]["theorems"]
+        + p4_holst["theorems"] + p4_holst_audit["theorems"]
+    )
+    require(frontier_new == 208 and census["total"] + frontier_new == 9569,
+            "Merged frontier declaration census differs")
+    text = manuscript()
     phrases = (
+        BASE,
+        "9,569 declarations",
         "9,361 merged Pure-Init Lean 4.36.0 declarations",
-        "9,379 by including 18", "zero unfinished proofs", "zero extra axioms",
+        "9,379 by including 18",
+        "208 new zero-axiom public theorems",
+        "208 of 208 live semantic mutations",
+        "zero unfinished proofs", "zero extra axioms",
         "36 of 36 live semantic mutations", "137 of 137 fail-closed outcomes",
         "all three permitted numeric spellings", "both clean controls",
         "12 of 12 pins covering 320 declarations with zero index writes",
+        "5 and 4 pinned records with zero index writes",
     )
-    require(all(phrase in manuscript() for phrase in phrases), "Formal prose differs from the ledger")
+    require(all(phrase in text for phrase in phrases), "Formal prose differs from the ledger")
 
 
 def tex_decimal(number):
@@ -164,6 +222,96 @@ def check_physics():
     require(all(row in text for row in rows), "Regulator definitions differ in the manuscript")
     for path in COMPANIONS:
         require(r"\suite{" + path + "}" in text, f"Missing companion path {path}")
+
+
+def check_sequestered_and_holst():
+    text = manuscript()
+    seq_s1 = pinned_json("exploratory/wave57_b1_sequestered_diamond_cc/results/s1.json")
+    audit_p2 = pinned_json("exploratory/wave57_audit_x_b1_sequestered_diamond_cc/results/probe2_s1_s2.json")
+    audit_p3 = pinned_json("exploratory/wave57_audit_x_b1_sequestered_diamond_cc/results/probe3_s3_cosmology.json")
+    shifts = seq_s1["shifts"]
+    require(shifts["sweep_decades"] == audit_p2["s1"]["shifts"]["decades"] == 120
+            and shifts["global_max_residual"] == shifts["flux_max_residual"] == 0
+            and audit_p2["s1"]["shifts"]["global_max_residual"]
+            == audit_p2["s1"]["shifts"]["flux_max_residual"] == 0,
+            "Causal-diamond shift subtraction differs")
+    bench = audit_p2["s1"]["benchmark_a0_to_a1"]
+    require(f"{bench['ew_pre_ratio']:.3e}" == "-1.459e+56"
+            and f"{bench['qcd_pre_ratio']:.3e}" == "-6.375e+43",
+            "Phase-transition backreaction ratios differ")
+    orb = audit_p2["asymmetric_orbifold_stress_test"]
+    chiral = {row["name"]: row for row in orb["chiral_models"]}
+    require(chiral["Z3_chiral_A_generic_T5"]["a0"] == -654
+            and chiral["Z3_chiral_A_generic_T5"]["a0_mod_8"] == 2
+            and chiral["Z3_chiral_A_generic_T5"]["analytic_twisted_tachyon_free"] is True
+            and chiral["Z3_chiral_A_5enh_T5"]["a0"] == -634
+            and chiral["Z3_chiral_A_5enh_T5"]["a0_mod_8"] == 6
+            and chiral["Z3_chiral_A_5enh_T5"]["analytic_twisted_tachyon_free"] is True
+            and orb["any_model_hits_minus_129"] is False,
+            "Chiral orbifold spectrum differs")
+    sweep = orb["real_fermion_boson_z2_sweep"]
+    require(sweep["total_level_matched_configs"] == 1512
+            and sweep["a0_mod_2_values"] == [0],
+            "Real Z2 twist parity sweep differs")
+    desy5 = audit_p3["stress_3a_uncapped_and_cosine"]["DESY5"]
+    coupled = audit_p3["stress_3b_coupled_theta_rd"]["camb_calibrated_zdrag"]["DESY5"]
+    require(f"{desy5['cpl_chi2'] - desy5['lcdm_chi2']:.3f}" == "-14.138"
+            and f"{desy5['cosine_positive_Vbase_opt']['delta_chi2']:.3f}" == "-11.045"
+            and f"{desy5['cosine_positive_Vbase_opt']['gap_to_cpl']:.3f}" == "3.093"
+            and f"{desy5['cosine_ads_offset_Vbase_opt']['delta_chi2']:.3f}" == "-11.392"
+            and f"{desy5['cosine_ads_offset_Vbase_opt']['gap_to_cpl']:.3f}" == "2.746"
+            and f"{coupled['thawing']['delta_chi2']:.3f}" == "-9.501"
+            and f"{coupled['cpl']['delta_chi2']:.3f}" == "-15.421",
+            "Dark-energy likelihood benchmarks differ")
+    holst_phys = pinned_json("exploratory/wave57_audit_x_b5_master_holst_action_frg/results/physics.json")
+    holst_frg = pinned_json("exploratory/wave57_audit_x_b5_master_holst_action_frg/results/frg.json")
+    holst_tamper = pinned_json("exploratory/wave57_audit_x_b5_master_holst_action_frg/results/tamper.json")
+    holst_exec = pinned_json("exploratory/wave57_audit_x_b5_master_holst_action_frg/results/execution.json")
+    require(all(holst_phys["m1"]["checks"].values()), "Palatini-Holst symbolic checks differ")
+    su2 = holst_phys["m3"]["collider"]["SU2"]
+    require(f"{su2['elp_4pi_cross_TeV']:.5e}" == "5.33363e+16"
+            and f"{su2['elp_2pi_cross_TeV']:.5e}" == "3.77145e+16"
+            and su2["elp_4pi_cross_TeV"] / Decimal(40) > Decimal("1e15"),
+            "Axial-torsion contact scale differs")
+    ring = holst_phys["m3"]["ringdown"]
+    require(all(f"{ring[ev]['f_c_ext_Hz']:.5e}" == "5.87150e+41"
+                for ev in ("GW150914", "GW190521", "GW250114"))
+            and f"{ring['GW190521']['f_c_nonext_Hz']:.3f}" == "16.941"
+            and f"{ring['GW250114']['f_c_nonext_Hz']:.3f}" == "37.817"
+            and f"{ring['GW150914']['f_c_nonext_Hz']:.3f}" == "38.258",
+            "Ringdown corner frequency controls differ")
+    require(holst_frg["xi_sum"] == Decimal("38.3")
+            and abs(holst_frg["B_mat_plateau"] - Decimal("280.8")) < Decimal("1e-9")
+            and abs(holst_frg["ladder_Btot"]["2.43536e+19"]["plateau"] - Decimal("234.8")) < Decimal("1e-9")
+            and all(holst_frg["roots"][f"{cutoff}/{closure}/plateau"] == []
+                    for cutoff in ("litim", "exponential")
+                    for closure in ("one_loop", "matched", "type_I"))
+            and holst_tamper["counterfactuals"]["physical_sign"]["verdict"] == "MASTER_HOLST_OBSTRUCTED"
+            and holst_exec["verdict"] == "REFUTED",
+            "Palatini-Holst flow-sign obstruction differs")
+    phrases = (
+        "$120$ decades",
+        r"$-1.459\times10^{56}$",
+        r"$-6.375\times10^{43}$",
+        r"$a_0=-654\equiv 2\pmod 8$",
+        r"$a_0=-634\equiv 6\pmod 8$",
+        r"$1{,}512$ nontrivial level-matched real $\mathbb Z_2$ twists",
+        r"$\Delta\chi^2=-14.138$",
+        r"$\Delta\chi^2=-11.392$",
+        r"$+2.746$",
+        r"$\Delta\chi^2=-9.501$",
+        r"$\Delta\chi^2=-15.421$",
+        "non-minimal curvature-coupled dark energy",
+        r"$5.33363\times10^{16}\,\mathrm{TeV}$",
+        r"$5.87150\times10^{41}\,\mathrm{Hz}$",
+        r"$16.941$ to $38.258\,\mathrm{Hz}$",
+        r"$4\xi_H+\xi_S=38.3$",
+        r"$B_{\rm mat}=+280.8$",
+        r"$B_{\rm tot}=+234.8$",
+        "Reggeized scattering and finite $SU(2)_k$ corner dynamics",
+    )
+    require(all(phrase in text for phrase in phrases),
+            "Sequestered dark-energy or Palatini-Holst prose differs from pinned receipts")
 
 
 def check_roman():
@@ -265,6 +413,7 @@ def check():
     check_custody()
     check_formal()
     check_physics()
+    check_sequestered_and_holst()
     check_roman()
     check_hygiene()
     formats = {".pdf", ".svg", ".png"}
