@@ -1,0 +1,294 @@
+{
+  "base": "42f5bde5fddc7a2c325381e58d131728b76ce496",
+  "counterfactuals": [
+    {
+      "disabled": "",
+      "name": "F0",
+      "verdict": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST"
+    },
+    {
+      "disabled": "1",
+      "name": "F1",
+      "verdict": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST"
+    },
+    {
+      "disabled": "2",
+      "name": "F2",
+      "verdict": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST"
+    },
+    {
+      "disabled": "3",
+      "name": "F3",
+      "verdict": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST"
+    },
+    {
+      "disabled": "123",
+      "name": "F123",
+      "verdict": "OBSTRUCTED_NONFACTORIZED_NO_GO"
+    }
+  ],
+  "fixtures": [
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "true_count",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "false_count",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "true_norm",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "false_norm",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "nan_norm",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "positive_inf_norm",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "negative_inf_norm",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "leading_space_norm",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "trailing_space_norm",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "negative_norm",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "negative_count",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "float_count",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "string_count",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "nested_extra",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "extra_count",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "uppercase_digest",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "bad_digest",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "out_of_range_stress",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "out_of_range_e3a_boundary",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "altered_flux_split",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "classifier",
+      "name": "valid_number_string_changes_metric",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": true,
+      "layer": "classifier",
+      "name": "selected_metric_forged_same_verdict",
+      "result": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST"
+    },
+    {
+      "accepted": true,
+      "layer": "classifier",
+      "name": "forged_full_escape_operator",
+      "result": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST"
+    },
+    {
+      "accepted": false,
+      "layer": "parser+classifier",
+      "name": "duplicate_root",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "parser+classifier",
+      "name": "duplicate_nested",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "parser+classifier",
+      "name": "nonfinite_literal",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "layer": "parser+classifier",
+      "name": "overflow_literal",
+      "result": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "accepted": false,
+      "assembly_rc": 1,
+      "checker_rc": 0,
+      "classifier": "INVALID_FAIL_CLOSED",
+      "layer": "isolated layers of reproduce.py",
+      "name": "e1_unpicked_unhashed"
+    },
+    {
+      "accepted": true,
+      "assembly_rc": 0,
+      "checker_rc": 0,
+      "classifier": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST",
+      "layer": "isolated layers of reproduce.py",
+      "name": "e1_unpicked_rehashed"
+    },
+    {
+      "accepted": true,
+      "assembly_rc": 0,
+      "checker_rc": 0,
+      "classifier": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST",
+      "layer": "isolated layers of reproduce.py",
+      "name": "e2_unpicked_rehashed"
+    },
+    {
+      "accepted": true,
+      "assembly_rc": 0,
+      "checker_rc": 0,
+      "classifier": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST",
+      "layer": "isolated layers of reproduce.py",
+      "name": "e3_unpicked_rehashed"
+    },
+    {
+      "accepted": true,
+      "assembly_rc": 0,
+      "checker_rc": 0,
+      "classifier": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST",
+      "layer": "isolated layers of reproduce.py",
+      "name": "lean_extra_rehashed"
+    },
+    {
+      "accepted": false,
+      "assembly_rc": 0,
+      "checker_rc": 1,
+      "classifier": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST",
+      "layer": "isolated layers of reproduce.py",
+      "name": "pin_role_rehashed"
+    },
+    {
+      "accepted": false,
+      "assembly_rc": 0,
+      "checker_rc": 1,
+      "classifier": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST",
+      "layer": "isolated layers of reproduce.py",
+      "name": "figure_extra_rehashed"
+    },
+    {
+      "accepted": false,
+      "assembly_rc": 1,
+      "checker_rc": 1,
+      "classifier": "PARTIAL_ESCAPE_WITH_BOUNDARY_COST",
+      "layer": "isolated layers of reproduce.py",
+      "name": "verdict_false_claim"
+    },
+    {
+      "accepted": true,
+      "assembly_rc": 0,
+      "layer": "isolated assembly",
+      "name": "forged_evidence_rehashed"
+    },
+    {
+      "accepted": true,
+      "assembly_rc": 0,
+      "layer": "isolated assembly",
+      "name": "forged_verdict_extra"
+    },
+    {
+      "accepted": true,
+      "layer": "full reproduce.py",
+      "name": "composite_rehashed_full_portable_replay",
+      "returncode": 0
+    },
+    {
+      "accepted": false,
+      "layer": "full reproduce.py",
+      "name": "frozen_threshold_out_of_range",
+      "returncode": 1
+    }
+  ],
+  "fresh_clone_check": true,
+  "fresh_clone_tests": 9,
+  "output": [
+    "Pillar E1 --check PASSED.",
+    "Pillar E2 --check PASSED.",
+    "Pillar E3 --check PASSED.",
+    "Lean 4.36.0 --check PASSED: 30/30 theorems, 30/30 live semantic mutations killed, axioms=[].",
+    "GigaLean pins --check PASSED offline: 4 pins, 111 decls, sorry=0, axioms=0, vbm_writes=0.",
+    "Figures --check PASSED: 3 vector PDFs + 300-dpi PNGs + SVGs, raster_images=0.",
+    "Evidence & verdict --check PASSED: verdict=PARTIAL_ESCAPE_WITH_BOUNDARY_COST",
+    "Wave 56 Track 1 portable verification PASSED: verdict=PARTIAL_ESCAPE_WITH_BOUNDARY_COST, Lean=30/30 killed (axioms=[]), GigaLean=4 pins (111 decls, 0 VBM writes), figures=3 (0 rasters), mirror=32+32 files verified."
+  ]
+}

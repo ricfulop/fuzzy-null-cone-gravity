@@ -1,0 +1,24 @@
+{
+  "schema": "v5-v4-independent-audit",
+  "target": "42f5bde5fddc7a2c325381e58d131728b76ce496",
+  "forbidden": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "minimum_fixtures": 20,
+  "target_tests": 9,
+  "target_theorems": 30,
+  "minimum_new_theorems": 20,
+  "pin_count": 4,
+  "pin_declarations": 111,
+  "figures": 2,
+  "clock_limit": 0.000001,
+  "boundary_ratio": 10,
+  "sources": [
+    "results/physics.json", "results/hostile.json", "results/lean.json",
+    "results/pins.json", "results/figures.json"
+  ],
+  "precedence": ["INVALID_FAIL_CLOSED", "REFUTED", "AMENDED", "VERIFIED"]
+}
