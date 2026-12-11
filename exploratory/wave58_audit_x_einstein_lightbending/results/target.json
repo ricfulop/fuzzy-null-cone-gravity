@@ -1,0 +1,357 @@
+{
+  "cleaned": true,
+  "clone_replays": 1,
+  "files_per_copy": 30,
+  "mirror": true,
+  "pytest": 47,
+  "squash_freeze_reachable": false,
+  "tamper": [
+    {
+      "accepted": false,
+      "case": "missing_l1",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "list_l1",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "unexpected_nested_key",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "unexpected_top_key",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "bool_schema",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "bool_count",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "float_count",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "negative_ward",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "negative_norm",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "negative_ir_uv",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "nan_ward",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "inf_delay",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "string_ward",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "null_wards",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "ward_flag_conflict",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "strip_flag_conflict",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "ews_flag_conflict",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_regulator",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "bad_budget",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "zero_2pm_angle",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": true,
+      "case": "inflated_2pm_angle",
+      "outcome": "EINSTEIN_1LOOP_PARTIALLY_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": true,
+      "case": "zero_c2_sensitivity",
+      "outcome": "EINSTEIN_1LOOP_PARTIALLY_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": true,
+      "case": "inflated_ews_count",
+      "outcome": "EINSTEIN_1LOOP_PARTIALLY_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": true,
+      "case": "less_than_93_ews",
+      "outcome": "EINSTEIN_1LOOP_PARTIALLY_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "inflated_lean_counts",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": true,
+      "case": "vacuous_pin_decl_count",
+      "outcome": "EINSTEIN_1LOOP_PARTIALLY_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "duplicate_json_key",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": true,
+      "case": "underflow_ward",
+      "outcome": "EINSTEIN_1LOOP_PARTIALLY_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "missing_source_digest",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": false,
+      "case": "swapped_source_digest",
+      "outcome": "INVALID_FAIL_CLOSED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": true,
+      "case": "asserted_open_items_closed",
+      "outcome": "EINSTEIN_1LOOP_CAUSAL_UV_VERIFIED",
+      "stage": "target verdict"
+    },
+    {
+      "accepted": true,
+      "case": "empty_pin_array",
+      "outcome": "pass",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": true,
+      "case": "dropped_pin_record",
+      "outcome": "pass",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": false,
+      "case": "missing_pin_digest",
+      "outcome": "KeyError",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": false,
+      "case": "bad_pin_digest_type",
+      "outcome": "TypeError",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": true,
+      "case": "swapped_pin_digest",
+      "outcome": "pass",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": true,
+      "case": "wrong_pin_commit",
+      "outcome": "pass",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": true,
+      "case": "wrong_pin_repo",
+      "outcome": "pass",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": true,
+      "case": "missing_response_digest",
+      "outcome": "pass",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": true,
+      "case": "bool_sorry_count",
+      "outcome": "pass",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": false,
+      "case": "false_verified_pin",
+      "outcome": "ValueError",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": false,
+      "case": "nonzero_pin_writes",
+      "outcome": "ValueError",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": false,
+      "case": "pin_count_mismatch",
+      "outcome": "ValueError",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": true,
+      "case": "pin_row_extra_field",
+      "outcome": "pass",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": true,
+      "case": "wrong_pin_row_count",
+      "outcome": "pass",
+      "stage": "target offline pin validation"
+    },
+    {
+      "accepted": false,
+      "case": "altered_deficit_control",
+      "outcome": "ValueError",
+      "stage": "target pillar replay"
+    },
+    {
+      "accepted": true,
+      "case": "altered_hg_deficit",
+      "outcome": "pass",
+      "stage": "target pillar replay"
+    },
+    {
+      "accepted": true,
+      "case": "empty_forward_rows",
+      "outcome": "pass",
+      "stage": "target pillar replay"
+    },
+    {
+      "accepted": true,
+      "case": "removed_klt_covariant_residual",
+      "outcome": "pass",
+      "stage": "target pillar replay"
+    },
+    {
+      "accepted": true,
+      "case": "empty_ews_grid",
+      "outcome": "pass",
+      "stage": "target pillar replay"
+    },
+    {
+      "accepted": true,
+      "case": "empty_regge_scan",
+      "outcome": "pass",
+      "stage": "target pillar replay"
+    },
+    {
+      "accepted": true,
+      "case": "negative_shapiro_intermediate",
+      "outcome": "pass",
+      "stage": "target pillar replay"
+    },
+    {
+      "accepted": false,
+      "case": "ews_summary_control",
+      "outcome": "ValueError",
+      "stage": "target pillar replay"
+    },
+    {
+      "accepted": false,
+      "case": "lean_axiom_placeholder",
+      "outcome": "ValueError",
+      "stage": "target Lean semantic mutation checker"
+    },
+    {
+      "accepted": true,
+      "case": "lean_conclusion_assumed",
+      "outcome": "26 kills",
+      "stage": "target Lean semantic mutation checker"
+    },
+    {
+      "accepted": false,
+      "case": "uncommitted_mirror_drift",
+      "outcome": "blocked at custody",
+      "stage": "full target replay"
+    },
+    {
+      "accepted": true,
+      "case": "self_consistent_archive_drift",
+      "outcome": "pass with refreshed hashes",
+      "stage": "full target replay"
+    }
+  ],
+  "target_lean": {
+    "axioms": 0,
+    "mutations": 26,
+    "theorems": 26
+  }
+}

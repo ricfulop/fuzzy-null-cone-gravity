@@ -1,0 +1,293 @@
+{
+  "baseline": "dcb589b52578da2f167aea38dc118fdf794c2d74",
+  "budget": {
+    "cloud_gpu": 0,
+    "paid_api": 0,
+    "paid_usd": 0,
+    "spark": 0,
+    "vbm_writes": 0
+  },
+  "counts": {
+    "ews_cases": 108,
+    "files": 30,
+    "lean": 26,
+    "new_lean": 24,
+    "new_mutations": 24,
+    "tamper_cases": 57,
+    "target_declarations": 295,
+    "target_mutations": 26,
+    "target_pins": 5,
+    "tests": 47
+  },
+  "evidence_sha256": "08c9f8ed113698dcf1e5df906c8d67e3fba5e4d63ef91e38c466071355e44e47",
+  "flags": {
+    "massless_feeds_dispersion": false,
+    "regulators_distinct": true,
+    "scope_flags_accurate": true,
+    "target_mirror": true,
+    "target_proof_semantic_gap": true,
+    "target_replay": true
+  },
+  "metrics": {
+    "born_channels": 12,
+    "c2_sensitivity": 8.916108355461343,
+    "cross_error": 5.959828275294466e-16,
+    "ews_composition_error": 1.0343370628865313e-13,
+    "ews_max_elastic_norm": 0.9997120138237345,
+    "ews_target_projected_min": 0.0002096011940973015,
+    "ews_target_two_sided_min": -11.531844206813801,
+    "ews_unitarity_error": 2.067694791519231e-15,
+    "forward_error": 3.481510635339191e-10,
+    "hg_deficit": -238667.08141862045,
+    "hh_deficit": -238671.85392503583,
+    "klt_error": 2.623817752955481e-14,
+    "ref_error": 6.864340771781083e-14,
+    "shapiro_us": 262.7361760826908,
+    "slope_max": 1.9390783421927424,
+    "soft_error": 3.4149158404681257e-14,
+    "solar_arcsec": 1.7511903255599843,
+    "solar_species_uv": 3.550633974469877e-83,
+    "solar_uv": 7.432537989356817e-81,
+    "symmetry": 0.0,
+    "two_pm_coefficient": 11.780972450961725,
+    "two_pm_microarcsec": 10.947191699464957,
+    "ward_error": 2.692542225008149e-14
+  },
+  "schema_version": 1,
+  "stress": {
+    "bare_projected": -0.31000000000000005,
+    "one_sided": -25.68796723038772,
+    "positive_generator_shift": 0.0049173405690364335,
+    "two_sided": -113.86696915304154
+  },
+  "tamper": [
+    {
+      "accepted": false,
+      "case": "missing_l1"
+    },
+    {
+      "accepted": false,
+      "case": "list_l1"
+    },
+    {
+      "accepted": false,
+      "case": "unexpected_nested_key"
+    },
+    {
+      "accepted": false,
+      "case": "unexpected_top_key"
+    },
+    {
+      "accepted": false,
+      "case": "bool_schema"
+    },
+    {
+      "accepted": false,
+      "case": "bool_count"
+    },
+    {
+      "accepted": false,
+      "case": "float_count"
+    },
+    {
+      "accepted": false,
+      "case": "negative_ward"
+    },
+    {
+      "accepted": false,
+      "case": "negative_norm"
+    },
+    {
+      "accepted": false,
+      "case": "negative_ir_uv"
+    },
+    {
+      "accepted": false,
+      "case": "nan_ward"
+    },
+    {
+      "accepted": false,
+      "case": "inf_delay"
+    },
+    {
+      "accepted": false,
+      "case": "string_ward"
+    },
+    {
+      "accepted": false,
+      "case": "null_wards"
+    },
+    {
+      "accepted": false,
+      "case": "ward_flag_conflict"
+    },
+    {
+      "accepted": false,
+      "case": "strip_flag_conflict"
+    },
+    {
+      "accepted": false,
+      "case": "ews_flag_conflict"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_regulator"
+    },
+    {
+      "accepted": false,
+      "case": "bad_budget"
+    },
+    {
+      "accepted": false,
+      "case": "zero_2pm_angle"
+    },
+    {
+      "accepted": true,
+      "case": "inflated_2pm_angle"
+    },
+    {
+      "accepted": true,
+      "case": "zero_c2_sensitivity"
+    },
+    {
+      "accepted": true,
+      "case": "inflated_ews_count"
+    },
+    {
+      "accepted": true,
+      "case": "less_than_93_ews"
+    },
+    {
+      "accepted": false,
+      "case": "inflated_lean_counts"
+    },
+    {
+      "accepted": true,
+      "case": "vacuous_pin_decl_count"
+    },
+    {
+      "accepted": false,
+      "case": "duplicate_json_key"
+    },
+    {
+      "accepted": true,
+      "case": "underflow_ward"
+    },
+    {
+      "accepted": false,
+      "case": "missing_source_digest"
+    },
+    {
+      "accepted": false,
+      "case": "swapped_source_digest"
+    },
+    {
+      "accepted": true,
+      "case": "asserted_open_items_closed"
+    },
+    {
+      "accepted": true,
+      "case": "empty_pin_array"
+    },
+    {
+      "accepted": true,
+      "case": "dropped_pin_record"
+    },
+    {
+      "accepted": false,
+      "case": "missing_pin_digest"
+    },
+    {
+      "accepted": false,
+      "case": "bad_pin_digest_type"
+    },
+    {
+      "accepted": true,
+      "case": "swapped_pin_digest"
+    },
+    {
+      "accepted": true,
+      "case": "wrong_pin_commit"
+    },
+    {
+      "accepted": true,
+      "case": "wrong_pin_repo"
+    },
+    {
+      "accepted": true,
+      "case": "missing_response_digest"
+    },
+    {
+      "accepted": true,
+      "case": "bool_sorry_count"
+    },
+    {
+      "accepted": false,
+      "case": "false_verified_pin"
+    },
+    {
+      "accepted": false,
+      "case": "nonzero_pin_writes"
+    },
+    {
+      "accepted": false,
+      "case": "pin_count_mismatch"
+    },
+    {
+      "accepted": true,
+      "case": "pin_row_extra_field"
+    },
+    {
+      "accepted": true,
+      "case": "wrong_pin_row_count"
+    },
+    {
+      "accepted": false,
+      "case": "altered_deficit_control"
+    },
+    {
+      "accepted": true,
+      "case": "altered_hg_deficit"
+    },
+    {
+      "accepted": true,
+      "case": "empty_forward_rows"
+    },
+    {
+      "accepted": true,
+      "case": "removed_klt_covariant_residual"
+    },
+    {
+      "accepted": true,
+      "case": "empty_ews_grid"
+    },
+    {
+      "accepted": true,
+      "case": "empty_regge_scan"
+    },
+    {
+      "accepted": true,
+      "case": "negative_shapiro_intermediate"
+    },
+    {
+      "accepted": false,
+      "case": "ews_summary_control"
+    },
+    {
+      "accepted": false,
+      "case": "lean_axiom_placeholder"
+    },
+    {
+      "accepted": true,
+      "case": "lean_conclusion_assumed"
+    },
+    {
+      "accepted": false,
+      "case": "uncommitted_mirror_drift"
+    },
+    {
+      "accepted": true,
+      "case": "self_consistent_archive_drift"
+    }
+  ]
+}
