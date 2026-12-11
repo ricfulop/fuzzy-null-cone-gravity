@@ -6,7 +6,6 @@ from math import comb, pi
 import os
 import re
 import sys
-import subprocess
 
 import numpy as np
 from PIL import Image
@@ -14,8 +13,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from reproduce import (
-    BASE, GEOMETRY, PAPER, PRODUCT, PRODUCT_AUDIT, ROOT, STEMS, TRACE,
-    archive, audit_figure, build, hygiene_counts, numbers_tex, page_count,
+    BASE, CLOCK, CLOCK_AUDIT, GEOMETRY, PAPER, PRODUCT, PRODUCT_AUDIT, REFRESH_BASE, ROOT, STEMS, TRACE,
+    archive, audit_figure, build, check_custody, hygiene_counts, numbers_tex, page_count,
     pdf_text, run, sharp_rows,
 )
 
@@ -115,6 +114,60 @@ def test_projection_witnesses_and_certificate_counts():
     assert source["axioms"] == [] and source["theorems"] == checked["upstream"]["theorems"] == 42
     assert checked["upstream"]["axioms"] == checked["audit"]["axioms"] == []
     assert checked["audit"]["theorems"] == 20
+
+
+def test_edge_modes_and_covariant_matter():
+    audit = archive(CLOCK_AUDIT, "physics", revision=REFRESH_BASE)
+    slab = audit["slab"]
+    assert slab["gauss"] == 0
+    assert slab["flux"] == [4 * 8**2, 8 * comb(8, 2)]
+    assert slab["dimension"] == sum(slab["flux"]) == 480
+    corner = audit["e1"]
+    assert all(row["normalized"] == 1 for row in corner["sectors"].values())
+    assert corner["mixed9"] == [0] * 9
+    defect_squared = F(*corner["boost_squared_rational"])
+    assert defect_squared == 4 * F(2, 3)
+    assert np.square(corner["boost3"]) == pytest.approx([float(defect_squared)] * 3)
+
+    matter = audit["e2"]
+    for case in matter["arbitrary"].values():
+        assert case["full"]["operator"] == matter["traceless_scalar"]["normalized"] == 1
+        fit = case["interior_all15"]
+        assert fit["interior"] < 5e-15
+        assert fit["edge"] == pytest.approx(2)
+        assert fit["edge"] >= fit["trace_bound"] == F(6, 4)
+    assert matter["nonhermitian_undeformed"] == 0
+    assert matter["nonhermitian_coboundary"] == {"rotboost": 0, "boostboost": 0}
+    assert matter["nonhermitian_vector"]["boostboost"] == 2
+
+
+def test_observer_state_norms_and_certificates():
+    primary = archive(CLOCK, "e3_observer_clock", revision=REFRESH_BASE)
+    headline = primary["e3b_clock_3d_covariant"]["best_goldilocks_A8388608"]
+    audit = archive(CLOCK_AUDIT, "physics", revision=REFRESH_BASE)["e3b"]
+    low = audit["sweeps"]["128/3"]["baseline"]
+    assert headline["K_cl"] == 128
+    assert low["quadrature"] == pytest.approx(headline["combined_all15_max_rel"], rel=2e-3)
+    assert low["joint"] == max(low["joint_by_relation"])
+    assert len(low["joint_by_relation"]) == 15
+    assert low["quadrature"] < low["joint"] < 1e-6
+    for state in ("excited_omega4", "entangled_matter"):
+        assert audit["stress"][state]["joint"] > 1e-6
+    full = audit["sweeps"]["160/4"]["spike"]
+    assert full["lanczos"] == pytest.approx(3.32e9, rel=2e-4)
+    assert full["eigen_residual"] / full["lanczos"] < 1e-10
+    shared = audit["stress"]["shared_headline"]
+    assert shared["bb_cross"] == pytest.approx(1.013e5, rel=4e-4)
+    assert len(shared["per_relation"]) == 15
+    assert shared["joint"] == max(shared["per_relation"][12:])
+    assert audit["fixed_axis_floor"] == 1
+
+    cert = archive(CLOCK_AUDIT, "lean", revision=REFRESH_BASE)
+    for name, count in (("target", 30), ("audit", 26)):
+        row = cert[name]
+        assert row["theorems"] == row["killed"] == count
+        assert row["axioms"] == []
+        assert row["warnings"] == row["sorry"] == 0
 
 
 def comm(x, y):
@@ -244,32 +297,7 @@ def test_clean_tex_rebuild(tmp_path):
 
 
 def test_pinned_ancestry_and_scope():
-    run("git", "merge-base", "--is-ancestor", BASE, "HEAD")
-    repo = ROOT.parent
-    prefix = ROOT.name + "/"
-    commits = run("git", "log", "--full-history", "--no-merges", "--format=%H",
-                  f"{BASE}..HEAD", "--", ROOT.name, cwd=repo).splitlines()
-    assert commits
-    for commit in commits:
-        paths = run("git", "diff-tree", "--no-commit-id", "--no-renames",
-                    "--name-only", "-r", commit, cwd=repo).splitlines()
-        assert paths and all(path.startswith(prefix) for path in paths)
-    assert not run("git", "status", "--porcelain", "--untracked-files=all",
-                   "--", ROOT.name, cwd=repo)
-
-    forbidden = (
-        "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
-        "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
-        "417c8bef2b3726c30a28f50eb7ae417347029945",
-        "1f63a926e7cb3d70c21635b74ee96f8847aefbf9",
-    )
-    for revision in forbidden:
-        present = subprocess.run(("git", "cat-file", "-e", f"{revision}^{{commit}}"),
-                                 cwd=ROOT, capture_output=True)
-        if present.returncode == 0:
-            lineage = subprocess.run(("git", "merge-base", "--is-ancestor", revision, "HEAD"),
-                                     cwd=ROOT, capture_output=True)
-            assert lineage.returncode == 1
+    check_custody()
 
 
 def test_no_build_intermediates():

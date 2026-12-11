@@ -14,11 +14,24 @@ from fractions import Fraction
 
 ROOT = Path(__file__).resolve().parent
 BASE = "555dc9ba6f3f0ca7b04ccd3ddd44d4a98d95397f"
+REFRESH_BASE = "2e6ebd772c36f6f740da8f6e2afa4dcfa628f4d3"
 GEOMETRY = "wave54_b2_sl2cq_decoupling_dynamical"
 TRACE = "wave55_audit_x_b2_sl2cq_decoupling"
 PRODUCT = "wave53_b5_regulator_dictionary"
 PRODUCT_AUDIT = "wave53_audit_x_b5_regulator_dictionary"
+CLOCK = "wave56_b2_edge_mode_lorentz"
+CLOCK_AUDIT = "wave56_audit_x_b2_edge_mode_lorentz"
 PAPER = "paper6_ncqg"
+REFRESH_FILES = {
+    "README.md", "numbers_ncqg.tex", f"{PAPER}.pdf", f"{PAPER}.tex",
+    "references_ncqg.bib", "reproduce.py", "tests/test_paper6.py",
+}
+FORBIDDEN = (
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9",
+)
 STEMS = (
     "fig1_lorentz_shell_split_and_conditioning",
     "fig2_partial_trace_obstruction_and_regulators",
@@ -33,10 +46,32 @@ def run(*args, cwd=ROOT, env=None):
     return result.stdout
 
 
-def archive(directory, filename):
+def archive(directory, filename, *, revision=BASE):
     """Read by Git object so edits or sibling sequences cannot substitute inputs."""
     path = f"exploratory/{directory}/results/{filename}.json"
-    return json.loads(run("git", "show", f"{BASE}:{path}"))
+    return json.loads(run("git", "--no-replace-objects", "show", f"{revision}:{path}"))
+
+
+def check_custody():
+    git = ("git", "--no-replace-objects")
+    history = set(run(*git, "rev-list", "HEAD").splitlines())
+    for revision in (BASE, REFRESH_BASE):
+        run(*git, "cat-file", "-e", f"{revision}^{{commit}}")
+        if revision not in history:
+            raise RuntimeError(f"Pinned commit missing from ancestry: {revision}")
+    for revision in FORBIDDEN:
+        # A single-branch clone need not contain the object at all.
+        present = subprocess.run((*git, "cat-file", "-e", f"{revision}^{{commit}}"),
+                                 cwd=ROOT, capture_output=True)
+        if present.returncode == 0 and revision in history:
+            raise RuntimeError(f"Forbidden ancestor: {revision}")
+
+    changes = run(*git, "diff", "--no-renames", "--name-only", "-z", REFRESH_BASE,
+                  "--", ROOT.name, cwd=ROOT.parent).split("\0")
+    outside = [path for path in changes if path and
+               Path(path).relative_to(ROOT.name).as_posix() not in REFRESH_FILES]
+    if outside:
+        raise RuntimeError(f"Changes outside the Paper VI refresh files: {outside}")
 
 
 def sharp_rows(data, depth):
@@ -69,6 +104,21 @@ def numbers_tex():
     lean = archive(TRACE, "probe5_lean")
     product_lean = archive(PRODUCT, "lean_audit")
     product_audit = archive(PRODUCT_AUDIT, "lean")
+    clock_test = archive(CLOCK, "e3_observer_clock", revision=REFRESH_BASE)
+    clock_audit = archive(CLOCK_AUDIT, "physics", revision=REFRESH_BASE)
+    clock_lean = archive(CLOCK_AUDIT, "lean", revision=REFRESH_BASE)
+    slab = clock_audit["slab"]
+    corner = clock_audit["e1"]
+    active_matter = clock_audit["e2"]["arbitrary"]["active"]
+    edge_fit_matter = active_matter["interior_all15"]
+    observer = clock_audit["e3b"]
+    headline = clock_test["e3b_clock_3d_covariant"]["best_goldilocks_A8388608"]
+    radial_size = headline["K_cl"]
+    angular_max = clock_test["e3b_clock_3d_covariant"]["l_max"]
+    state = observer["sweeps"][f"{radial_size}/{angular_max}"]["baseline"]
+    stress = observer["stress"]
+    full_radial, full_angular = max(tuple(map(int, grid.split("/")))
+                                    for grid in observer["sweeps"])
     values = {
         "AreaPowers": ",".join(str(int(math.log2(row["area"]))) for row in sweep),
         "DepthBase": sweep[-1]["depth"],
@@ -103,6 +153,28 @@ def numbers_tex():
         "LeanProduct": product_lean["theorems"],
         "LeanProductAudit": product_audit["audit"]["theorems"],
         "LeanVersion": product_lean["version"],
+        "SlabDimension": slab["dimension"],
+        "FluxEven": slab["flux"][0],
+        "FluxOdd": slab["flux"][1],
+        "BulkFloor": f'{corner["sectors"]["z2"]["normalized"]:.6f}',
+        "CornerDefect": f'{max(corner["boost3"]):.6f}',
+        "ActiveScalarFloor": f'{active_matter["full"]["operator"]:.6f}',
+        "ActiveEdgeDefect": f'{edge_fit_matter["edge"]:.4f}',
+        "ActiveEdgeBound": f'{edge_fit_matter["trace_bound"]:.4f}',
+        "ClockRadialSize": radial_size,
+        "ClockProxy": scientific(headline["combined_all15_max_rel"], 2),
+        "ClockJoint": scientific(state["joint"], 2),
+        "ClockExcited": scientific(stress["excited_omega4"]["joint"], 2),
+        "ClockEntangled": scientific(stress["entangled_matter"]["joint"], 2),
+        "ClockFullRadial": full_radial,
+        "ClockFullAngular": full_angular,
+        "ClockFullNorm": scientific(
+            observer["sweeps"][f"{full_radial}/{full_angular}"]["spike"]["lanczos"], 2
+        ),
+        "ClockShared": scientific(stress["shared_headline"]["bb_cross"], 3),
+        "ClockScalarFloor": f'{observer["fixed_axis_floor"]:.6f}',
+        "LeanClock": clock_lean["target"]["theorems"],
+        "LeanClockAudit": clock_lean["audit"]["theorems"],
     }
     return "".join(rf"\newcommand{{\{name}}}{{{value}}}" + "\n"
                    for name, value in values.items())
@@ -136,7 +208,9 @@ def hygiene_counts():
             r"\b(?:delv[e]|tapestr[y]|landscap[e]|under" r"score|paradig[m]|synerg[y]|pivota[l]|real[m]|"
             r"testamen[t]|groundbreakin[g]|transformativ[e]|holisti[c]|unprecedente[d]|"
             r"multifacete[d]|intricat[e]|beaco[n]|myria[d]|nuance[d]|foste[r]|leverag[e])s?\b", re.I),
-        "private": re.compile(r"/(?:Users|home)/|sp" r"ark-0808|100\.76\.107\.42|chat_[0-9a-f]{8}"),
+        "private": re.compile(
+            r"/(?:Users|home)/|sp" r"ark-0808|chat_[0-9a-f]{8}|"
+            r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])", re.I),
         "reserved": re.compile("o" + "r" + "x", re.I),
         "dash": re.compile(r"[\u2013\u2014]"),
     }
@@ -188,16 +262,16 @@ def build(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="run the offline verification suite")
-    parser.add_argument("--build", action="store_true", help="regenerate figures, numbers, and PDF")
+    parser.add_argument("--build", action="store_true", help="regenerate numbers and PDF")
     args = parser.parse_args()
     if args.check == args.build:
         parser.error("choose exactly one of --check or --build")
+    check_custody()
     if args.check:
         print(run(sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider",
                   env=os.environ | {"PYTHONDONTWRITEBYTECODE": "1"}), end="")
     else:
         (ROOT / "numbers_ncqg.tex").write_text(numbers_tex())
-        run(sys.executable, "-B", "figures/make_paper6_figures.py")
         with tempfile.TemporaryDirectory() as temp:
             pdf = build(Path(temp))
             shutil.copyfile(pdf, ROOT / pdf.name)

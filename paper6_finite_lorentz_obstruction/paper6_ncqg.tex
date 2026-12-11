@@ -10,6 +10,8 @@
 \newcommand{\I}{\mathbf{1}}
 \newcommand{\revision}{555dc9ba6f3f0ca7b04ccd3ddd44d4a98d95397f}
 \newcommand{\archive}[2]{\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/\revision/#1}{#2}}
+\newcommand{\testrevision}{2e6ebd772c36f6f740da8f6e2afa4dcfa628f4d3}
+\newcommand{\testarchive}[2]{\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/\testrevision/#1}{#2}}
 \input{numbers_ncqg.tex}
 \title{Null-Cone Quantum Gravity VI: An Exact Partial-Trace Obstruction to Finite-Shell Lorentz Covariance with Matter Back-Reaction}
 \author{Ric Fulop\\Center for Bits and Atoms, Massachusetts Institute of Technology}
@@ -162,7 +164,7 @@ The pinned archives contain Lean \LeanVersion{} certificates for the signed comp
 \archive{exploratory/wave53_audit_x_b5_regulator_dictionary/lean/Wave53XB5RegulatorAudit.lean}{the projected multiplication audit}.
 The trace certificate models cyclicity in a finite arithmetic instance and includes separate block-trace and dimension lemmas. The analytic operator-norm and arbitrary-matrix arguments are given here. The regulator certificates check encoded signatures and exact witnesses. Spherical product support follows from angular momentum addition.
 
-The figures and numerical macros are generated from committed JSON at revision \texttt{555dc9ba6f3f}. The principal-series construction, independent finite-shell comparison, and reconstruction of the matter insertion are available in the
+The figures and the original numerical macros use committed JSON at revision \texttt{555dc9ba6f3f}. The principal-series construction, independent finite-shell comparison, and reconstruction of the matter insertion are available in the
 \archive{exploratory/wave54_b2_sl2cq_decoupling_dynamical/report.md}{finite-shell archive} and
 \archive{exploratory/wave55_audit_x_b2_sl2cq_decoupling/report.md}{independent finite-shell audit}.
 The corresponding angular and scale calculations are in the
@@ -171,6 +173,16 @@ The corresponding angular and scale calculations are in the
 The accompanying offline tests verify source parity, exercise the trace and both norm inequalities in floating-point and exact rational arithmetic, and rebuild the PDF.
 
 Papers I and II give the counting and continuum-reduction context. Papers III and IV give thermal matrix and spin-two scattering tests, and Paper V presents benchmark matching across matter, scattering and horizons \cite{PaperIII,PaperIV,PaperV}. The series' technical supplement is designated \nolinkurl{supplement/ncqg_technical_supplementary.pdf}. That path is absent at this revision, and the results here use the archived calculations listed above.
+
+\section{Edge modes, matter rotations and observer clocks}
+
+The width-two slab splits into transverse $\mathbb Z_2$ flux sectors of dimensions $\FluxEven+\FluxOdd=\SlabDimension$. With Gauss-coupled edge modes, charge-diagonal bulk stress retains a rotation-boost floor of $\BulkFloor$ relative to the largest sector insertion norm. Charge conservation of the undeformed generators makes the diagonal blocks of the first-order commutator traceless even for sector-mixing variations. For flux-changing hopping, a spin-$0$ to spin-$1$ corner operator cancels the nine rotation-boost variations and leaves a relative defect of $2\sqrt{2/3}\simeq\CornerDefect$ in each boost-boost variation. \cite{LorentzEdgeTests,LorentzEdgeAudit}
+
+With active matter rotations, tracing over an invariant scalar eigenspace gives the same relative full-shell floor of $\ActiveScalarFloor$ for arbitrary first-order variations in $\operatorname{End}(\mathcal H_G\otimes\mathcal H_M)$. Fitting all 15 variations on the interior of the two-type spin-one-half shell coupled to spin-one matter leaves a relative complement norm of $\ActiveEdgeDefect\ge\ActiveEdgeBound$ by the dimension bound in Eq.~\eqref{eq:amp}. A spin-one source can satisfy the rotation-boost relations while leaving a boost-boost defect. In an exact finite Lorentz representation, Whitehead's lemma requires any infinitesimal variation satisfying all relations to be a coboundary. The truncated shell retains its undeformed top-shell defect. \cite{LorentzEdgeTests,LorentzEdgeAudit}
+
+An orbital observer with three clock coordinates couples stress through its relativistic dispersion. With an independent radial register of size $K=\ClockRadialSize$, the low-spin state below the energy ceiling gives a quadrature estimate of $\ClockProxy$ and a direct maximum of $\ClockJoint$ over all 15 residuals. The maximum rises to $\ClockExcited$ on excited geometry and $\ClockEntangled$ with matter entanglement. The full observer $xy$ boost-boost norm is estimated at $\ClockFullNorm$ for $K=\ClockFullRadial$ and $l_{\max}=\ClockFullAngular$. With a shared radial register and $\omega+q\le K-1$, the mixed boost-boost state norm is $\ClockShared$. The observer norms use units of $4\pi\|T\|_2/A$. With exact rotations the raw fixed-axis scalar floor remains $\ClockScalarFloor$. \cite{LorentzEdgeTests,LorentzEdgeAudit}
+
+The accompanying Lean suites check $\LeanClock$ and $\LeanClockAudit$ declarations with empty axiom lists for finite trace, corner and cutoff identities. The observer norms come from numerical calculations.
 
 \bibliographystyle{unsrt}
 \bibliography{references_ncqg}
