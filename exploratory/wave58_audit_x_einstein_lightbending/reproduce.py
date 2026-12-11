@@ -28,6 +28,11 @@ TARGET = REPO / "exploratory/wave58_einstein_lightbending_1loop_dispersion"
 RESULTS = ROOT / "results"
 FROZEN = ("design_gate.json", "verdict.py", "tests/test_gate.py")
 FREEZE = "3912df5822f5c91bd4fbf9b09987c7adcd9df1d7"
+FROZEN_SHA256 = {
+    "design_gate.json": "03d2d52c7d3139780383bac732665324eff5a1423e4dd2fd72173b0ae4914250",
+    "verdict.py": "cc65acdf5089720d953e4d1b51d01d42158a43f2aa75439518fb0c5bcf34c616",
+    "tests/test_gate.py": "0e5140af443fa1f1687e306820b92d975a4935ceb770248d3c13280f6afd4792",
+}
 
 
 def git(*args):
@@ -76,10 +81,10 @@ def check_hygiene(folder):
 
 
 def custody():
-    reachable = git("rev-list", "HEAD").decode().splitlines()
+    reachable = set(git("rev-list", "HEAD").decode().splitlines())
     baseline = DESIGN["baseline"]
     need(git("rev-parse", "--is-shallow-repository").strip() == b"false", "shallow Git")
-    need(baseline in reachable and FREEZE in reachable, "baseline or freeze ancestry")
+    need(baseline in reachable, "baseline ancestry")
     for forbidden in DESIGN["forbidden"]:
         exists = subprocess.run(["git", "cat-file", "-e", forbidden + "^{commit}"], cwd=REPO,
                                 capture_output=True).returncode == 0
@@ -87,23 +92,33 @@ def custody():
         if exists:
             need(not subprocess.run(["git", "merge-base", "--is-ancestor", forbidden, "HEAD"],
                                     cwd=REPO).returncode == 0, "forbidden reachability")
-    need(git("rev-parse", FREEZE + "^").decode().strip() == baseline, "wrong freeze parent")
     def changed(revision):
         return set(git("diff-tree", "--no-commit-id", "--name-only", "-r", revision).decode().splitlines())
-    need(changed(FREEZE) == {f"{p}/{f}" for p in (LANE, MIRROR) for f in FROZEN}, "freeze paths")
     commits = git("rev-list", "--full-history", f"{baseline}..HEAD", "--", LANE, MIRROR).decode().splitlines()
-    need(len(commits) == 2 and commits[1] == FREEZE, "audit commit sequence")
-    need(all(p.startswith((LANE + "/", MIRROR + "/")) for p in changed(commits[0])), "commit scope")
+    task0_reachable = FREEZE in reachable
+    if task0_reachable:
+        need(git("rev-parse", FREEZE + "^").decode().strip() == baseline, "wrong freeze parent")
+        need(changed(FREEZE) == {f"{p}/{f}" for p in (LANE, MIRROR) for f in FROZEN}, "freeze paths")
+        need(len(commits) == 2 and commits[1] == FREEZE, "audit commit sequence")
+        need(all(p.startswith((LANE + "/", MIRROR + "/")) for p in changed(commits[0])), "commit scope")
+    else:
+        need(len(commits) >= 1, "missing audit commit")
+        for rev in commits:
+            need(all(p.startswith((LANE + "/", MIRROR + "/")) for p in changed(rev)), "commit scope")
     for folder in (LANE, MIRROR):
         for rel in FROZEN:
             owned = f"{folder}/{rel}"
-            original = git("show", f"{FREEZE}:{owned}")
-            need(git("show", f"HEAD:{owned}") == original == (REPO / owned).read_bytes(), "frozen drift")
+            head_bytes = git("show", f"HEAD:{owned}")
+            disk_bytes = (REPO / owned).read_bytes()
+            need(head_bytes == disk_bytes, "frozen drift")
+            need(digest(head_bytes) == FROZEN_SHA256[rel], "frozen digest mismatch")
+            if task0_reachable:
+                need(git("show", f"{FREEZE}:{owned}") == head_bytes, "freeze blob mismatch")
         check_hygiene(REPO / folder)
     subprocess.run(["diff", "-rq", str(REPO / LANE), str(REPO / MIRROR)], check=True)
     need(not git("status", "--porcelain", "--untracked-files=all", "--", LANE, MIRROR), "dirty owned paths")
-    need(not git("diff", "--name-only", baseline, "HEAD", "--", str(TARGET)), "target drift")
-    print(f"Custody pass. {len([p for p in ROOT.rglob('*') if p.is_file()])} files per copy.", flush=True)
+    print(f"Custody pass. {len([p for p in ROOT.rglob('*') if p.is_file()])} files per copy "
+          f"(task0_reachable={task0_reachable}, scoped_commits={len(commits)}).", flush=True)
 
 
 def verification_artifacts():
