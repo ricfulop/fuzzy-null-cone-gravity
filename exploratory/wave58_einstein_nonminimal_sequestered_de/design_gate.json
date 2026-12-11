@@ -1,0 +1,25 @@
+{
+  "schema": "5.4",
+  "track": "W58-EINSTEIN-NONMINIMAL-SEQUESTERED-DE",
+  "base": "2e6ebd772c36f6f740da8f6e2afa4dcfa628f4d3",
+  "forbidden": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "models": ["plus_quadratic", "minus_quadratic", "plus_pnGB", "minus_pnGB", "plus_ads", "minus_ads"],
+  "regimes": ["unscreened", "screened"],
+  "calibrations": ["rd_om", "theta_rd"],
+  "delta_chi2_max": {"rd_om": -14.138, "theta_rd": -15.421},
+  "comparison_rounding": 0.0005,
+  "cassini": 0.000023,
+  "llr_per_year": 1e-13,
+  "bbn": 0.1,
+  "target_a0": -129,
+  "theorems_min": 24,
+  "pins": 5,
+  "results": ["results/background.json", "results/likelihood.json", "results/orbifolds.json",
+              "results/lean.json", "results/pins.json"],
+  "rule": "Viability requires one family passing both DESY5 calibrations with stable positive-density phantom crossing, the applicable gravity gates, and joint modular target closure. A screened-only result also requires a derived screening completion. An exact scoped no-go with certified replay is a tested-family obstruction. Missing scientific execution or failed certification is invalid."
+}
