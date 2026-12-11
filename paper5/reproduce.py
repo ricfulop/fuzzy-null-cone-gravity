@@ -175,8 +175,17 @@ def check_roman():
 def check_custody():
     chain = set(run("git", "rev-list", "HEAD").decode().splitlines())
     require(BASE in chain and not chain.intersection(EXCLUDED), "Commit ancestry differs")
-    changed = run("git", "diff", "--name-only", BASE, "HEAD").decode().splitlines()
-    require(all(path.startswith("paper5/") for path in changed), "Committed change outside Paper V")
+    root = HERE.parent
+    commits = run("git", "log", "--full-history", "--no-merges", "--format=%H",
+                  f"{BASE}..HEAD", "--", "paper5", cwd=root).decode().splitlines()
+    require(commits, "No Paper V commits since the pinned base")
+    for commit in commits:
+        changed = run("git", "diff-tree", "--no-commit-id", "--no-renames", "--name-only",
+                      "-r", "-z", commit, cwd=root).rstrip(b"\0").split(b"\0")
+        require(all(path.startswith(b"paper5/") for path in changed),
+                f"Paper V commit {commit} changes a path outside paper5/")
+    require(not run("git", "status", "--porcelain", "-z", "--untracked-files=all",
+                    "--", "paper5", cwd=root), "Paper V has uncommitted changes")
 
 
 def check_figure(stem):
