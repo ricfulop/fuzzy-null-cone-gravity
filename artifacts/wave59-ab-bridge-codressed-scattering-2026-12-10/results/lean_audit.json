@@ -1,0 +1,174 @@
+{
+  "all_parametric": true,
+  "axioms": 0,
+  "file": "Wave59ABBridge.lean",
+  "ground_filler": 0,
+  "imports": 0,
+  "lean_version": "4.36.0",
+  "lean_version_full": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": [
+    {
+      "killed": true,
+      "new": "conjU R u (R.mul b a)",
+      "old": "conjU R u (R.mul a b)",
+      "theorem": "codressed_similarity_preserves_product"
+    },
+    {
+      "killed": true,
+      "new": "conjU R u (rcomm R b a)",
+      "old": "conjU R u (rcomm R a b)",
+      "theorem": "codressed_similarity_preserves_commutator"
+    },
+    {
+      "killed": true,
+      "new": "conjU R u (R.add (rcomm R a b) c)",
+      "old": "conjU R u (rsub R (rcomm R a b) c)",
+      "theorem": "codressed_lie_relation_exact_covariance"
+    },
+    {
+      "killed": true,
+      "new": "rcomm R (conjU R u a) (conjU R u b) = R.one",
+      "old": "rcomm R (conjU R u a) (conjU R u b) = R.zero",
+      "theorem": "codressed_spacelike_microcausality_preserved"
+    },
+    {
+      "killed": true,
+      "new": "(R.mul (R.mul (R.mul p b) q) (R.mul a p))",
+      "old": "(R.mul (R.mul (R.mul p a) q) (R.mul b p))",
+      "theorem": "projected_truncation_commutator_obstruction"
+    },
+    {
+      "killed": true,
+      "new": "zEq (zSub (zAdd q w) w) w \u2227",
+      "old": "zEq (zSub (zAdd q w) w) q \u2227",
+      "theorem": "signed_coordinate_shift_bijection_cancel"
+    },
+    {
+      "killed": true,
+      "new": "zLt zZero (zSub (zOfNat r) (zOfNat omega))",
+      "old": "zLt (zSub (zOfNat r) (zOfNat omega)) zZero",
+      "theorem": "physical_halfline_spill_obstruction"
+    },
+    {
+      "killed": true,
+      "new": "c * (a2 * a2) < c * (a1 * a1)",
+      "old": "c * (a1 * a1) < c * (a2 * a2)",
+      "theorem": "curvature_raw_quadratic_area_decay"
+    },
+    {
+      "killed": true,
+      "new": "c * a2 < c * a1",
+      "old": "c * a1 < c * a2",
+      "theorem": "curvature_norm_linear_area_decay"
+    },
+    {
+      "killed": true,
+      "new": "epsK * a2 < epsK * a1",
+      "old": "epsK * a1 < epsK * a2",
+      "theorem": "fixed_k_normalized_turnover_inequality"
+    },
+    {
+      "killed": true,
+      "new": "2 * cG < eK + cG",
+      "old": "eK + cG < 2 * cG",
+      "theorem": "double_scaling_dominance_condition"
+    },
+    {
+      "killed": true,
+      "new": "c * (k2 * k2) < c * (k1 * k1)",
+      "old": "c * (k1 * k1) < c * (k2 * k2)",
+      "theorem": "operator_norm_quadratic_k_growth"
+    },
+    {
+      "killed": true,
+      "new": "g * a2 < g * a1 \u2227",
+      "old": "g * a1 < g * a2 \u2227",
+      "theorem": "spacelike_gravitational_dressing_monotone_decay"
+    },
+    {
+      "killed": true,
+      "new": "2 * uMax < 2 * uMax - 2 * q2",
+      "old": "2 * uMax - 2 * q2 < 2 * uMax",
+      "theorem": "regge_strip_slope_strictly_below_two"
+    },
+    {
+      "killed": true,
+      "new": "w * res = 0",
+      "old": "0 < w * res",
+      "theorem": "sharp_boxcar_step_jump_positive"
+    },
+    {
+      "killed": true,
+      "new": "pSharp < pSmooth",
+      "old": "pSmooth < pSharp",
+      "theorem": "smooth_vs_sharp_precursor_ordering"
+    },
+    {
+      "killed": true,
+      "new": "conjU R u (R.mul (R.deriv s) (R.star s))",
+      "old": "conjU R u (R.mul (R.star s) (R.deriv s))",
+      "theorem": "ews_static_codressing_invariance"
+    },
+    {
+      "killed": true,
+      "new": "(R.add (R.mul (R.mul (R.star s) a) s) a)",
+      "old": "(rsub R (R.mul (R.mul (R.star s) a) s) a)",
+      "theorem": "ews_energy_dependent_rotation_extra_term"
+    },
+    {
+      "killed": true,
+      "new": "(R.mul (R.mul s a) (R.star s))",
+      "old": "(R.mul (R.mul (R.star s) a) s)",
+      "theorem": "ews_one_sided_causal_shift_exact"
+    },
+    {
+      "killed": true,
+      "new": "q0 + shift \u2264 q0 \u2227",
+      "old": "q0 \u2264 q0 + shift \u2227",
+      "theorem": "ews_causal_delay_preserved_under_nonneg_shift"
+    },
+    {
+      "killed": true,
+      "new": "+ (2 * b2) =",
+      "old": "+ (4 * b2) =",
+      "theorem": "cayley_unitarity_and_elastic_contraction"
+    },
+    {
+      "killed": true,
+      "new": "zLt zZero (zMul (zOfNat s3) (zNeg (zOfNat s4)))",
+      "old": "zLt (zMul (zOfNat s3) (zNeg (zOfNat s4))) zZero",
+      "theorem": "four_regulator_r3_r4_strict_separation"
+    },
+    {
+      "killed": true,
+      "new": "BridgeVerdict.abBridgeObstructed := by",
+      "old": "BridgeVerdict.invalidFailClosed := by",
+      "theorem": "verdict_partition_exhaustiveness"
+    },
+    {
+      "killed": true,
+      "new": "= BridgeVerdict.abBridgePartiallyScoped := by",
+      "old": "= BridgeVerdict.invalidFailClosed := by",
+      "theorem": "verdict_fail_closed_priority"
+    },
+    {
+      "killed": true,
+      "new": "= BridgeVerdict.abBridgeClosedAsymptotically := by",
+      "old": "= BridgeVerdict.abBridgeObstructed := by",
+      "theorem": "verdict_obstruction_beats_scope_closure"
+    },
+    {
+      "killed": true,
+      "new": "(valid = true \u2227 obstructed = true \u2227 allScopeClosed = true)",
+      "old": "(valid = true \u2227 obstructed = false \u2227 allScopeClosed = true)",
+      "theorem": "verdict_closed_requires_unobstructed_and_full_scope"
+    }
+  ],
+  "mutations_killed": 26,
+  "private_helpers": 14,
+  "public_theorems": 26,
+  "sorry": 0,
+  "source_sha256": "35ebc92d4921ebbe03529f98ead864050aaf37b04283d7598c53fdc842b5f037",
+  "substantive_parametric": 26,
+  "warnings": 0
+}
