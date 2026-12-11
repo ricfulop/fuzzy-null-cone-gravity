@@ -1,0 +1,29 @@
+{
+  "baseline": "7cadd47d194db240cd3fbf5269311d3fa31ad5a0",
+  "lane": "exploratory/wave56_b3_1loop_crossed_inelastic_cuts",
+  "mirror": "artifacts/wave56-b3-1loop-crossed-inelastic-cuts-2026-12-10",
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "alphas": [0.001, 0.01, 0.1, 0.5, 1.0, 2.5, 10.0, 32.0, 100.0, 316.22776601683796, 1000.0],
+  "masses": [0.0013509296366861573, 0.01943270798886, 0.1, 0.45, 0.6324555320336759],
+  "impact_ratios": [1, 2, 5, 10],
+  "anchor_drift": 1e-8,
+  "triangle_relative_error": 1e-5,
+  "optical_tolerance": 1e-10,
+  "delay_tolerance": 1e-10,
+  "sharp_reduction_fraction": 0.5,
+  "minimum_theorems": 24,
+  "minimum_pins": 3,
+  "minimum_tamper_kills": 15,
+  "policy": {
+    "INVALID_FAIL_CLOSED": "Missing, ill-typed or unresolved physical evidence, or a failed integrity or verification gate, prohibits promotion. A candidate with a proven optical or GR calibration failure or a resolved weak-curvature high-energy witness may be obstructed before other anchors converge.",
+    "BOUNDARY3_1LOOP_CAUSAL_UNITARY_CLOSED": "Complete converged physical census, validated physical cut and channel inputs, GR triangle calibration, verified Lean and pins and tests, zero optical violations and zero negative delays over the full subtraction bracket.",
+    "BOUNDARY3_1LOOP_PARTIALLY_CLOSED": "Same convergence, physical input, calibration, verification and optical gates, with explicit surviving witnesses and either no weak-curvature negative across the bracket or at least a 50 percent reduction versus the symmetric toy baseline and every negative explained by a declared residual class.",
+    "BOUNDARY3_1LOOP_OBSTRUCTED": "A certified physical failure of optical positivity, GR triangle calibration, or a resolved negative central delay at b/R_s >= 5 and alpha >= 10. Fully resolved optical and calibrated evidence also obstructs when its surviving witnesses fail the partial gate."
+  },
+  "comparison_scope": "Toy and dilation controls cannot fill physical evidence fields. All negative rows are retained. Tree obstruction derives from signed block eigenvalues. Counts are derived from exact enumerated rows. A half-baseline reduction is frozen as sharply."
+}
