@@ -81,7 +81,9 @@ Section~\ref{sec:series} establishes the series reading order, unified notation,
 \subsection{Reading order across Papers I to VI and companion methodology}
 \label{sec:reading_order}
 
-A causal diamond is the spacetime region bounded by intersecting light sheets from an initial emission event to a final reception event. The Null-Cone Quantum Gravity series tests whether a finite-state description of such a region can recover four-dimensional Einstein interactions, thermal matrix equilibrium, unitary causal graviton scattering, and consistent particle-cosmology benchmarks without hidden approximations. Each manuscript isolates one mathematical question, pairs positive controls with explicit counterexamples, and separates proved finite-dimensional theorems from open continuum limits.
+Most approaches to quantum gravity split into two camps. String theory obtains clean graviton scattering by adding extra spatial dimensions and supersymmetry, at the cost of a vast space of competing vacua. Loop Quantum Gravity quantizes spatial geometry directly in four dimensions, but struggles to recover flat-space graviton scattering and Standard Model particle physics. Null-Cone Quantum Gravity (NCQG) takes a distinct third route that starts directly in four-dimensional Lorentzian spacetime and ties horizon quantum geometry, graviton scattering, and particle cosmology onto one falsifiable parameter point.
+
+A causal diamond encloses events connected by intersecting light sheets between emission and reception, letting each manuscript isolate one mathematical question, pair positive controls with counterexamples, and separate proved finite-dimensional theorems from open continuum limits.
 
 \begin{table}[htbp]
 \centering
@@ -1333,6 +1335,7 @@ Final verifier closure (\texttt{Wave55SchemaV5V4.lean}) & $+36$ & $\mathbf{9{,}3
 \end{tabularx}
 \end{table}
 
+\needspace{4\baselineskip}
 In addition to local Pure-\texttt{Init} compilation, read-only \texttt{GET} queries against the public Lean 4 declaration index (\path{https://api.gigalean.org/api/v1/decls}, zero VBM writes) verified all $12/12$ cross-reference pins in \path{exploratory/wave55_schema_v5_v4_closure/results/gigalean_pins_v5.json} (file SHA-256 \path{52978db0cbccff537bd5cf632c985f99c42459813ef5fb4bb900d6d64381dea9}), totaling $320$ indexed declarations ($265$ across $9$ core pins plus $55$ across $3$ quantum-entropy pins; $7$ exact repository heads and $5$ advanced heads with preserved declaration SHA-256 signatures; $0$ sorries and $0$ custom axioms). All four own-repository pinned files matched baseline \texttt{26d29d13} byte-for-byte. Table~\ref{tab:formal_pins} lists all $12$ verified records.
 
 \begin{table}[htbp]
