@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "track": "W58-XEINSTEIN-NONMINIMAL-SEQUESTERED-DE",
+  "audit_model_family": "gemini-4-neon-xhigh",
+  "target": {
+    "pr": 152,
+    "commit": "e34e9d9952945b08879c50993fb4a7c5b1254a13",
+    "lane": "exploratory/wave58_einstein_nonminimal_sequestered_de",
+    "mirror": "artifacts/wave58-einstein-nonminimal-sequestered-de-2026-12-10",
+    "verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED"
+  },
+  "custody": {
+    "base_commit": "e34e9d9952945b08879c50993fb4a7c5b1254a13",
+    "lane": "exploratory/wave58_audit_x_einstein_nonminimal_de",
+    "mirror": "artifacts/wave58-audit-x-einstein-nonminimal-de-2026-12-10",
+    "forbidden_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a2850eb7ae417347029945",
+      "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+    ],
+    "frozen_files": [
+      "design_gate.json",
+      "verdict.py",
+      "tests/test_gate.py"
+    ]
+  },
+  "result_files": [
+    "results/probe1_replay_tamper.json",
+    "results/probe2_jordan_de.json",
+    "results/probe3_s3_orbifold.json",
+    "results/probe4_lean_pins.json",
+    "results/counterfactuals.json",
+    "results/figures.json"
+  ],
+  "custody_keys": [
+    "base_anchored",
+    "forbidden_ancestors_absent",
+    "scope_and_mirror",
+    "task0_freeze_immutable",
+    "hygiene_clean",
+    "local_zero_spend_custody",
+    "independent_zero_import_rebuild",
+    "distinct_regulators_preserved"
+  ],
+  "verification_keys": [
+    "probe1_fresh_replay",
+    "probe1_tamper_suite",
+    "probe2_jordan_likelihood_rebuild",
+    "probe2_expanded_stress_tests",
+    "probe3_s3_orbifold_audit",
+    "probe4_lean_and_live_pins",
+    "probe5_counterfactuals",
+    "probe5_figures",
+    "probe5_triple_replay"
+  ],
+  "decisive_keys": [
+    "fresh_replay_failure",
+    "jordan_likelihood_contradiction",
+    "s3_orbifold_contradiction",
+    "counterfactual_verdict_flip",
+    "lean_or_pin_contradiction"
+  ],
+  "counterfactual_keys": [
+    "F0",
+    "F1",
+    "F2",
+    "F3",
+    "F123"
+  ],
+  "allowed_target_verdicts": [
+    "EINSTEIN_NONMINIMAL_DE_VIABLE_UNSCREENED",
+    "EINSTEIN_NONMINIMAL_DE_VIABLE_SCREENED_ONLY",
+    "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "verdict_taxonomy": [
+    "VERIFIED",
+    "AMENDED",
+    "REFUTED",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "counterfactual_rules": {
+    "F0": "Replay PR 152 archived evidence unchanged through PR 152 unchanged verdict.py; expect EINSTEIN_NONMINIMAL_DE_OBSTRUCTED.",
+    "F1": "Substitute independently rebuilt Probe 2 Jordan-frame and likelihood fits block into PR 152 unchanged verdict.py; expect EINSTEIN_NONMINIMAL_DE_OBSTRUCTED.",
+    "F2": "Substitute independently rebuilt Probe 3 S3 orbifold block into PR 152 unchanged verdict.py; expect EINSTEIN_NONMINIMAL_DE_OBSTRUCTED.",
+    "F3": "Substitute independently rebuilt Probe 4 Lean and live GigaLean pin certification block into PR 152 unchanged verdict.py; expect EINSTEIN_NONMINIMAL_DE_OBSTRUCTED.",
+    "F123": "Simultaneously substitute independently rebuilt Probe 2, Probe 3, and Probe 4 blocks into PR 152 unchanged verdict.py; expect EINSTEIN_NONMINIMAL_DE_OBSTRUCTED."
+  },
+  "verdict_rules": {
+    "INVALID_FAIL_CLOSED": "Evidence schema is malformed, result SHA-256 digests mismatch disk, counts or certificates contradict invariants, VBM writes or paid spend or remote launches are nonzero, audit Lean certificates fail, or any custody check fails or remains unresolved.",
+    "REFUTED": "Custody passes and at least one decisive key has a reproducible witness falsifying PR 152 fresh replay, Jordan-frame/likelihood physics claims, non-Abelian S3 orbifold a0=+349 / Spin(6)xSpin(16) / full modular invariance claims, counterfactual stability (F0..F123), Lean 24/24 proof/mutation integrity, or live GigaLean pin integrity.",
+    "AMENDED": "Custody passes, zero decisive contradictions are established, and all F0..F123 counterfactuals preserve EINSTEIN_NONMINIMAL_DE_OBSTRUCTED, but at least one verification check fails/remains unresolved, a decisive key remains unresolved, an adversarial tamper exposes a verifier hardening gap, or physical stress tests require a scope amendment.",
+    "VERIFIED": "Custody and every verification check pass, every decisive key is clear, all F0..F123 counterfactuals preserve EINSTEIN_NONMINIMAL_DE_OBSTRUCTED, zero verifier hardening gaps are found, and no scope amendment is required."
+  },
+  "tolerances": {
+    "background_rel_tol": 1e-5,
+    "likelihood_chi2_abs_tol": 0.005,
+    "likelihood_rd_abs_tol": 0.005,
+    "local_sun_rel_tol": 1e-5,
+    "gw_slip_abs_tol": 1e-6,
+    "s3_modular_abs_tol": 1e-50
+  },
+  "minimum_counts": {
+    "target_pytest_passed": 40,
+    "tamper_fixtures_total": 25,
+    "target_lean_theorems": 24,
+    "audit_lean_theorems": 24,
+    "gigalean_pins_checked": 5,
+    "figures_rendered": 2,
+    "s3_commuting_pairs_checked": 18,
+    "s3_tau_points_checked": 3,
+    "s3_modular_dps": 80
+  }
+}

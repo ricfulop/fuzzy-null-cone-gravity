@@ -1,0 +1,362 @@
+{
+  "tamper": {
+    "total_fixtures": 31,
+    "standalone_verdict_rejected": 18,
+    "standalone_verdict_accepted": 13,
+    "boundary_rejected": 26,
+    "boundary_accepted": 5,
+    "standalone_bypasses": [
+      "unpicked_likelihood_converged_false",
+      "unpicked_likelihood_bounds_bool",
+      "unpicked_likelihood_bounds_widened",
+      "unpicked_likelihood_extra_top_key",
+      "unpicked_pins_forged_live_head",
+      "unpicked_orbifold_a0_tampered",
+      "unpicked_background_grid_corrupted",
+      "unpicked_lean_payload_corrupted",
+      "input_desy5_gz_tampered_only",
+      "input_pantheon_cov_tampered_only",
+      "input_forged_provenance_mismatch",
+      "input_forged_provenance_plus_desy5",
+      "input_forged_provenance_plus_unused_gz"
+    ],
+    "boundary_bypasses": [
+      "unpicked_likelihood_converged_false",
+      "unpicked_likelihood_bounds_bool",
+      "unpicked_likelihood_bounds_widened",
+      "unpicked_likelihood_extra_top_key",
+      "unpicked_pins_forged_live_head"
+    ],
+    "records": [
+      {
+        "id": "cert_axioms_1",
+        "group": "A_broken_cert",
+        "description": "certification.axioms = 1",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "cert_sorries_1",
+        "group": "A_broken_cert",
+        "description": "certification.sorries = 1",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "cert_imports_1",
+        "group": "A_broken_cert",
+        "description": "certification.imports = 1",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "cert_theorems_23",
+        "group": "A_broken_cert",
+        "description": "certification.theorems = 23 and mutations_killed = 23",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "cert_mutations_23",
+        "group": "A_broken_cert",
+        "description": "certification.mutations_killed = 23 (< theorems=24)",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "cert_pins_4",
+        "group": "A_broken_cert",
+        "description": "certification.pins = 4 (< 5)",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "cert_lean_version_fake",
+        "group": "A_broken_cert",
+        "description": "certification.lean_version = 'fake'",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "bool_as_int_axioms_false",
+        "group": "B_type_json_edge",
+        "description": "certification.axioms = False (0 == False coercion probe)",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "bool_as_float_paid_false",
+        "group": "B_type_json_edge",
+        "description": "certification.paid_usd = False (0.0 == False coercion probe)",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "bool_as_int_ct_true",
+        "group": "B_type_json_edge",
+        "description": "fits.plus_ads.screened.theta_rd.ct_squared = True (1 == True probe)",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "bool_as_float_gamma_false",
+        "group": "B_type_json_edge",
+        "description": "fits.minus_quadratic.unscreened.rd_om.gamma_abs = False (0.0 == False probe)",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "int_as_bool_stable",
+        "group": "B_type_json_edge",
+        "description": "fits.plus_ads.screened.theta_rd.stable = 1 (int in bool slot)",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "json_nan_delta_chi2",
+        "group": "B_type_json_edge",
+        "description": "Nonfinite NaN in delta_chi2",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "load_evidence",
+        "boundary_error": "ValueError: nonfinite JSON constant"
+      },
+      {
+        "id": "json_pos_inf_bbn",
+        "group": "B_type_json_edge",
+        "description": "Nonfinite Infinity in bbn_abs",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "load_evidence",
+        "boundary_error": "ValueError: nonfinite JSON constant"
+      },
+      {
+        "id": "json_neg_inf_delta_chi2",
+        "group": "B_type_json_edge",
+        "description": "Nonfinite -Infinity in delta_chi2",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "load_evidence",
+        "boundary_error": "ValueError: nonfinite JSON constant"
+      },
+      {
+        "id": "json_duplicate_key_schema",
+        "group": "B_type_json_edge",
+        "description": "Duplicate top-level key 'schema' in evidence.json",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "load_evidence",
+        "boundary_error": "ValueError: invalid evidence"
+      },
+      {
+        "id": "json_extra_key_evidence",
+        "group": "B_type_json_edge",
+        "description": "Extra undeclared key in evidence.json certification block",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "sha256_path_traversal",
+        "group": "B_type_json_edge",
+        "description": "Path traversal key in evidence.json sha256 map",
+        "standalone_verdict": "INVALID_FAIL_CLOSED",
+        "standalone_rejected": true,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "unpicked_likelihood_converged_false",
+        "group": "C_unpicked_subfields",
+        "description": "likelihood.json converged=False, forged optimizer_status & feasible_trials + updated sha256",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": false,
+        "boundary_stage": "passed",
+        "boundary_error": ""
+      },
+      {
+        "id": "unpicked_likelihood_bounds_bool",
+        "group": "C_unpicked_subfields",
+        "description": "likelihood.json parameter_bounds[3][0]=False (bool coerced to 0.0 by np.array) + updated sha256",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": false,
+        "boundary_stage": "passed",
+        "boundary_error": ""
+      },
+      {
+        "id": "unpicked_likelihood_bounds_widened",
+        "group": "C_unpicked_subfields",
+        "description": "likelihood.json parameter_bounds widened to [-1e6, 1e6]^6 + updated sha256",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": false,
+        "boundary_stage": "passed",
+        "boundary_error": ""
+      },
+      {
+        "id": "unpicked_likelihood_extra_top_key",
+        "group": "C_unpicked_subfields",
+        "description": "likelihood.json extra top-level key + corrupted nonminimal_parameter_order + updated sha256",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": false,
+        "boundary_stage": "passed",
+        "boundary_error": ""
+      },
+      {
+        "id": "unpicked_pins_forged_live_head",
+        "group": "C_unpicked_subfields",
+        "description": "pins.json live_head=00..00 & response_sha256=ff..ff (excluded from compare) + updated sha256",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": false,
+        "boundary_stage": "passed",
+        "boundary_error": ""
+      },
+      {
+        "id": "unpicked_orbifold_a0_tampered",
+        "group": "C_unpicked_subfields",
+        "description": "orbifolds.json spectrum.a0=-128 (passes assemble() a0!=-129) + updated sha256",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": true,
+        "boundary_stage": "orbifold_replay",
+        "boundary_error": "ValueError: exact orbifold/spectrum/n_b"
+      },
+      {
+        "id": "unpicked_background_grid_corrupted",
+        "group": "C_unpicked_subfields",
+        "description": "background.json grid qt_min=-999.0 (passes assemble() len==144) + updated sha256",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": true,
+        "boundary_stage": "background_replay",
+        "boundary_error": "ValueError: background grid/grid/plus_quadratic:0.001:0.35:1.2/qt_min"
+      },
+      {
+        "id": "unpicked_lean_payload_corrupted",
+        "group": "C_unpicked_subfields",
+        "description": "lean.json sorries=3, axioms=2, mutations_killed=0 + updated sha256",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": true,
+        "boundary_stage": "assemble_match",
+        "boundary_error": "ValueError: disk evidence disagrees with archived results"
+      },
+      {
+        "id": "input_desy5_gz_tampered_only",
+        "group": "D_input_provenance",
+        "description": "Perturbed DESY5 HD .gz without updating provenance.json",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": true,
+        "boundary_stage": "inputs",
+        "boundary_error": "ValueError: source-tree mismatch: DESY5/DES-SN5YR_HD.csv.gz"
+      },
+      {
+        "id": "input_pantheon_cov_tampered_only",
+        "group": "D_input_provenance",
+        "description": "Perturbed Pantheon+ cov .gz without updating provenance.json",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": true,
+        "boundary_stage": "inputs",
+        "boundary_error": "ValueError: source-tree mismatch: PantheonPlus/Pantheon+SH0ES_STAT+SYS.cov.gz"
+      },
+      {
+        "id": "input_forged_provenance_mismatch",
+        "group": "D_input_provenance",
+        "description": "Forged provenance.json sha256 entry + updated evidence.json sha256",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": true,
+        "boundary_stage": "inputs",
+        "boundary_error": "ValueError: input digest mismatch: DESY5/DES-SN5YR_HD.csv.gz"
+      },
+      {
+        "id": "input_forged_provenance_plus_desy5",
+        "group": "D_input_provenance",
+        "description": "Perturbed DESY5 .gz + mutually forged provenance.json + updated evidence.json sha256",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": true,
+        "boundary_stage": "inputs",
+        "boundary_error": "ValueError: source-tree mismatch: DESY5/DES-SN5YR_HD.csv.gz"
+      },
+      {
+        "id": "input_forged_provenance_plus_unused_gz",
+        "group": "D_input_provenance",
+        "description": "Perturbed unused config.dataset.gz + mutually forged provenance.json + updated evidence.json sha256",
+        "standalone_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+        "standalone_rejected": false,
+        "boundary_rejected": true,
+        "boundary_stage": "inputs",
+        "boundary_error": "ValueError: source-tree mismatch: DESY5/config.dataset.gz"
+      }
+    ]
+  },
+  "fresh_clone_replay": {
+    "target_commit": "e34e9d9952945b08879c50993fb4a7c5b1254a13",
+    "is_shallow": false,
+    "pytest_passed": 40,
+    "pytest_returncode": 0,
+    "pytest_summary": "40 passed in 3.92s",
+    "reproduce_returncode": 0,
+    "reproduce_verdict": "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED",
+    "reproduce_lines": [
+      "custody PASS 47 files per copy, freeze commit reachable=False",
+      "input provenance PASS 21 files, exact base bytes",
+      "background grid and orbifold replay PASS",
+      "likelihood replay PASS 14 reference refits, 84 archived optima re-evaluated",
+      "Lean 4.36.0 PASS 24 theorems and 24 live kills",
+      "live declaration pins PASS 5/5 HTTPS GET, 0 VBM writes",
+      "figures PASS 2 Arial-only vector PDF/SVG pairs and 2 300-dpi PNGs",
+      "EINSTEIN_NONMINIMAL_DE_OBSTRUCTED"
+    ]
+  }
+}
