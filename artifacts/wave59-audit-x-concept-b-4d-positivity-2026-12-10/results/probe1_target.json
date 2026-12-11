@@ -1,0 +1,371 @@
+{
+  "replay": {
+    "clone_cleaned": true,
+    "lane_files": 25,
+    "mirror_diff_exit": 0,
+    "mirror_files": 25,
+    "pass": true,
+    "pytest_passed": 45,
+    "pytest_returncode": 0,
+    "pytest_summary": "45 passed in 0.61s",
+    "reproduce_lane_returncode": 0,
+    "reproduce_lane_stdout": "task0_reachable=False owned_commits=1\nCONCEPT_B_PARTIALLY_CONSTRAINED Lean 27 mutations 27 archived HTTPS GET pins 5",
+    "reproduce_mirror_returncode": 0,
+    "reproduce_mirror_stdout": "task0_reachable=False owned_commits=1\nCONCEPT_B_PARTIALLY_CONSTRAINED Lean 27 mutations 27 archived HTTPS GET pins 5",
+    "unrelated_before_and_after": true
+  },
+  "scope": {
+    "regulators_distinct": true,
+    "target_evidence_sha256": "9921331cf174a16bce331969439aea09ea458b9c5ff887b40a80759a6324f190",
+    "target_files_per_copy": 25,
+    "target_mirror_parity": true,
+    "target_scope_flags_accurate": true
+  },
+  "tamper": {
+    "accepted": 17,
+    "cases": [
+      {
+        "accepted": true,
+        "case": "verdict_b3_huge_cut_error_still_allowed",
+        "observed": {
+          "raised": false,
+          "result": "CONCEPT_B_4D_ENTROPIC_POSITIVITY_ALLOWED"
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": true,
+        "case": "verdict_b3_unmatched_c2_still_allowed",
+        "observed": {
+          "raised": false,
+          "result": "CONCEPT_B_4D_ENTROPIC_POSITIVITY_ALLOWED"
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": true,
+        "case": "verdict_b3_huge_cut_error_still_obstructed",
+        "observed": {
+          "raised": false,
+          "result": "CONCEPT_B_BROAD_ENTROPIC_OBSTRUCTED"
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": true,
+        "case": "verdict_b2_subthreshold_sep_with_witness",
+        "observed": {
+          "raised": false,
+          "result": "CONCEPT_B_4D_ENTROPIC_POSITIVITY_ALLOWED"
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": true,
+        "case": "verdict_b2_negative_sep_accepted",
+        "observed": {
+          "raised": false,
+          "result": "CONCEPT_B_4D_ENTROPIC_POSITIVITY_ALLOWED"
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": true,
+        "case": "verdict_b1_negative_vs_margin_accepted",
+        "observed": {
+          "raised": false,
+          "result": "CONCEPT_B_PARTIALLY_CONSTRAINED"
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_schema_bool_true",
+        "observed": {
+          "error": "schema",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_wrong_baseline",
+        "observed": {
+          "error": "baseline",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_wrong_species_w",
+        "observed": {
+          "error": "W",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_duplicate_regulator",
+        "observed": {
+          "error": "regulators",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_odd_spin_cap",
+        "observed": {
+          "error": "spin_cap",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_low_mp_digits",
+        "observed": {
+          "error": "mp_digits",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_inf_vs_margin",
+        "observed": {
+          "error": "vs_margin",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_nan_null_residual",
+        "observed": {
+          "error": "null_residual",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_nonzero_paid_spend",
+        "observed": {
+          "error": "paid_spend",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_nonzero_vbm_writes",
+        "observed": {
+          "error": "vbm_writes",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_extra_key_b1",
+        "observed": {
+          "error": "b1",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_witness_with_poles",
+        "observed": {
+          "error": "witness",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": false,
+        "case": "verdict_c2_unique_wide_bounds",
+        "observed": {
+          "error": "c2_unique",
+          "raised": true
+        },
+        "stage": "verdict"
+      },
+      {
+        "accepted": true,
+        "case": "schema_duplicate_key_silent_accept",
+        "observed": "{\"raised\": false, \"result\": \"CONCEPT_B_PARTIALLY_CONSTRAINED\"}",
+        "stage": "schema"
+      },
+      {
+        "accepted": true,
+        "case": "pins_duplicate_records",
+        "observed": {
+          "accepted": true
+        },
+        "stage": "pins"
+      },
+      {
+        "accepted": true,
+        "case": "pins_zero_declarations",
+        "observed": {
+          "accepted": true
+        },
+        "stage": "pins"
+      },
+      {
+        "accepted": true,
+        "case": "pins_mutable_branch_url",
+        "observed": {
+          "accepted": true
+        },
+        "stage": "pins"
+      },
+      {
+        "accepted": true,
+        "case": "pins_missing_digests",
+        "observed": {
+          "accepted": true
+        },
+        "stage": "pins"
+      },
+      {
+        "accepted": true,
+        "case": "pins_nonzero_failed_list",
+        "observed": {
+          "accepted": true
+        },
+        "stage": "pins"
+      },
+      {
+        "accepted": false,
+        "case": "pins_vbm_writes_nonzero",
+        "observed": {
+          "accepted": false,
+          "error": "incomplete saved declaration pins"
+        },
+        "stage": "pins"
+      },
+      {
+        "accepted": false,
+        "case": "pins_wrong_http_method",
+        "observed": {
+          "accepted": false,
+          "error": "invalid pin provenance"
+        },
+        "stage": "pins"
+      },
+      {
+        "accepted": false,
+        "case": "pins_non_gigalean_host",
+        "observed": {
+          "accepted": false,
+          "error": "invalid pin provenance"
+        },
+        "stage": "pins"
+      },
+      {
+        "accepted": true,
+        "case": "lean_alias_conclusion_assumed",
+        "observed": {
+          "accepted": true,
+          "mutations": 27,
+          "theorems": 27
+        },
+        "stage": "lean"
+      },
+      {
+        "accepted": false,
+        "case": "lean_sorry_injected",
+        "observed": {
+          "accepted": false,
+          "error": "forbidden Lean declaration or tactic"
+        },
+        "stage": "lean"
+      },
+      {
+        "accepted": false,
+        "case": "lean_axiom_injected",
+        "observed": {
+          "accepted": false,
+          "error": "forbidden Lean declaration or tactic"
+        },
+        "stage": "lean"
+      },
+      {
+        "accepted": false,
+        "case": "lean_native_decide_injected",
+        "observed": {
+          "accepted": false,
+          "error": "forbidden Lean declaration or tactic"
+        },
+        "stage": "lean"
+      },
+      {
+        "accepted": false,
+        "case": "lean_vacuous_false_premise",
+        "observed": {
+          "accepted": false,
+          "error": "mutation needs a proof error: dualPrimalObjective\n\n"
+        },
+        "stage": "lean"
+      },
+      {
+        "accepted": false,
+        "case": "custody_mirror_drift",
+        "observed": 1,
+        "stage": "custody"
+      },
+      {
+        "accepted": false,
+        "case": "custody_frozen_verdict_edit",
+        "observed": 1,
+        "stage": "custody"
+      },
+      {
+        "accepted": false,
+        "case": "reproduce_unsealed_evidence_edit",
+        "observed": 1,
+        "stage": "reproduce"
+      },
+      {
+        "accepted": true,
+        "case": "custody_resealed_dirty_report_edit",
+        "observed": 0,
+        "stage": "custody"
+      },
+      {
+        "accepted": true,
+        "case": "reproduce_resealed_spoofed_pins",
+        "observed": 0,
+        "stage": "reproduce"
+      },
+      {
+        "accepted": true,
+        "case": "reproduce_resealed_float_perturbation",
+        "observed": 0,
+        "stage": "reproduce"
+      },
+      {
+        "accepted": true,
+        "case": "reproduce_resealed_lean_alias_gap",
+        "observed": 0,
+        "stage": "reproduce"
+      },
+      {
+        "accepted": false,
+        "case": "reproduce_missing_manifest_key",
+        "observed": 1,
+        "stage": "reproduce"
+      }
+    ],
+    "rejected": 24,
+    "target_proof_semantic_gap": true,
+    "total": 41
+  },
+  "target_commit": "d0d3c7865657a8f517787b8b214d5a475ef354f7"
+}

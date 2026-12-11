@@ -1,0 +1,301 @@
+{
+  "audit_lean": {
+    "axioms": 0,
+    "file": "Wave59AuditX.lean",
+    "file_sha256": "1c6ee859626e3d8666b456286fda8d667d1e7cb96c98ce8fa84d589b1e8517f8",
+    "mutations": [
+      {
+        "new": ": n < 0",
+        "old": ": 0 < n",
+        "theorem": "zeroSumForcesNegOrZero"
+      },
+      {
+        "new": "p = 1 \u2227 q = 0",
+        "old": "p = 0 \u2227 q = 0",
+        "theorem": "zeroSumSingleSignedZero"
+      },
+      {
+        "new": ": p = 1",
+        "old": ": p = 0",
+        "theorem": "hankelZeroTailForcesZeroWeight"
+      },
+      {
+        "new": "w1 * h1 + w2 * h2 < 0",
+        "old": "0 < w1 * h1 + w2 * h2",
+        "theorem": "irConePosSum"
+      },
+      {
+        "new": "a + c * l2 \u2264 a + c * l1",
+        "old": "a + c * l1 \u2264 a + c * l2",
+        "theorem": "irLogUpperMonotone"
+      },
+      {
+        "new": "rhs \u2264 0",
+        "old": "\u00ac (rhs \u2264 0)",
+        "theorem": "dualZeroNullInfeasible"
+      },
+      {
+        "new": "s * (56 * 1761577) < s * (2496054 * 27)",
+        "old": "s * (2496054 * 27) < s * (56 * 1761577)",
+        "theorem": "jLeTwoCrossMulDeficit"
+      },
+      {
+        "new": "u * (b1 + b2) \u2264 (a1 + a2) * d",
+        "old": "(a1 + a2) * d \u2264 u * (b1 + b2)",
+        "theorem": "convexRatioUpperBound"
+      },
+      {
+        "new": "j * (j + 1) < 6",
+        "old": "6 < j * (j + 1)",
+        "theorem": "x4H0HighSpinStrictlyPos"
+      },
+      {
+        "new": "(j * (j + 1)) * (j * (j + 1)) + 596 < 50 * (j * (j + 1))",
+        "old": "50 * (j * (j + 1)) < (j * (j + 1)) * (j * (j + 1)) + 596",
+        "theorem": "x4H4HighSpinStrictlyPos"
+      },
+      {
+        "new": "k * (50 * 20) < k * (20 * 20 + 596)",
+        "old": "k * (20 * 20 + 596) < k * (50 * 20)",
+        "theorem": "x4H4SpinFourNegative"
+      },
+      {
+        "new": "k * (50 * 30) < k * (30 * 30 + 596)",
+        "old": "k * (30 * 30 + 596) < k * (50 * 30)",
+        "theorem": "x4H4SpinFiveNegative"
+      },
+      {
+        "new": "k * (2 * 3 - 6) = 1",
+        "old": "k * (2 * 3 - 6) = 0",
+        "theorem": "x4H0ZeroAtSpinTwo"
+      },
+      {
+        "new": ": d + e < d",
+        "old": ": d < d + e",
+        "theorem": "discPlusEikonalDominatesDisc"
+      },
+      {
+        "new": ": b \u2264 a * b",
+        "old": ": a * b \u2264 b",
+        "theorem": "unitarityAmplitudeBound"
+      },
+      {
+        "new": "x + ceil \u2264 x + pos",
+        "old": "x + pos \u2264 x + ceil",
+        "theorem": "x4UnitarityCeilingBound"
+      },
+      {
+        "new": ": pos < neg",
+        "old": ": neg < pos",
+        "theorem": "x4UnitarityOverflowObstructed"
+      },
+      {
+        "new": "m * (b + d) = m * b + d",
+        "old": "m * (b + d) = m * b + m * d",
+        "theorem": "eikonalBornSplitLinear"
+      },
+      {
+        "new": "c * (a * a) = c * (b * b) + 1",
+        "old": "c * (a * a) = c * (b * b)",
+        "theorem": "polyShiftZeroCutJump"
+      },
+      {
+        "new": "base + d * c2 = base + 1",
+        "old": "base + d * c2 = base",
+        "theorem": "higherMomentBlindToQuadratic"
+      },
+      {
+        "new": ": cut + hw2 \u2264 c2",
+        "old": ": c2 \u2264 cut + hw2",
+        "theorem": "cauchyArcIntervalTightening"
+      },
+      {
+        "new": "c * r2 \u2264 c * r1",
+        "old": "c * r1 \u2264 c * r2",
+        "theorem": "mlBoundMonotoneInLambda"
+      },
+      {
+        "new": "base + slope * l2 < base + slope * l1",
+        "old": "base + slope * l1 < base + slope * l2",
+        "theorem": "loopCutLogGrowth"
+      },
+      {
+        "new": "= AuditVerdict.confirmed",
+        "old": "= AuditVerdict.refuted",
+        "theorem": "verdictRefutedWhenCoreFails"
+      },
+      {
+        "new": "= AuditVerdict.amended",
+        "old": "= AuditVerdict.confirmed",
+        "theorem": "verdictConfirmedWhenZeroQuals"
+      },
+      {
+        "new": "= AuditVerdict.confirmed",
+        "old": "= AuditVerdict.amended",
+        "theorem": "verdictAmendedWhenTamperBypass"
+      },
+      {
+        "new": ": tot < rej",
+        "old": ": rej < tot",
+        "theorem": "tamperPartitionConservation"
+      },
+      {
+        "new": "r4 < r1 \u2227 r2 < r4 \u2227 r1 < r3",
+        "old": "r1 < r4 \u2227 r2 < r4 \u2227 r1 < r3",
+        "theorem": "regulatorsPairwiseDistinct"
+      }
+    ],
+    "mutations_killed": 28,
+    "temp_dir_cleaned": true,
+    "theorems": 28,
+    "version": "4.36.0",
+    "warnings": 0
+  },
+  "target_lean": {
+    "axioms": 0,
+    "file": "Wave59.lean",
+    "file_sha256": "b4ed5b43d51589929d54a5da1f433e37f05ab76d86fe806c13cdaab3198eed70",
+    "mutations": [
+      {
+        "new": "w * b \u2264 w * a",
+        "old": "w * a \u2264 w * b",
+        "theorem": "dualScale"
+      },
+      {
+        "new": "b + d \u2264 a + c",
+        "old": "a + c \u2264 b + d",
+        "theorem": "dualAdd"
+      },
+      {
+        "new": "v * b + w * d \u2264 v * a + w * c",
+        "old": "v * a + w * c \u2264 v * b + w * d",
+        "theorem": "dualTwoColumns"
+      },
+      {
+        "new": "b + k < a + k",
+        "old": "a + k < b + k",
+        "theorem": "dualStrictOffset"
+      },
+      {
+        "new": "obj + slack \u2264 obj",
+        "old": "obj \u2264 obj + slack",
+        "theorem": "dualPrimalObjective"
+      },
+      {
+        "new": "a + b < 0",
+        "old": "0 < a + b",
+        "theorem": "dualAggregateSlack"
+      },
+      {
+        "new": "p * q < 0",
+        "old": "0 < p * q",
+        "theorem": "smearPositive"
+      },
+      {
+        "new": "(q * k) * 0 = 1",
+        "old": "(q * k) * 0 = 0",
+        "theorem": "smearEndpointZero"
+      },
+      {
+        "new": "p * p * p < 0",
+        "old": "0 < p * p * p",
+        "theorem": "smearCubicPositive"
+      },
+      {
+        "new": "r + p * q < r",
+        "old": "r < r + p * q",
+        "theorem": "smearWeightedSum"
+      },
+      {
+        "new": "q * q \u2264 p * p",
+        "old": "p * p \u2264 q * q",
+        "theorem": "smearPowerOrdering"
+      },
+      {
+        "new": "= x * y + y",
+        "old": "= x * y + x",
+        "theorem": "smearPoleCancel"
+      },
+      {
+        "new": "k * (k + 1) \u2264 j * (j + 1)",
+        "old": "j * (j + 1) \u2264 k * (k + 1)",
+        "theorem": "spinCasimirMonotone"
+      },
+      {
+        "new": "2*k < 2*j",
+        "old": "2*j < 2*k",
+        "theorem": "spinResolutionMonotone"
+      },
+      {
+        "new": "n*m \u2264 n*(2*j)",
+        "old": "n*(2*j) \u2264 n*m",
+        "theorem": "impactThresholdScaled"
+      },
+      {
+        "new": "j*j \u2264 6*j",
+        "old": "6*j \u2264 j*j",
+        "theorem": "spinSameHelicityNull"
+      },
+      {
+        "new": "j + 4 \u2264 j",
+        "old": "j \u2264 j + 4",
+        "theorem": "spinShiftLower"
+      },
+      {
+        "new": "m*(m*w) \u2264 g*(m*w)",
+        "old": "g*(m*w) \u2264 m*(m*w)",
+        "theorem": "spinGapMoment"
+      },
+      {
+        "new": ": u \u2264 l",
+        "old": ": l \u2264 u",
+        "theorem": "intervalNonempty"
+      },
+      {
+        "new": ": x = l + 1",
+        "old": ": x = l",
+        "theorem": "intervalUnique"
+      },
+      {
+        "new": "x + k \u2264 l + k \u2227 x + k \u2264 u + k",
+        "old": "l + k \u2264 x + k \u2227 x + k \u2264 u + k",
+        "theorem": "intervalTranslate"
+      },
+      {
+        "new": ": b \u2264 x \u2227 x \u2264 a",
+        "old": ": a \u2264 x \u2227 x \u2264 b",
+        "theorem": "intervalIntersect"
+      },
+      {
+        "new": "p + q \u2264 p - q",
+        "old": "p - q \u2264 p + q",
+        "theorem": "intervalAbsForward"
+      },
+      {
+        "new": ": m = false",
+        "old": ": m = true",
+        "theorem": "verifyMass"
+      },
+      {
+        "new": ": s = false",
+        "old": ": s = true",
+        "theorem": "verifySpin"
+      },
+      {
+        "new": ": c = false",
+        "old": ": c = true",
+        "theorem": "verifyCrossing"
+      },
+      {
+        "new": "certified m s false = true",
+        "old": "certified m s false = false",
+        "theorem": "verifyFailClosed"
+      }
+    ],
+    "mutations_killed": 27,
+    "temp_dir_cleaned": true,
+    "theorems": 27,
+    "version": "4.36.0",
+    "warnings": 0
+  }
+}
