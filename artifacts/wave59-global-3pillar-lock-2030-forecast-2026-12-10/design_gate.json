@@ -1,0 +1,102 @@
+{
+  "allowed_verdicts": [
+    "THREE_PILLAR_INTERSECTION_CONSISTENT",
+    "THREE_PILLAR_INTERSECTION_TENSIONED",
+    "THREE_PILLAR_INTERSECTION_EMPTY",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "baseline_commit": "dcb589b52578da2f167aea38dc118fdf794c2d74",
+  "baseline_pr": 153,
+  "compute_policy": {
+    "max_paid_usd": 0,
+    "max_spark_launches": 0,
+    "max_vbm_writes": 0
+  },
+  "figures": {
+    "font_family": "Arial",
+    "max_count": 4,
+    "max_raster_images_in_pdf": 0,
+    "min_count": 2,
+    "required_dpi": 300,
+    "required_formats": [
+      "pdf",
+      "png",
+      "svg"
+    ]
+  },
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "forbidden_byte_sequences": [
+    [47, 85, 115, 101, 114, 115, 47],
+    [47, 117, 115, 101, 114, 115, 47],
+    [47, 104, 111, 109, 101, 47],
+    [47, 112, 114, 105, 118, 97, 116, 101, 47, 116, 109, 112, 47],
+    [47, 112, 114, 105, 118, 97, 116, 101, 47, 118, 97, 114, 47],
+    [47, 118, 111, 108, 117, 109, 101, 115, 47],
+    [47, 109, 110, 116, 47],
+    [111, 114, 120]
+  ],
+  "lane": "exploratory/wave59_global_3pillar_lock_2030_forecast",
+  "minimum_counterfactuals": 6,
+  "minimum_gigalean_pins": 4,
+  "minimum_lean_theorems": 24,
+  "minimum_tamper_kills": 25,
+  "mirror": "artifacts/wave59-global-3pillar-lock-2030-forecast-2026-12-10",
+  "pinned_baseline_inputs": {
+    "exploratory/wave53_hardening_schema_v5_r3/results/toe_parameter_card_v5.json": "d12f394a5e7d2796d73cc9d4b361edf7f48d1ede961e3849263fd958cc434b14",
+    "exploratory/wave57_audit_x_b1_sequestered_diamond_cc/results/probe2_s1_s2.json": "32748d1e827634b5877fc90a40b9c0c97956c6da55712eb849ea9cb231d8b734",
+    "exploratory/wave57_audit_x_b1_sequestered_diamond_cc/results/probe3_s3_cosmology.json": "1a4c81f8e638aeac457edc884bc6d826c9ccc5dc91ac0d4e2383ef4a6e1801d4",
+    "exploratory/wave57_audit_x_b5_master_holst_action_frg/results/frg.json": "3bbbd17b991f5c656a909a88fc70dcee91fe190e97ead4e60ab49ac72db686d5",
+    "exploratory/wave57_audit_x_b5_master_holst_action_frg/results/physics.json": "6a9445fd5a279f15e2ef0df61affa120f7c9fd80e044fb811c3c2c8dd721ea02",
+    "exploratory/wave58_einstein_diamond_equivalence_relational/results/diagnostics.json": "08287939180574af837bb38cb00275d10a7e8a565df149b080b9eb5b0f4545f7",
+    "exploratory/wave58_einstein_diamond_equivalence_relational/results/diamond.json": "745e8a85300f70c6df3d3511047b1b11027b490ee21fd769cb98bb7272ce48e2",
+    "exploratory/wave58_einstein_diamond_equivalence_relational/results/evidence.json": "ef300351b576e7d5230761d0bf26eeda94474794d32aedbd1390c31a36d10d0e",
+    "exploratory/wave58_einstein_lightbending_1loop_dispersion/results/evidence.json": "fc0a60cc4585d68e754a112e0dbf492d8495bfe0eddd52c55d64545657fe473b",
+    "exploratory/wave58_einstein_nonminimal_sequestered_de/results/evidence.json": "9cd5d89704c1046283ff36cf0954804644c02bb9987911795f16e51e37e315f1",
+    "exploratory/wave58_einstein_nonminimal_sequestered_de/results/orbifolds.json": "bf8ea4acf5dc6bc163c03b7312969f3f8e2f83c07ccf93296eadd8f832cc730b",
+    "paper5/paper5_ncqg.tex": "1e62ad6ed2421caec8d38e1468a86f28b25e8e0c73ec2ada6dcca90db8bdcc3e"
+  },
+  "policy": {
+    "INVALID_FAIL_CLOSED": "Triggered immediately on any schema, type-strictness, exact-Decimal, duplicate-key, undeclared-key, digest, custody, Lean, GigaLean, figure, tamper-count, compute-budget, or flag-vs-metric inconsistency.",
+    "THREE_PILLAR_INTERSECTION_CONSISTENT": "Triggered only if the Regge-UV core global intersection P1 intersect P2 intersect P3 is strictly non-empty with all core horizon, scattering, 2-loop RG, inflation, neutrino, Solar-System, and R1..R4 non-conflation gates passing AND zero active cross-pillar obstructions or tensions remain (1-loop AS fixed point exists, unscreened DESY5 closes CPL, unconditional Lorentz holds, c_2 and 2-graviton remainder fixed, and radiative CC resolved).",
+    "THREE_PILLAR_INTERSECTION_EMPTY": "Triggered if all verification and analysis integrity gates pass, while the core Regge-UV intersection P1 intersect P2 intersect P3 collapses to zero surviving volume or violates a core horizon, Regge-slope, 2-loop RG stability, inflation, neutrino-floor, Solar-System, or R1..R4 non-conflation requirement.",
+    "THREE_PILLAR_INTERSECTION_TENSIONED": "Triggered if all verification and analysis integrity gates pass and the Regge-UV core global intersection P1 intersect P2 intersect P3 has strictly positive surviving hyper-volume, while one or more documented cross-pillar hard obstructions or tensions remain active (1-loop AS/Holst FRG B_tot > 0 sign obstruction, DESI DR2 + DESY5 vs Cassini/LLR gap, conditional co-dressed Lorentz observer, open c_2(t)/2-graviton remainder, or radiative CC/Str(M^0) = -129 obstruction)."
+  },
+  "required_r_mass_dims": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 1,
+    "R4": 0
+  },
+  "required_r_slopes": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 1,
+    "R4": -2
+  },
+  "schema_version": 1,
+  "tolerances": {
+    "a_min_w411_max": 1200000.0,
+    "a_min_w411_min": 1150000.0,
+    "belle2_null_sigma_max": 1e-6,
+    "c2_open_width_threshold": 1.0,
+    "cassini_2sigma_max": 4.6e-5,
+    "desy5_cpl_closure_gap_max": 1.0,
+    "epsilon_l_codressed_max": 1.37e-6,
+    "epsilon_l_gate_max": 1.0e-5,
+    "hllhc_null_sigma_max": 1e-6,
+    "inflation_ns_max": 0.9733,
+    "inflation_ns_min": 0.9565,
+    "inflation_r_max": 0.036,
+    "lambda_sp_w48_max_gev": 4.05e16,
+    "lambda_sp_w48_min_gev": 3.95e16,
+    "llr_gdot_max_per_yr": 1.05e-13,
+    "regge_slope_strict_max": 2.0,
+    "superk_mu_floor_gev": 1.11e16
+  },
+  "track": "W59-GLOBAL-3PILLAR-SIMULTANEOUS-LOCK-AND-2030-FORECAST"
+}

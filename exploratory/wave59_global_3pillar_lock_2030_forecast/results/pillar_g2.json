@@ -1,0 +1,5222 @@
+{
+  "baselines": {
+    "c1a_n1_n_B": 39,
+    "c1a_n1_n_F": 168,
+    "c1a_n1_str_m0": -129,
+    "orbifold_10d_gap_to_target": 478,
+    "orbifold_10d_s3_a0": 349,
+    "orbifold_10d_s3_track1a_exhaustive_nogo": {
+      "all_negative_a0_even": true,
+      "all_odd_a0_positive": true,
+      "discrete_torsion_exists": false,
+      "distinct_a0_values": [
+        -326,
+        -272,
+        -218,
+        -164,
+        25,
+        133,
+        349
+      ],
+      "embeddings_hitting_neg129": 0,
+      "h2_s3_u1_trivial": true,
+      "level_matched_embeddings_scanned": 72,
+      "nearest_negative_even_a0": -164,
+      "nearest_positive_odd_a0": 25,
+      "partition_function_hamiltonian_max_err_95dps": 8.48e-94
+    },
+    "sm48_n_B": 28,
+    "sm48_n_F": 96,
+    "sm48_str_m0": -68,
+    "sm48_weyl_count": 48
+  },
+  "chiral_u1_diophantine_catalog": [
+    {
+      "charges_6Y": [
+        -20,
+        -14,
+        -1,
+        17,
+        18
+      ],
+      "n_weyl": 5,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -10,
+        -4,
+        -2,
+        7,
+        9
+      ],
+      "n_weyl": 5,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -9,
+        -5,
+        -1,
+        7,
+        8
+      ],
+      "n_weyl": 5,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -16,
+        -11,
+        -5,
+        4,
+        14,
+        14
+      ],
+      "n_weyl": 6,
+      "s3_compatible": true
+    },
+    {
+      "charges_6Y": [
+        -16,
+        -10,
+        -2,
+        1,
+        12,
+        15
+      ],
+      "n_weyl": 6,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -16,
+        -8,
+        -5,
+        3,
+        11,
+        15
+      ],
+      "n_weyl": 6,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -16,
+        -6,
+        -4,
+        1,
+        10,
+        15
+      ],
+      "n_weyl": 6,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -15,
+        -10,
+        -3,
+        2,
+        13,
+        13
+      ],
+      "n_weyl": 6,
+      "s3_compatible": true
+    },
+    {
+      "charges_6Y": [
+        -15,
+        -7,
+        -3,
+        1,
+        10,
+        14
+      ],
+      "n_weyl": 6,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -15,
+        -5,
+        -3,
+        -1,
+        11,
+        13
+      ],
+      "n_weyl": 6,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -13,
+        -8,
+        -3,
+        2,
+        10,
+        12
+      ],
+      "n_weyl": 6,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -13,
+        -5,
+        -2,
+        -1,
+        10,
+        11
+      ],
+      "n_weyl": 6,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -13,
+        -3,
+        -2,
+        -2,
+        8,
+        12
+      ],
+      "n_weyl": 6,
+      "s3_compatible": true
+    },
+    {
+      "charges_6Y": [
+        -12,
+        -8,
+        -6,
+        5,
+        10,
+        11
+      ],
+      "n_weyl": 6,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -11,
+        -5,
+        -4,
+        2,
+        8,
+        10
+      ],
+      "n_weyl": 6,
+      "s3_compatible": false
+    },
+    {
+      "charges_6Y": [
+        -11,
+        -5,
+        -1,
+        -1,
+        9,
+        9
+      ],
+      "n_weyl": 6,
+      "s3_compatible": true
+    },
+    {
+      "charges_6Y": [
+        -11,
+        -4,
+        -4,
+        1,
+        9,
+        9
+      ],
+      "n_weyl": 6,
+      "s3_compatible": true
+    },
+    {
+      "charges_6Y": [
+        -6,
+        -3,
+        -2,
+        1,
+        5,
+        5
+      ],
+      "n_weyl": 6,
+      "s3_compatible": true
+    },
+    {
+      "charges_6Y": [
+        -5,
+        -1,
+        -1,
+        -1,
+        4,
+        4
+      ],
+      "n_weyl": 6,
+      "s3_compatible": true
+    }
+  ],
+  "counts": {
+    "anomaly_free_families_count": 59,
+    "candidate_families_enumerated": 65,
+    "chiral_diophantine_solutions_checked": 19,
+    "negative_anomaly_controls_rejected": 6,
+    "perturbative_stable_s3_families_count": 45,
+    "str_zero_surviving_families_count": 8,
+    "target_neg129_surviving_families_count": 2
+  },
+  "families": [
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -417,
+      "Delta_a0_vs_target_neg129": 61,
+      "Delta_a0_vs_vacuum_zero": -68,
+      "Str_M0": -68,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 48,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            3.98,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.732563972775e+16,
+        "Str_M0": -68,
+        "W_species": 292,
+        "b1_exact": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          4.1,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 28,
+        "n_F": 96,
+        "n_S": 4,
+        "n_S_odd_real_reps": 0,
+        "n_V": 12,
+        "n_W": 48,
+        "parity_theorem_holds": true
+      },
+      "family_class": "baseline",
+      "name": "A01_SM48_baseline",
+      "notes": "Pure 48-Weyl Dirac SM without scalar stabilization",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.027251523045366367,
+          0.02156309391806245,
+          0.021421228835295694
+        ],
+        "higgs_stable_to_Lambda_sp": false,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": -0.00970121312464789,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": false,
+        "veltman_required_portal_lambda_HS": null,
+        "veltman_residual_after_portal": -3.421990397241667,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -416,
+      "Delta_a0_vs_target_neg129": 62,
+      "Delta_a0_vs_vacuum_zero": -67,
+      "Str_M0": -67,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 48,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            3.98,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.724481022429945e+16,
+        "Str_M0": -67,
+        "W_species": 293,
+        "b1_exact": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          4.1,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 96,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 48,
+        "parity_theorem_holds": true
+      },
+      "family_class": "baseline_stabilized",
+      "name": "A02_SM48_plus_1S_real",
+      "notes": "SM48 + 1 real singlet S (odd Str=-67)",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.027250690073002553,
+          0.02156349100898595,
+          0.021422107816154435
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -478,
+      "Delta_a0_vs_target_neg129": 0,
+      "Delta_a0_vs_vacuum_zero": -129,
+      "Str_M0": -129,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 84,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.46,
+            5.1,
+            12.0
+          ],
+          [
+            1.7,
+            59.166666666666664,
+            28.0
+          ],
+          [
+            1.5,
+            10.5,
+            50.0
+          ]
+        ],
+        "Lambda_sp_GeV": 3.9890272957338536e+16,
+        "Str_M0": -129,
+        "W_species": 411,
+        "b1_exact": [
+          "51/10",
+          "7/6",
+          "-3"
+        ],
+        "b1_float": [
+          5.1,
+          1.1666666666666667,
+          -3.0
+        ],
+        "n_B": 39,
+        "n_F": 168,
+        "n_S": 15,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 84,
+        "parity_theorem_holds": true
+      },
+      "family_class": "c1a_n1_benchmark",
+      "name": "A03_C1a_N1_canonical",
+      "notes": "Canonical C1a-N1 pure-Dirac NCQG benchmark (Str=-129, W=411)",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.029771642733175476,
+          0.031182347734454042,
+          0.030120823209279543
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.6221800722257577,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -349,
+      "Delta_a0_vs_target_neg129": 129,
+      "Delta_a0_vs_vacuum_zero": 0,
+      "Str_M0": 0,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 48,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            3.98,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.26222791013987e+16,
+        "Str_M0": 0,
+        "W_species": 360,
+        "b1_exact": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          4.1,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 96,
+        "n_F": 96,
+        "n_S": 72,
+        "n_S_odd_real_reps": 68,
+        "n_V": 12,
+        "n_W": 48,
+        "parity_theorem_holds": true
+      },
+      "family_class": "4d_str_zero_scalar",
+      "name": "B01_SM48_68S_real_S3",
+      "notes": "SM48 + 68 real S_3 singlets (1+1'+33*2): exact Str=0, Veltman-zeroable",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.027200565948315034,
+          0.02158741221079754,
+          0.021475154909365492
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.1006467763894608,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -349,
+      "Delta_a0_vs_target_neg129": 129,
+      "Delta_a0_vs_vacuum_zero": 0,
+      "Str_M0": 0,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 48,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            3.98,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.26222791013987e+16,
+        "Str_M0": 0,
+        "W_species": 360,
+        "b1_exact": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          4.1,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 96,
+        "n_F": 96,
+        "n_S": 72,
+        "n_S_odd_real_reps": 0,
+        "n_V": 12,
+        "n_W": 48,
+        "parity_theorem_holds": true
+      },
+      "family_class": "4d_str_zero_scalar",
+      "name": "B02_SM48_34S_complex_S3",
+      "notes": "SM48 + 34 complex S_3 singlets (17*2): exact Str=0",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.027200565948315034,
+          0.02158741221079754,
+          0.021475154909365492
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.1006467763894608,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -349,
+      "Delta_a0_vs_target_neg129": 129,
+      "Delta_a0_vs_vacuum_zero": 0,
+      "Str_M0": 0,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 48,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            7.04,
+            18.0,
+            8.8
+          ],
+          [
+            6.0,
+            42.666666666666664,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.26222791013987e+16,
+        "Str_M0": 0,
+        "W_species": 360,
+        "b1_exact": [
+          "29/5",
+          "-1/3",
+          "-7"
+        ],
+        "b1_float": [
+          5.8,
+          -0.3333333333333333,
+          -7.0
+        ],
+        "n_B": 96,
+        "n_F": 96,
+        "n_S": 72,
+        "n_S_odd_real_reps": 0,
+        "n_V": 12,
+        "n_W": 48,
+        "parity_theorem_holds": true
+      },
+      "family_class": "4d_str_zero_charged",
+      "name": "B03_SM48_17H_doublets",
+      "notes": "SM48 + 17 complex SU(2) doublets: Str=0, tests alpha_2 perturbativity",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.031990057847674336,
+          0.026973315524594078,
+          0.021476948047497134
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.1006467763894608,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -349,
+      "Delta_a0_vs_target_neg129": 129,
+      "Delta_a0_vs_vacuum_zero": 0,
+      "Str_M0": 0,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 48,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            3.98,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            117.83333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            58.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.26222791013987e+16,
+        "Str_M0": 0,
+        "W_species": 360,
+        "b1_exact": [
+          "41/10",
+          "5/6",
+          "-5"
+        ],
+        "b1_float": [
+          4.1,
+          0.8333333333333334,
+          -5.0
+        ],
+        "n_B": 96,
+        "n_F": 96,
+        "n_S": 72,
+        "n_S_odd_real_reps": 12,
+        "n_V": 12,
+        "n_W": 48,
+        "parity_theorem_holds": true
+      },
+      "family_class": "4d_str_zero_charged",
+      "name": "B04_SM48_4oct_12trip",
+      "notes": "SM48 + 4 real octets + 12 real SU(2) triplets: Str=0, tests Landau poles",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02720760108087224,
+          0.030447283020930447,
+          0.025267165748851246
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.1006467763894608,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -349,
+      "Delta_a0_vs_target_neg129": 129,
+      "Delta_a0_vs_vacuum_zero": 0,
+      "Str_M0": 0,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 84,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.46,
+            5.1,
+            12.0
+          ],
+          [
+            1.7,
+            59.166666666666664,
+            28.0
+          ],
+          [
+            1.5,
+            10.5,
+            50.0
+          ]
+        ],
+        "Lambda_sp_GeV": 3.4800945157639316e+16,
+        "Str_M0": 0,
+        "W_species": 540,
+        "b1_exact": [
+          "51/10",
+          "7/6",
+          "-3"
+        ],
+        "b1_float": [
+          5.1,
+          1.1666666666666667,
+          -3.0
+        ],
+        "n_B": 168,
+        "n_F": 168,
+        "n_S": 144,
+        "n_S_odd_real_reps": 130,
+        "n_V": 12,
+        "n_W": 84,
+        "parity_theorem_holds": true
+      },
+      "family_class": "4d_str_zero_c1a_completion",
+      "name": "B05_C1a_N1_129S_real_S3",
+      "notes": "C1a-N1 + 129 real S_3 singlets (1 + 64*2, ODD): exact Str=0, W=540",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.029672804189894996,
+          0.031153156994771405,
+          0.030177139926040816
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.04888557710345239,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -349,
+      "Delta_a0_vs_target_neg129": 129,
+      "Delta_a0_vs_vacuum_zero": 0,
+      "Str_M0": 0,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 84,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.46,
+            5.1,
+            12.0
+          ],
+          [
+            1.7,
+            460.5,
+            28.0
+          ],
+          [
+            1.5,
+            10.5,
+            50.0
+          ]
+        ],
+        "Lambda_sp_GeV": 3.4800945157639316e+16,
+        "Str_M0": 0,
+        "W_species": 540,
+        "b1_exact": [
+          "51/10",
+          "31/2",
+          "-3"
+        ],
+        "b1_float": [
+          5.1,
+          15.5,
+          -3.0
+        ],
+        "n_B": 168,
+        "n_F": 168,
+        "n_S": 144,
+        "n_S_odd_real_reps": 44,
+        "n_V": 12,
+        "n_W": 84,
+        "parity_theorem_holds": true
+      },
+      "family_class": "4d_str_zero_c1a_charged",
+      "name": "B06_C1a_N1_43_real_SU2_triplets",
+      "notes": "C1a-N1 + 43 real SU(2) triplets (+129 B, ODD): hits alpha_2 Landau pole",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02501602488833783,
+          0.9999999999999898,
+          0.03382833695548107
+        ],
+        "higgs_stable_to_Lambda_sp": false,
+        "max_alpha_to_Lambda_sp": 1.0,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": false,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.04888557710345239,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -350,
+      "Delta_a0_vs_target_neg129": 128,
+      "Delta_a0_vs_vacuum_zero": -1,
+      "Str_M0": -1,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 84,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.46,
+            5.1,
+            12.0
+          ],
+          [
+            1.7,
+            59.166666666666664,
+            28.0
+          ],
+          [
+            1.5,
+            10.5,
+            50.0
+          ]
+        ],
+        "Lambda_sp_GeV": 3.483321307848678e+16,
+        "Str_M0": -1,
+        "W_species": 539,
+        "b1_exact": [
+          "51/10",
+          "7/6",
+          "-3"
+        ],
+        "b1_float": [
+          5.1,
+          1.1666666666666667,
+          -3.0
+        ],
+        "n_B": 167,
+        "n_F": 168,
+        "n_S": 143,
+        "n_S_odd_real_reps": 129,
+        "n_V": 12,
+        "n_W": 84,
+        "parity_theorem_holds": true
+      },
+      "family_class": "4d_parity_control",
+      "name": "B07_C1a_N1_128S_even_parity_miss",
+      "notes": "C1a-N1 + 128 real scalars (EVEN): Str=-1, cannot hit 0 without odd scalar",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02967347311291649,
+          0.031153355019861183,
+          0.030176756824409505
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.0492372719027578,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -349,
+      "Delta_a0_vs_target_neg129": 129,
+      "Delta_a0_vs_vacuum_zero": 0,
+      "Str_M0": 0,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 64,
+        "witten_su2_doublets": 14,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            11.94,
+            8.1,
+            26.4
+          ],
+          [
+            2.7,
+            63.5,
+            36.0
+          ],
+          [
+            3.3,
+            13.5,
+            66.0
+          ]
+        ],
+        "Lambda_sp_GeV": 3.855330204249432e+16,
+        "Str_M0": 0,
+        "W_species": 440,
+        "b1_exact": [
+          "33/5",
+          "1",
+          "-3"
+        ],
+        "b1_float": [
+          6.6,
+          1.0,
+          -3.0
+        ],
+        "n_B": 128,
+        "n_F": 128,
+        "n_S": 104,
+        "n_S_odd_real_reps": 0,
+        "n_V": 12,
+        "n_W": 64,
+        "parity_theorem_holds": true
+      },
+      "family_class": "4d_susy_completion",
+      "name": "B08_SM48_N1_SUSY_Dirac",
+      "notes": "Minimal N=1 SUSY pure-Dirac SM48 (n_B=128, n_F=128, exact Str=0)",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.03484642424657908,
+          0.030774947974126117,
+          0.030295699386867603
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.06843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": 0,
+      "Delta_a0_vs_target_neg129": 478,
+      "Delta_a0_vs_vacuum_zero": 349,
+      "Str_M0": 349,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 84,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.46,
+            5.1,
+            12.0
+          ],
+          [
+            1.7,
+            59.166666666666664,
+            28.0
+          ],
+          [
+            1.5,
+            10.5,
+            50.0
+          ]
+        ],
+        "Lambda_sp_GeV": 2.712295719214893e+16,
+        "Str_M0": 349,
+        "W_species": 889,
+        "b1_exact": [
+          "51/10",
+          "7/6",
+          "-3"
+        ],
+        "b1_float": [
+          5.1,
+          1.1666666666666667,
+          -3.0
+        ],
+        "n_B": 517,
+        "n_F": 168,
+        "n_S": 493,
+        "n_S_odd_real_reps": 479,
+        "n_V": 12,
+        "n_W": 84,
+        "parity_theorem_holds": true
+      },
+      "family_class": "4d_orbifold_match",
+      "name": "B09_C1a_N1_plus_478S_orbifold_match",
+      "notes": "C1a-N1 + 478 real scalars reproducing 10D S_3 orbifold a0=+349",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.029493981769443907,
+          0.03109998938173596,
+          0.0302805257515992
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.013995870745364692,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -448,
+      "Delta_a0_vs_target_neg129": 30,
+      "Delta_a0_vs_vacuum_zero": -99,
+      "Str_M0": -99,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 64,
+        "witten_su2_doublets": 16,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            5.246666666666667,
+            3.3,
+            11.733333333333333
+          ],
+          [
+            1.1,
+            22.166666666666668,
+            16.0
+          ],
+          [
+            1.4666666666666666,
+            6.0,
+            -0.6666666666666666
+          ]
+        ],
+        "Lambda_sp_GeV": 4.379360828867236e+16,
+        "Str_M0": -99,
+        "W_species": 341,
+        "b1_exact": [
+          "163/30",
+          "-11/6",
+          "-17/3"
+        ],
+        "b1_float": [
+          5.433333333333334,
+          -1.8333333333333333,
+          -5.666666666666667
+        ],
+        "n_B": 29,
+        "n_F": 128,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 64,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_generation",
+      "name": "C01_SM48_4th_chiral_gen",
+      "notes": "4th chiral SM48 gen (breaks S_3 triplet structure, Str=-99)",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.03078524846801647,
+          0.023826806895934832,
+          0.02371172401271808
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -480,
+      "Delta_a0_vs_target_neg129": -2,
+      "Delta_a0_vs_vacuum_zero": -131,
+      "Str_M0": -131,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 80,
+        "witten_su2_doublets": 20,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            6.513333333333334,
+            3.9,
+            14.666666666666666
+          ],
+          [
+            1.3,
+            38.5,
+            20.0
+          ],
+          [
+            1.8333333333333333,
+            7.5,
+            24.666666666666668
+          ]
+        ],
+        "Lambda_sp_GeV": 4.100276256562645e+16,
+        "Str_M0": -131,
+        "W_species": 389,
+        "b1_exact": [
+          "203/30",
+          "-1/2",
+          "-13/3"
+        ],
+        "b1_float": [
+          6.766666666666667,
+          -0.5,
+          -4.333333333333333
+        ],
+        "n_B": 29,
+        "n_F": 160,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 80,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_generation",
+      "name": "C02_SM48_5th_chiral_gen",
+      "notes": "5 chiral SM48 gens",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.035352933735450176,
+          0.02660919690138651,
+          0.026538261635730098
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -512,
+      "Delta_a0_vs_target_neg129": -34,
+      "Delta_a0_vs_vacuum_zero": -163,
+      "Str_M0": -163,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 96,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            7.78,
+            4.5,
+            17.6
+          ],
+          [
+            1.5,
+            54.833333333333336,
+            24.0
+          ],
+          [
+            2.2,
+            9.0,
+            50.0
+          ]
+        ],
+        "Lambda_sp_GeV": 3.86854096896207e+16,
+        "Str_M0": -163,
+        "W_species": 437,
+        "b1_exact": [
+          "81/10",
+          "5/6",
+          "-3"
+        ],
+        "b1_float": [
+          8.1,
+          0.8333333333333334,
+          -3.0
+        ],
+        "n_B": 29,
+        "n_F": 192,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 96,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_generation",
+      "name": "C03_SM48_6th_chiral_gen_S3_doubled",
+      "notes": "6 chiral SM48 gens (S_3 doubled; tests SU(3) AF loss & U(1) Landau pole)",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.04149241407438125,
+          0.03012179230313722,
+          0.030128301214933772
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -426,
+      "Delta_a0_vs_target_neg129": 52,
+      "Delta_a0_vs_vacuum_zero": -77,
+      "Str_M0": -77,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 53,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            218.9322222222222,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.608000958549932e+16,
+        "Str_M0": -77,
+        "W_species": 308,
+        "b1_exact": [
+          "1579/90",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          17.544444444444444,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 106,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 53,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C04_chiral_U1_n5_nonS3",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-20, -14, -1, 17, 18]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          1.0000000000000187,
+          0.02245201569929728,
+          0.0234910105056627
+        ],
+        "higgs_stable_to_Lambda_sp": false,
+        "max_alpha_to_Lambda_sp": 1.0000000000000187,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": false,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -426,
+      "Delta_a0_vs_target_neg129": 52,
+      "Delta_a0_vs_vacuum_zero": -77,
+      "Str_M0": -77,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 53,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            14.665555555555555,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.608000958549932e+16,
+        "Str_M0": -77,
+        "W_species": 308,
+        "b1_exact": [
+          "619/90",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          6.877777777777778,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 106,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 53,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C05_chiral_U1_n5_nonS3",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-10, -4, -2, 7, 9]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.03594687282309869,
+          0.021569630516252894,
+          0.021435360824738327
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -426,
+      "Delta_a0_vs_target_neg129": 52,
+      "Delta_a0_vs_vacuum_zero": -77,
+      "Str_M0": -77,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 53,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            11.582222222222223,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.608000958549932e+16,
+        "Str_M0": -77,
+        "W_species": 308,
+        "b1_exact": [
+          "589/90",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          6.544444444444444,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 106,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 53,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C06_chiral_U1_n5_nonS3",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-9, -5, -1, 7, 8]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.034603169272362184,
+          0.021569581678747705,
+          0.021435301875063213
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            91.69666666666667,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "131/10",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          13.1,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C07_chiral_U1_n6_S3triplet",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-16, -11, -5, 4, 14, 14]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.14032758823108735,
+          0.021572759818594436,
+          0.021440274068922374
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.14032758823108735,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            85.5988888888889,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "1099/90",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          12.21111111111111,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C08_chiral_U1_n6_nonS3",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-16, -10, -2, 1, 12, 15]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.098715937587054,
+          0.02157220149508356,
+          0.021439600041110087
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            79.31555555555556,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "1069/90",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          11.877777777777778,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C09_chiral_U1_n6_nonS3",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-16, -8, -5, 3, 11, 15]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.0886327466185197,
+          0.021572035753880118,
+          0.021439399953359577
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            74.93222222222222,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "1003/90",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          11.144444444444444,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C10_chiral_U1_n6_nonS3",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-16, -6, -4, 1, 10, 15]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.07296761997335814,
+          0.021571741250241732,
+          0.021439044420723103
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            69.44888888888889,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "209/18",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          11.61111111111111,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C11_chiral_U1_n6_S3triplet",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-15, -10, -3, 2, 13, 13]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.08166695756461884,
+          0.021571912157672443,
+          0.02143925074453915
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            60.382222222222225,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "949/90",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          10.544444444444444,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C12_chiral_U1_n6_nonS3",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-15, -7, -3, 1, 10, 14]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.06341397172413259,
+          0.021571535647329595,
+          0.021438796212046765
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            56.49888888888889,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "919/90",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          10.21111111111111,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C13_chiral_U1_n6_nonS3",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-15, -5, -3, -1, 11, 13]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.059264462500623845,
+          0.02157143782075561,
+          0.02143867811370862
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            39.25222222222222,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "859/90",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          9.544444444444444,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C14_chiral_U1_n6_nonS3",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-13, -8, -3, 2, 10, 12]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.05222188147965583,
+          0.0215712589319101,
+          0.021438462155558655
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            33.89333333333333,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "263/30",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          8.766666666666667,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "chiral_u1_diophantine",
+      "name": "C15_chiral_U1_n6_nonS3",
+      "notes": "Chiral U(1)_Y Diophantine charges 6Y=[-13, -5, -2, -1, 10, 11]",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.04613896695213039,
+          0.021571087286351508,
+          0.021438254942031727
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -421,
+      "Delta_a0_vs_target_neg129": 57,
+      "Delta_a0_vs_vacuum_zero": -72,
+      "Str_M0": -72,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": false,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 50,
+        "witten_su2_doublets": 13,
+        "witten_su2_parity": 1
+      },
+      "dof": {
+        "B2_float": [
+          [
+            3.98,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            9.916666666666666,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.6846784511685144e+16,
+        "Str_M0": -72,
+        "W_species": 298,
+        "b1_exact": [
+          "41/10",
+          "-17/6",
+          "-7"
+        ],
+        "b1_float": [
+          4.1,
+          -2.8333333333333335,
+          -7.0
+        ],
+        "n_B": 28,
+        "n_F": 100,
+        "n_S": 4,
+        "n_S_odd_real_reps": 0,
+        "n_V": 12,
+        "n_W": 50,
+        "parity_theorem_holds": true
+      },
+      "family_class": "negative_control_anomaly",
+      "name": "C16_NEG_witten_single_doublet",
+      "notes": "Negative control: single SU(2) Weyl doublet (Witten parity=1)",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.027246721137711084,
+          0.02208214251793848,
+          0.021426616394875315
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": false,
+        "veltman_required_portal_lambda_HS": null,
+        "veltman_residual_after_portal": -3.421990397241667,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -429,
+      "Delta_a0_vs_target_neg129": 49,
+      "Delta_a0_vs_vacuum_zero": -80,
+      "Str_M0": -80,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": false,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 15,
+        "witten_su2_parity": 1
+      },
+      "dof": {
+        "B2_float": [
+          [
+            3.98,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            18.083333333333332,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.593112386645726e+16,
+        "Str_M0": -80,
+        "W_species": 310,
+        "b1_exact": [
+          "41/10",
+          "-13/6",
+          "-7"
+        ],
+        "b1_float": [
+          4.1,
+          -2.1666666666666665,
+          -7.0
+        ],
+        "n_B": 28,
+        "n_F": 108,
+        "n_S": 4,
+        "n_S_odd_real_reps": 0,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "negative_control_anomaly",
+      "name": "C17_NEG_witten_three_doublets",
+      "notes": "Negative control: 3 SU(2) Weyl doublets (S_3 triplet, Witten parity=1)",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.027237428458671723,
+          0.023198181089415244,
+          0.021437105122677314
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": false,
+        "veltman_required_portal_lambda_HS": null,
+        "veltman_residual_after_portal": -3.421990397241667,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -423,
+      "Delta_a0_vs_target_neg129": 55,
+      "Delta_a0_vs_vacuum_zero": -74,
+      "Str_M0": -74,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 1,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": false,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 51,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            3.98,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -19.666666666666668
+          ]
+        ],
+        "Lambda_sp_GeV": 4.661274415755177e+16,
+        "Str_M0": -74,
+        "W_species": 301,
+        "b1_exact": [
+          "41/10",
+          "-19/6",
+          "-20/3"
+        ],
+        "b1_float": [
+          4.1,
+          -3.1666666666666665,
+          -6.666666666666667
+        ],
+        "n_B": 28,
+        "n_F": 102,
+        "n_S": 4,
+        "n_S_odd_real_reps": 0,
+        "n_V": 12,
+        "n_W": 51,
+        "parity_theorem_holds": true
+      },
+      "family_class": "negative_control_anomaly",
+      "name": "C18_NEG_su3_cubed_chiral_quark",
+      "notes": "Negative control: single chiral color triplet ([SU(3)]^3 = +1)",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.027244792932258816,
+          0.021567182504830085,
+          0.021948147198095336
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": false,
+        "veltman_required_portal_lambda_HS": null,
+        "veltman_residual_after_portal": -3.421990397241667,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -419,
+      "Delta_a0_vs_target_neg129": 59,
+      "Delta_a0_vs_vacuum_zero": -70,
+      "Str_M0": -70,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 216,
+        "all_six_zero": false,
+        "grav_sq_U1_scaled": 6,
+        "total_weyl": 49,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.7,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.708438595727097e+16,
+        "Str_M0": -70,
+        "W_species": 295,
+        "b1_exact": [
+          "9/2",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          4.5,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 28,
+        "n_F": 98,
+        "n_S": 4,
+        "n_S_odd_real_reps": 0,
+        "n_V": 12,
+        "n_W": 49,
+        "parity_theorem_holds": true
+      },
+      "family_class": "negative_control_anomaly",
+      "name": "C19_NEG_u1_cubed_chiral_singlet",
+      "notes": "Negative control: single chiral charged lepton ([U(1)]^3 != 0)",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02823063783952617,
+          0.021564322949756954,
+          0.021423907328082813
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": false,
+        "veltman_required_portal_lambda_HS": null,
+        "veltman_residual_after_portal": -3.421990397241667,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -423,
+      "Delta_a0_vs_target_neg129": 55,
+      "Delta_a0_vs_vacuum_zero": -74,
+      "Str_M0": -74,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": -162,
+        "all_six_zero": false,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 51,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.79,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.661274415755177e+16,
+        "Str_M0": -74,
+        "W_species": 301,
+        "b1_exact": [
+          "47/10",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          4.7,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 28,
+        "n_F": 102,
+        "n_S": 4,
+        "n_S_odd_real_reps": 0,
+        "n_V": 12,
+        "n_W": 51,
+        "parity_theorem_holds": true
+      },
+      "family_class": "negative_control_anomaly",
+      "name": "C20_NEG_grav_u1_chiral_pair",
+      "notes": "Negative control: grav^2 U(1)=0 but [U(1)]^3 = -162 != 0",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.028740890934546303,
+          0.021566681600197195,
+          0.021429109698809228
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": false,
+        "veltman_required_portal_lambda_HS": null,
+        "veltman_residual_after_portal": -3.421990397241667,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -429,
+      "Delta_a0_vs_target_neg129": 49,
+      "Delta_a0_vs_vacuum_zero": -80,
+      "Str_M0": -80,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 6,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": -324,
+        "all_six_zero": false,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 14,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            5.6,
+            3.6,
+            8.8
+          ],
+          [
+            1.2,
+            14.0,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.593112386645726e+16,
+        "Str_M0": -80,
+        "W_species": 310,
+        "b1_exact": [
+          "53/10",
+          "-5/2",
+          "-7"
+        ],
+        "b1_float": [
+          5.3,
+          -2.5,
+          -7.0
+        ],
+        "n_B": 28,
+        "n_F": 108,
+        "n_S": 4,
+        "n_S_odd_real_reps": 0,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "negative_control_anomaly",
+      "name": "C21_NEG_su2_sq_u1_chiral",
+      "notes": "Negative control: Witten even but [SU(2)]^2 U(1) != 0",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.030406038040143683,
+          0.022629579653410246,
+          0.02143709619677839
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": false,
+        "veltman_required_portal_lambda_HS": null,
+        "veltman_residual_after_portal": -3.421990397241667,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": false,
+      "survives_all_4d_gates": false
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.033333333333333,
+            2.7,
+            9.866666666666667
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.2333333333333334,
+            4.5,
+            -13.333333333333334
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "131/30",
+          "-19/6",
+          "-19/3"
+        ],
+        "b1_float": [
+          4.366666666666666,
+          -3.1666666666666665,
+          -6.333333333333333
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D01_1D_VL",
+      "notes": "Vectorlike 4D family D01_1D_VL",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.027887029335143355,
+          0.021571589692183552,
+          0.02250244541511311
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -440,
+      "Delta_a0_vs_target_neg129": 38,
+      "Delta_a0_vs_vacuum_zero": -91,
+      "Str_M0": -91,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 60,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.086666666666667,
+            2.7,
+            10.933333333333334
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.3666666666666667,
+            4.5,
+            -0.6666666666666666
+          ]
+        ],
+        "Lambda_sp_GeV": 4.458512309594512e+16,
+        "Str_M0": -91,
+        "W_species": 329,
+        "b1_exact": [
+          "139/30",
+          "-19/6",
+          "-17/3"
+        ],
+        "b1_float": [
+          4.633333333333334,
+          -3.1666666666666665,
+          -5.666666666666667
+        ],
+        "n_B": 29,
+        "n_F": 120,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 60,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D02_2D_VL_S3doublet",
+      "notes": "Vectorlike 4D family D02_2D_VL_S3doublet",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02855322443693456,
+          0.021579385252479377,
+          0.023695887489979896
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -452,
+      "Delta_a0_vs_target_neg129": 26,
+      "Delta_a0_vs_vacuum_zero": -103,
+      "Str_M0": -103,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 66,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.14,
+            2.7,
+            12.0
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.5,
+            4.5,
+            12.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.341333821010528e+16,
+        "Str_M0": -103,
+        "W_species": 347,
+        "b1_exact": [
+          "49/10",
+          "-19/6",
+          "-5"
+        ],
+        "b1_float": [
+          4.9,
+          -3.1666666666666665,
+          -5.0
+        ],
+        "n_B": 29,
+        "n_F": 132,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 66,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D03_3D_VL_S3triplet",
+      "notes": "Vectorlike 4D family D03_3D_VL_S3triplet",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.029251549391931808,
+          0.021586929397081515,
+          0.02502195908370518
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.833333333333333,
+            2.7,
+            13.066666666666666
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.6333333333333333,
+            4.5,
+            -13.333333333333334
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "31/6",
+          "-19/6",
+          "-19/3"
+        ],
+        "b1_float": [
+          5.166666666666667,
+          -3.1666666666666665,
+          -6.333333333333333
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D04_1U_VL",
+      "notes": "Vectorlike 4D family D04_1U_VL",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.0300393816901644,
+          0.021571681433028525,
+          0.022503826626918296
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -440,
+      "Delta_a0_vs_target_neg129": 38,
+      "Delta_a0_vs_vacuum_zero": -91,
+      "Str_M0": -91,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 60,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            5.6866666666666665,
+            2.7,
+            17.333333333333332
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            2.1666666666666665,
+            4.5,
+            -0.6666666666666666
+          ]
+        ],
+        "Lambda_sp_GeV": 4.458512309594512e+16,
+        "Str_M0": -91,
+        "W_species": 329,
+        "b1_exact": [
+          "187/30",
+          "-19/6",
+          "-17/3"
+        ],
+        "b1_float": [
+          6.233333333333333,
+          -3.1666666666666665,
+          -5.666666666666667
+        ],
+        "n_B": 29,
+        "n_F": 120,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 60,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D05_2U_VL_S3doublet",
+      "notes": "Vectorlike 4D family D05_2U_VL_S3doublet",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.033457320829293015,
+          0.021579584316238448,
+          0.02369915077440059
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -440,
+      "Delta_a0_vs_target_neg129": 38,
+      "Delta_a0_vs_vacuum_zero": -91,
+      "Str_M0": -91,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 60,
+        "witten_su2_doublets": 18,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            3.986666666666667,
+            3.0,
+            9.333333333333334
+          ],
+          [
+            1.0,
+            30.333333333333332,
+            20.0
+          ],
+          [
+            1.1666666666666667,
+            7.5,
+            -0.6666666666666666
+          ]
+        ],
+        "Lambda_sp_GeV": 4.458512309594512e+16,
+        "Str_M0": -91,
+        "W_species": 329,
+        "b1_exact": [
+          "127/30",
+          "-7/6",
+          "-17/3"
+        ],
+        "b1_float": [
+          4.233333333333333,
+          -1.1666666666666667,
+          -5.666666666666667
+        ],
+        "n_B": 29,
+        "n_F": 120,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 60,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D06_1Q_VL",
+      "notes": "Vectorlike 4D family D06_1Q_VL",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02754802919390359,
+          0.0251425953886528,
+          0.02370759990979901
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -464,
+      "Delta_a0_vs_target_neg129": 14,
+      "Delta_a0_vs_vacuum_zero": -115,
+      "Str_M0": -115,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 72,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            3.993333333333333,
+            3.3,
+            9.866666666666667
+          ],
+          [
+            1.1,
+            54.833333333333336,
+            28.0
+          ],
+          [
+            1.2333333333333334,
+            10.5,
+            24.666666666666668
+          ]
+        ],
+        "Lambda_sp_GeV": 4.232933900396546e+16,
+        "Str_M0": -115,
+        "W_species": 365,
+        "b1_exact": [
+          "131/30",
+          "5/6",
+          "-13/3"
+        ],
+        "b1_float": [
+          4.366666666666666,
+          0.8333333333333334,
+          -4.333333333333333
+        ],
+        "n_B": 29,
+        "n_F": 144,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 72,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D07_2Q_VL_S3doublet",
+      "notes": "Vectorlike 4D family D07_2Q_VL_S3doublet",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02785467656791456,
+          0.030148873187982175,
+          0.026537291290152993
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -488,
+      "Delta_a0_vs_target_neg129": -10,
+      "Delta_a0_vs_vacuum_zero": -139,
+      "Str_M0": -139,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 84,
+        "witten_su2_doublets": 30,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.0,
+            3.6,
+            10.4
+          ],
+          [
+            1.2,
+            79.33333333333333,
+            36.0
+          ],
+          [
+            1.3,
+            13.5,
+            50.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.0384595075588264e+16,
+        "Str_M0": -139,
+        "W_species": 401,
+        "b1_exact": [
+          "9/2",
+          "17/6",
+          "-3"
+        ],
+        "b1_float": [
+          4.5,
+          2.8333333333333335,
+          -3.0
+        ],
+        "n_B": 29,
+        "n_F": 168,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 84,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D08_3Q_VL_S3triplet",
+      "notes": "Vectorlike 4D family D08_3Q_VL_S3triplet",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.028171230528168133,
+          0.03767966708850913,
+          0.03014319011695325
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -512,
+      "Delta_a0_vs_target_neg129": -34,
+      "Delta_a0_vs_vacuum_zero": -163,
+      "Str_M0": -163,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 96,
+        "witten_su2_doublets": 36,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.006666666666667,
+            3.9,
+            10.933333333333334
+          ],
+          [
+            1.3,
+            103.83333333333333,
+            44.0
+          ],
+          [
+            1.3666666666666667,
+            16.5,
+            75.33333333333333
+          ]
+        ],
+        "Lambda_sp_GeV": 3.86854096896207e+16,
+        "Str_M0": -163,
+        "W_species": 437,
+        "b1_exact": [
+          "139/30",
+          "29/6",
+          "-5/3"
+        ],
+        "b1_float": [
+          4.633333333333334,
+          4.833333333333333,
+          -1.6666666666666667
+        ],
+        "n_B": 29,
+        "n_F": 192,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 96,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D09_4Q_VL_landau_test",
+      "notes": "Vectorlike 4D family D09_4Q_VL_landau_test",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.028498833373146074,
+          0.050376836287612435,
+          0.034915198541454105
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -424,
+      "Delta_a0_vs_target_neg129": 54,
+      "Delta_a0_vs_vacuum_zero": -75,
+      "Str_M0": -75,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 52,
+        "witten_su2_doublets": 14,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.16,
+            3.6,
+            8.8
+          ],
+          [
+            1.2,
+            14.0,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.6306078037730936e+16,
+        "Str_M0": -75,
+        "W_species": 305,
+        "b1_exact": [
+          "9/2",
+          "-5/2",
+          "-7"
+        ],
+        "b1_float": [
+          4.5,
+          -2.5,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 104,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 52,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D10_1L_VL",
+      "notes": "Vectorlike 4D family D10_1L_VL",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.028223343297507992,
+          0.022627821124104216,
+          0.021432803192947686
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -432,
+      "Delta_a0_vs_target_neg129": 46,
+      "Delta_a0_vs_vacuum_zero": -83,
+      "Str_M0": -83,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 56,
+        "witten_su2_doublets": 16,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.34,
+            4.5,
+            8.8
+          ],
+          [
+            1.5,
+            22.166666666666668,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.542116695821205e+16,
+        "Str_M0": -83,
+        "W_species": 317,
+        "b1_exact": [
+          "49/10",
+          "-11/6",
+          "-7"
+        ],
+        "b1_float": [
+          4.9,
+          -1.8333333333333333,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 112,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 56,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D11_2L_VL_S3doublet",
+      "notes": "Vectorlike 4D family D11_2L_VL_S3doublet",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.029266645895125815,
+          0.02380167872907961,
+          0.021443134066368684
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -440,
+      "Delta_a0_vs_target_neg129": 38,
+      "Delta_a0_vs_vacuum_zero": -91,
+      "Str_M0": -91,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 60,
+        "witten_su2_doublets": 18,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.52,
+            5.4,
+            8.8
+          ],
+          [
+            1.8,
+            30.333333333333332,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.458512309594512e+16,
+        "Str_M0": -91,
+        "W_species": 329,
+        "b1_exact": [
+          "53/10",
+          "-7/6",
+          "-7"
+        ],
+        "b1_float": [
+          5.3,
+          -1.1666666666666667,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 120,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 60,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D12_3L_VL_S3triplet",
+      "notes": "Vectorlike 4D family D12_3L_VL_S3triplet",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.03038871061797064,
+          0.02510323717889327,
+          0.021453131915925846
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -420,
+      "Delta_a0_vs_target_neg129": 58,
+      "Delta_a0_vs_vacuum_zero": -71,
+      "Str_M0": -71,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 50,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            5.42,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.6768379796464216e+16,
+        "Str_M0": -71,
+        "W_species": 299,
+        "b1_exact": [
+          "49/10",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          4.9,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 100,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 50,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D13_1E_VL",
+      "notes": "Vectorlike 4D family D13_1E_VL",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.029281222708455214,
+          0.021565930465494938,
+          0.02142742295247806
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            8.3,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "13/2",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          6.5,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D14_3E_VL_S3triplet",
+      "notes": "Vectorlike 4D family D14_3E_VL_S3triplet",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.03440331990065678,
+          0.021570699803097112,
+          0.021437787166773862
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -428,
+      "Delta_a0_vs_target_neg129": 50,
+      "Delta_a0_vs_vacuum_zero": -79,
+      "Str_M0": -79,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 54,
+        "witten_su2_doublets": 12,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            3.98,
+            2.7,
+            8.8
+          ],
+          [
+            0.9,
+            5.833333333333333,
+            12.0
+          ],
+          [
+            1.1,
+            4.5,
+            -26.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.585722015991121e+16,
+        "Str_M0": -79,
+        "W_species": 311,
+        "b1_exact": [
+          "41/10",
+          "-19/6",
+          "-7"
+        ],
+        "b1_float": [
+          4.1,
+          -3.1666666666666665,
+          -7.0
+        ],
+        "n_B": 29,
+        "n_F": 108,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 54,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D15_3N_sterile_VL_S3",
+      "notes": "Vectorlike 4D family D15_3N_sterile_VL_S3",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02723615940739849,
+          0.021570411151150267,
+          0.021437438703278484
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -436,
+      "Delta_a0_vs_target_neg129": 42,
+      "Delta_a0_vs_vacuum_zero": -87,
+      "Str_M0": -87,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 58,
+        "witten_su2_doublets": 14,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.213333333333333,
+            3.6,
+            9.866666666666667
+          ],
+          [
+            1.2,
+            14.0,
+            12.0
+          ],
+          [
+            1.2333333333333334,
+            4.5,
+            -13.333333333333334
+          ]
+        ],
+        "Lambda_sp_GeV": 4.499732098276217e+16,
+        "Str_M0": -87,
+        "W_species": 323,
+        "b1_exact": [
+          "143/30",
+          "-5/2",
+          "-19/3"
+        ],
+        "b1_float": [
+          4.766666666666667,
+          -2.5,
+          -6.333333333333333
+        ],
+        "n_B": 29,
+        "n_F": 116,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 58,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D16_SU5_1x_5_5bar",
+      "notes": "Vectorlike 4D family D16_SU5_1x_5_5bar",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02890492528865535,
+          0.02263486267436835,
+          0.02251255791870687
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -456,
+      "Delta_a0_vs_target_neg129": 22,
+      "Delta_a0_vs_vacuum_zero": -107,
+      "Str_M0": -107,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 68,
+        "witten_su2_doublets": 16,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.446666666666666,
+            4.5,
+            10.933333333333334
+          ],
+          [
+            1.5,
+            22.166666666666668,
+            12.0
+          ],
+          [
+            1.3666666666666667,
+            4.5,
+            -0.6666666666666666
+          ]
+        ],
+        "Lambda_sp_GeV": 4.304280507590104e+16,
+        "Str_M0": -107,
+        "W_species": 353,
+        "b1_exact": [
+          "163/30",
+          "-11/6",
+          "-17/3"
+        ],
+        "b1_float": [
+          5.433333333333334,
+          -1.8333333333333333,
+          -5.666666666666667
+        ],
+        "n_B": 29,
+        "n_F": 136,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 68,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D17_SU5_2x_5_5bar_S3",
+      "notes": "Vectorlike 4D family D17_SU5_2x_5_5bar_S3",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.03076767627652904,
+          0.0238132828458625,
+          0.02371469203958598
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -476,
+      "Delta_a0_vs_target_neg129": 2,
+      "Delta_a0_vs_vacuum_zero": -127,
+      "Str_M0": -127,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 78,
+        "witten_su2_doublets": 18,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.68,
+            5.4,
+            12.0
+          ],
+          [
+            1.8,
+            30.333333333333332,
+            12.0
+          ],
+          [
+            1.5,
+            4.5,
+            12.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.1322684938988024e+16,
+        "Str_M0": -127,
+        "W_species": 383,
+        "b1_exact": [
+          "61/10",
+          "-7/6",
+          "-5"
+        ],
+        "b1_float": [
+          6.1,
+          -1.1666666666666667,
+          -5.0
+        ],
+        "n_B": 29,
+        "n_F": 156,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 78,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D18_SU5_3x_5_5bar_S3",
+      "notes": "Vectorlike 4D family D18_SU5_3x_5_5bar_S3",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.03288187497711797,
+          0.025116768577744267,
+          0.025048151308941724
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -456,
+      "Delta_a0_vs_target_neg129": 22,
+      "Delta_a0_vs_vacuum_zero": -107,
+      "Str_M0": -107,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 68,
+        "witten_su2_doublets": 18,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            6.28,
+            3.0,
+            13.6
+          ],
+          [
+            1.0,
+            30.333333333333332,
+            20.0
+          ],
+          [
+            1.7,
+            7.5,
+            12.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.304280507590104e+16,
+        "Str_M0": -107,
+        "W_species": 353,
+        "b1_exact": [
+          "61/10",
+          "-7/6",
+          "-5"
+        ],
+        "b1_float": [
+          6.1,
+          -1.1666666666666667,
+          -5.0
+        ],
+        "n_B": 29,
+        "n_F": 136,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 68,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D19_SU5_1x_10_10bar",
+      "notes": "Vectorlike 4D family D19_SU5_1x_10_10bar",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.03293292124980299,
+          0.025149693219891064,
+          0.0250412219462943
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -496,
+      "Delta_a0_vs_target_neg129": -18,
+      "Delta_a0_vs_vacuum_zero": -147,
+      "Str_M0": -147,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 88,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            8.58,
+            3.3,
+            18.4
+          ],
+          [
+            1.1,
+            54.833333333333336,
+            28.0
+          ],
+          [
+            2.3,
+            10.5,
+            50.0
+          ]
+        ],
+        "Lambda_sp_GeV": 3.9793569123067176e+16,
+        "Str_M0": -147,
+        "W_species": 413,
+        "b1_exact": [
+          "81/10",
+          "5/6",
+          "-3"
+        ],
+        "b1_float": [
+          8.1,
+          0.8333333333333334,
+          -3.0
+        ],
+        "n_B": 29,
+        "n_F": 176,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 88,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D20_SU5_2x_10_10bar_S3",
+      "notes": "Vectorlike 4D family D20_SU5_2x_10_10bar_S3",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.041562881979060926,
+          0.030155617059783788,
+          0.03012722879066505
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -452,
+      "Delta_a0_vs_target_neg129": 26,
+      "Delta_a0_vs_vacuum_zero": -103,
+      "Str_M0": -103,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 66,
+        "witten_su2_doublets": 18,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.04,
+            3.0,
+            10.4
+          ],
+          [
+            1.0,
+            30.333333333333332,
+            20.0
+          ],
+          [
+            1.3,
+            7.5,
+            12.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.341333821010528e+16,
+        "Str_M0": -103,
+        "W_species": 347,
+        "b1_exact": [
+          "9/2",
+          "-7/6",
+          "-5"
+        ],
+        "b1_float": [
+          4.5,
+          -1.1666666666666667,
+          -5.0
+        ],
+        "n_B": 29,
+        "n_F": 132,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 66,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D21_1Q_1D_VL",
+      "notes": "Vectorlike 4D family D21_1Q_1D_VL",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02819853528744028,
+          0.025148482275597607,
+          0.025034999868699746
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -488,
+      "Delta_a0_vs_target_neg129": -10,
+      "Delta_a0_vs_vacuum_zero": -139,
+      "Str_M0": -139,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 84,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.1,
+            3.3,
+            12.0
+          ],
+          [
+            1.1,
+            54.833333333333336,
+            28.0
+          ],
+          [
+            1.5,
+            10.5,
+            50.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.0384595075588264e+16,
+        "Str_M0": -139,
+        "W_species": 401,
+        "b1_exact": [
+          "49/10",
+          "5/6",
+          "-3"
+        ],
+        "b1_float": [
+          4.9,
+          0.8333333333333334,
+          -3.0
+        ],
+        "n_B": 29,
+        "n_F": 168,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 84,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D22_2Q_2D_no_Phi",
+      "notes": "Vectorlike 4D family D22_2Q_2D_no_Phi",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.029217790303925528,
+          0.03015673373122283,
+          0.03011452741135649
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -524,
+      "Delta_a0_vs_target_neg129": -46,
+      "Delta_a0_vs_vacuum_zero": -175,
+      "Str_M0": -175,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 102,
+        "witten_su2_doublets": 30,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.16,
+            3.6,
+            13.6
+          ],
+          [
+            1.2,
+            79.33333333333333,
+            36.0
+          ],
+          [
+            1.7,
+            13.5,
+            88.0
+          ]
+        ],
+        "Lambda_sp_GeV": 3.791248231014063e+16,
+        "Str_M0": -175,
+        "W_species": 455,
+        "b1_exact": [
+          "53/10",
+          "17/6",
+          "-1"
+        ],
+        "b1_float": [
+          5.3,
+          2.8333333333333335,
+          -1.0
+        ],
+        "n_B": 29,
+        "n_F": 204,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 102,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D23_3Q_3D_S3triplet",
+      "notes": "Vectorlike 4D family D23_3Q_3D_S3triplet",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.030318863360442906,
+          0.03769142673748562,
+          0.03784178032825464
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -464,
+      "Delta_a0_vs_target_neg129": 14,
+      "Delta_a0_vs_vacuum_zero": -115,
+      "Str_M0": -115,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 72,
+        "witten_su2_doublets": 20,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            5.66,
+            3.9,
+            10.4
+          ],
+          [
+            1.3,
+            38.5,
+            20.0
+          ],
+          [
+            1.3,
+            7.5,
+            12.0
+          ]
+        ],
+        "Lambda_sp_GeV": 4.232933900396546e+16,
+        "Str_M0": -115,
+        "W_species": 365,
+        "b1_exact": [
+          "57/10",
+          "-1/2",
+          "-5"
+        ],
+        "b1_float": [
+          5.7,
+          -0.5,
+          -5.0
+        ],
+        "n_B": 29,
+        "n_F": 144,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 72,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D24_1Q_1D_1L_1E_VL",
+      "notes": "Vectorlike 4D family D24_1Q_1D_1L_1E_VL",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.03157639602805889,
+          0.026603927044930534,
+          0.02504869047440504
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -476,
+      "Delta_a0_vs_target_neg129": 2,
+      "Delta_a0_vs_vacuum_zero": -127,
+      "Str_M0": -127,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 78,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.046666666666667,
+            3.3,
+            10.933333333333334
+          ],
+          [
+            1.1,
+            54.833333333333336,
+            28.0
+          ],
+          [
+            1.3666666666666667,
+            10.5,
+            37.333333333333336
+          ]
+        ],
+        "Lambda_sp_GeV": 4.1322684938988024e+16,
+        "Str_M0": -127,
+        "W_species": 383,
+        "b1_exact": [
+          "139/30",
+          "5/6",
+          "-11/3"
+        ],
+        "b1_float": [
+          4.633333333333334,
+          0.8333333333333334,
+          -3.6666666666666665
+        ],
+        "n_B": 29,
+        "n_F": 156,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 78,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D25_2Q_1D_VL",
+      "notes": "Vectorlike 4D family D25_2Q_1D_VL",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.028520076836923834,
+          0.030152407220159178,
+          0.02821203877882562
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -464,
+      "Delta_a0_vs_target_neg129": 14,
+      "Delta_a0_vs_vacuum_zero": -115,
+      "Str_M0": -115,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 72,
+        "witten_su2_doublets": 18,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.093333333333334,
+            3.0,
+            11.466666666666667
+          ],
+          [
+            1.0,
+            30.333333333333332,
+            20.0
+          ],
+          [
+            1.4333333333333333,
+            7.5,
+            24.666666666666668
+          ]
+        ],
+        "Lambda_sp_GeV": 4.232933900396546e+16,
+        "Str_M0": -115,
+        "W_species": 365,
+        "b1_exact": [
+          "143/30",
+          "-7/6",
+          "-13/3"
+        ],
+        "b1_float": [
+          4.766666666666667,
+          -1.1666666666666667,
+          -4.333333333333333
+        ],
+        "n_B": 29,
+        "n_F": 144,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 72,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D26_1Q_2D_VL",
+      "notes": "Vectorlike 4D family D26_1Q_2D_VL",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.028880066560483898,
+          0.02515446163215476,
+          0.02651957032870619
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -456,
+      "Delta_a0_vs_target_neg129": 22,
+      "Delta_a0_vs_vacuum_zero": -107,
+      "Str_M0": -107,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 72,
+        "witten_su2_doublets": 18,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.453333333333333,
+            4.8,
+            11.466666666666667
+          ],
+          [
+            1.6,
+            34.666666666666664,
+            20.0
+          ],
+          [
+            1.4333333333333333,
+            7.5,
+            24.666666666666668
+          ]
+        ],
+        "Lambda_sp_GeV": 4.187294465484031e+16,
+        "Str_M0": -107,
+        "W_species": 373,
+        "b1_exact": [
+          "149/30",
+          "-5/6",
+          "-13/3"
+        ],
+        "b1_float": [
+          4.966666666666667,
+          -0.8333333333333334,
+          -4.333333333333333
+        ],
+        "n_B": 37,
+        "n_F": 144,
+        "n_S": 13,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 72,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D27_1Q_2D_2Phi_S3",
+      "notes": "Vectorlike 4D family D27_1Q_2D_2Phi_S3",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02942252658352875,
+          0.025864017554467586,
+          0.02652530013915043
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.7604423104981483,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -476,
+      "Delta_a0_vs_target_neg129": 2,
+      "Delta_a0_vs_vacuum_zero": -127,
+      "Str_M0": -127,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 84,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.64,
+            6.0,
+            12.0
+          ],
+          [
+            2.0,
+            61.333333333333336,
+            28.0
+          ],
+          [
+            1.5,
+            10.5,
+            50.0
+          ]
+        ],
+        "Lambda_sp_GeV": 3.9793569123067176e+16,
+        "Str_M0": -127,
+        "W_species": 413,
+        "b1_exact": [
+          "26/5",
+          "4/3",
+          "-3"
+        ],
+        "b1_float": [
+          5.2,
+          1.3333333333333333,
+          -3.0
+        ],
+        "n_B": 41,
+        "n_F": 168,
+        "n_S": 17,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 84,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D28_2Q_2D_3Phi_S3",
+      "notes": "Vectorlike 4D family D28_2Q_2D_3Phi_S3",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.030059235360662132,
+          0.03172272396412306,
+          0.030122454831013525
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.5264600611141026,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -464,
+      "Delta_a0_vs_target_neg129": 14,
+      "Delta_a0_vs_vacuum_zero": -115,
+      "Str_M0": -115,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 72,
+        "witten_su2_doublets": 18,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.8933333333333335,
+            3.0,
+            14.666666666666666
+          ],
+          [
+            1.0,
+            30.333333333333332,
+            20.0
+          ],
+          [
+            1.8333333333333333,
+            7.5,
+            24.666666666666668
+          ]
+        ],
+        "Lambda_sp_GeV": 4.232933900396546e+16,
+        "Str_M0": -115,
+        "W_species": 365,
+        "b1_exact": [
+          "167/30",
+          "-7/6",
+          "-13/3"
+        ],
+        "b1_float": [
+          5.566666666666666,
+          -1.1666666666666667,
+          -4.333333333333333
+        ],
+        "n_B": 29,
+        "n_F": 144,
+        "n_S": 5,
+        "n_S_odd_real_reps": 1,
+        "n_V": 12,
+        "n_W": 72,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D29_1Q_1U_1D_VL",
+      "notes": "Vectorlike 4D family D29_1Q_1U_1D_VL",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.031187101519457788,
+          0.025154607181121866,
+          0.02652155744604087
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 6.843980794483334,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -349,
+      "Delta_a0_vs_target_neg129": 129,
+      "Delta_a0_vs_vacuum_zero": 0,
+      "Str_M0": 0,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 66,
+        "witten_su2_doublets": 18,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.04,
+            3.0,
+            10.4
+          ],
+          [
+            1.0,
+            30.333333333333332,
+            20.0
+          ],
+          [
+            1.3,
+            7.5,
+            12.0
+          ]
+        ],
+        "Lambda_sp_GeV": 3.812252537067846e+16,
+        "Str_M0": 0,
+        "W_species": 450,
+        "b1_exact": [
+          "9/2",
+          "-7/6",
+          "-5"
+        ],
+        "b1_float": [
+          4.5,
+          -1.1666666666666667,
+          -5.0
+        ],
+        "n_B": 132,
+        "n_F": 132,
+        "n_S": 108,
+        "n_S_odd_real_reps": 104,
+        "n_V": 12,
+        "n_W": 66,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D30_1Q_1D_103S_str0",
+      "notes": "Vectorlike 4D family D30_1Q_1D_103S_str0",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02812415867911182,
+          0.02516242534508196,
+          0.025099466598738296
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.06580750763926282,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -349,
+      "Delta_a0_vs_target_neg129": 129,
+      "Delta_a0_vs_vacuum_zero": 0,
+      "Str_M0": 0,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 58,
+        "witten_su2_doublets": 14,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.213333333333333,
+            3.6,
+            9.866666666666667
+          ],
+          [
+            1.2,
+            14.0,
+            12.0
+          ],
+          [
+            1.2333333333333334,
+            4.5,
+            -13.333333333333334
+          ]
+        ],
+        "Lambda_sp_GeV": 3.993889000518931e+16,
+        "Str_M0": 0,
+        "W_species": 410,
+        "b1_exact": [
+          "143/30",
+          "-5/2",
+          "-19/3"
+        ],
+        "b1_float": [
+          4.766666666666667,
+          -2.5,
+          -6.333333333333333
+        ],
+        "n_B": 116,
+        "n_F": 116,
+        "n_S": 92,
+        "n_S_odd_real_reps": 88,
+        "n_V": 12,
+        "n_W": 58,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D31_SU5_5_5bar_88S_str0",
+      "notes": "Vectorlike 4D family D31_SU5_5_5bar_88S_str0",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.028829029181921803,
+          0.022658731331766983,
+          0.022573790067626626
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.07777250902821971,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    },
+    {
+      "Delta_a0_vs_10d_S3_orbifold_349": -478,
+      "Delta_a0_vs_target_neg129": 0,
+      "Delta_a0_vs_vacuum_zero": -129,
+      "Str_M0": -129,
+      "anomalies": {
+        "SU2_sq_U1_scaled": 0,
+        "SU3_cubed": 0,
+        "SU3_sq_U1_scaled": 0,
+        "U1_cubed_scaled": 0,
+        "all_six_zero": true,
+        "grav_sq_U1_scaled": 0,
+        "total_weyl": 84,
+        "witten_su2_doublets": 24,
+        "witten_su2_parity": 0
+      },
+      "dof": {
+        "B2_float": [
+          [
+            4.1,
+            3.3,
+            12.0
+          ],
+          [
+            1.1,
+            54.833333333333336,
+            28.0
+          ],
+          [
+            1.5,
+            10.5,
+            50.0
+          ]
+        ],
+        "Lambda_sp_GeV": 3.9890272957338536e+16,
+        "Str_M0": -129,
+        "W_species": 411,
+        "b1_exact": [
+          "49/10",
+          "5/6",
+          "-3"
+        ],
+        "b1_float": [
+          4.9,
+          0.8333333333333334,
+          -3.0
+        ],
+        "n_B": 39,
+        "n_F": 168,
+        "n_S": 15,
+        "n_S_odd_real_reps": 11,
+        "n_V": 12,
+        "n_W": 84,
+        "parity_theorem_holds": true
+      },
+      "family_class": "vectorlike_s3_family",
+      "name": "D32_2Q_2D_odd_Str129_alt",
+      "notes": "Vectorlike 4D family D32_2Q_2D_odd_Str129_alt",
+      "rg_and_veltman": {
+        "alphas_at_Lambda_sp": [
+          0.02920951849058996,
+          0.030154891918415302,
+          0.03011960019950249
+        ],
+        "higgs_stable_to_Lambda_sp": true,
+        "max_alpha_to_Lambda_sp": 0.10859232726026961,
+        "min_lambda_H_to_Lambda_sp": 0.015183520497403295,
+        "perturbative_to_Lambda_sp": true,
+        "veltman_1loop_cancellable": true,
+        "veltman_required_portal_lambda_HS": 0.6221800722257577,
+        "veltman_residual_after_portal": 0.0,
+        "veltman_sm_bare_mt": -3.421990397241667
+      },
+      "s3_triality_compatible": true,
+      "survives_all_4d_gates": true
+    }
+  ],
+  "parity_and_radiative_theorems": {
+    "finite_4d_reproduces_misaligned_susy_tower": false,
+    "minimal_4d_str_zero_from_c1a_n1_delta_ns": 129,
+    "minimal_4d_str_zero_from_sm48_delta_ns": 68,
+    "minimal_4d_str_zero_max_alpha_lambda_sp": 0.10859232726026961,
+    "minimal_4d_str_zero_min_lambda_h": 0.015183520497403295,
+    "odd_real_scalar_parity_theorem": "In any 4D Lorentz-invariant gauge theory, Str(M^0) = 2 N_V + N_S - 2 N_W == N_S_odd_real (mod 2). Breaking Abelian 10D mod-2 parity requires only an odd count of odd-dimensional strictly-real scalar irreps (e.g., S_3 singlet (1,1,0)).",
+    "odd_real_scalar_parity_verified_all": true,
+    "radiative_cc_honest_caveat": "Setting Str(M^0)=0 in a finite 4D QFT cancels the bare quartic Lambda^4 vacuum divergence and allows 1-loop Veltman cancellation at one scale, but leaves O(M_S^4, v_EW^4) finite threshold vacuum densities (~1e56 to 1e78 x rho_Lambda_obs) uncancelled and does not reproduce the 34-61 dex exponential Schwinger suppression of an infinite modular tower.",
+    "veltman_quad_cancellation_achievable_1loop": true
+  }
+}

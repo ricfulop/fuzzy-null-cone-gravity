@@ -1,0 +1,295 @@
+{
+  "counterfactuals": [
+    {
+      "description": "Actual measured Wave 59 Track 4 evidence packet",
+      "expected_verdict": "THREE_PILLAR_INTERSECTION_TENSIONED",
+      "id": "F0_live_wave59_evidence",
+      "measured_verdict": "THREE_PILLAR_INTERSECTION_TENSIONED",
+      "pass": true
+    },
+    {
+      "description": "Hypothetical closure of 1-loop AS, DESY5, uniform Lorentz, c_2, and radiative CC",
+      "expected_verdict": "THREE_PILLAR_INTERSECTION_CONSISTENT",
+      "id": "F1_hypothetical_all_tensions_resolved",
+      "measured_verdict": "THREE_PILLAR_INTERSECTION_CONSISTENT",
+      "pass": true
+    },
+    {
+      "description": "Imposing 1-loop Wetterich/Holst AS fixed point collapses core intersection to 0",
+      "expected_verdict": "THREE_PILLAR_INTERSECTION_EMPTY",
+      "id": "F2_enforce_1loop_as_core_filter",
+      "measured_verdict": "THREE_PILLAR_INTERSECTION_EMPTY",
+      "pass": true
+    },
+    {
+      "description": "Enforcing Track 3A physical q>=0 projection (1.046e6 defect) empties P1 intersect P2 intersect P3",
+      "expected_verdict": "THREE_PILLAR_INTERSECTION_EMPTY",
+      "id": "F3_enforce_physical_q_nonneg_lorentz",
+      "measured_verdict": "THREE_PILLAR_INTERSECTION_EMPTY",
+      "pass": true
+    },
+    {
+      "description": "Closing DESY5 CPL via Wave 58 screened fit breaches Cassini 85.5x & LLR 15.6x, emptying intersection",
+      "expected_verdict": "THREE_PILLAR_INTERSECTION_EMPTY",
+      "id": "F4_enforce_screened_desy5_breaks_solar_system",
+      "measured_verdict": "THREE_PILLAR_INTERSECTION_EMPTY",
+      "pass": true
+    },
+    {
+      "description": "Cosmological neutrino upper bound falling below oscillation floor (or 5-sigma 0nubb Majorana kill) empties intersection",
+      "expected_verdict": "THREE_PILLAR_INTERSECTION_EMPTY",
+      "id": "F5_neutrino_kill_switch_or_floor_breach",
+      "measured_verdict": "THREE_PILLAR_INTERSECTION_EMPTY",
+      "pass": true
+    },
+    {
+      "description": "Hypothetical negative 2-loop Higgs quartic empties P3 and global intersection",
+      "expected_verdict": "THREE_PILLAR_INTERSECTION_EMPTY",
+      "id": "F6_2loop_higgs_instability",
+      "measured_verdict": "THREE_PILLAR_INTERSECTION_EMPTY",
+      "pass": true
+    }
+  ],
+  "counterfactuals_count": 7,
+  "live_tamper_suite": {
+    "cases": [
+      {
+        "caught": true,
+        "id": "T01_bool_as_int_lean_axioms",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T02_bool_as_int_paid_usd",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T03_bool_as_int_w_fixed",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T04_bool_as_float_ns",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T05_bool_as_float_roman_sigma",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T06_float_as_exact_int_pins",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T07_float_as_exact_int_theorems",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T08_float_as_exact_int_sm48_str",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T09_negative_tamper_kills",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T10_negative_surviving_fraction",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T11_fraction_exceeds_one",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T12_subset_fraction_exceeds_core",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T13_undeclared_top_key",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T14_undeclared_nested_g1",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T15_undeclared_nested_g2",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T16_undeclared_nested_g3",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T17_undeclared_nested_ledger",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T18_nonzero_lean_axioms",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T19_surviving_lean_mutation",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T20_nonzero_lean_filler",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T21_insufficient_gigalean_pins",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T22_nonzero_vbm_writes",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T23_nonzero_paid_spend",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T24_nonzero_spark_launches",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T25_tampered_source_digest",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T26_forged_b_tot_arithmetic",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T27_forged_as_obstructed_flag",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T28_forged_p2_regge_flag",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T29_forged_g2_orbifold_gap",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T30_forged_g2_landau_pole",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T31_forged_g3_roman_2026_sigma",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T32_forged_g3_hllhc_torsion_sigma",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T33_forged_r_sep_flag",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T34_insufficient_figures",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T35_forged_lorentz_opnorm_flag",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "T36_forged_weyl_kasner_flag",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "R01_duplicate_key",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "R02_nan",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "R03_pos_inf",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "R04_neg_inf",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "R05_overflow_1e999",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "R06_utf8_bom",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "R07_non_ascii_key",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "R08_list_root",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "R09_malformed_json",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "R10_missing_nested_key",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "caught": true,
+        "id": "R11_negative_underflow_decimal",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    ],
+    "total_killed": 47,
+    "total_tested": 47
+  }
+}
