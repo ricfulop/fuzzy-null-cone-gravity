@@ -1,0 +1,285 @@
+{
+  "adversarial": {
+    "eikonal_plus_disc_pole_recovery_pct": 99.92770054704843,
+    "higher_moment_c2_sensitivity": 6.910028105266974e-13,
+    "ir_regulated_upper_g4_ratio_max_min": 31.83958535801255,
+    "pure_h0_disc_eikonal_x4_positive": true,
+    "subquadratic_arc_c2_halfwidth": 0.20593027454121754
+  },
+  "baseline": "d0d3c7865657a8f517787b8b214d5a475ef354f7",
+  "budget": {
+    "cloud_gpu": 0,
+    "paid_api": 0,
+    "paid_usd": 0,
+    "spark": 0,
+    "vbm_writes": 0
+  },
+  "counts": {
+    "audit_lean_axioms": 0,
+    "audit_lean_mutations_killed": 28,
+    "audit_lean_theorems": 28,
+    "audit_lean_warnings": 0,
+    "black_disc_controls": 60,
+    "figures_rendered": 2,
+    "tamper_accepted": 17,
+    "tamper_cases": 41,
+    "tamper_rejected": 24,
+    "target_files_per_copy": 25,
+    "target_lean_mutations_killed": 27,
+    "target_lean_theorems": 27,
+    "target_pin_declarations": 295,
+    "target_pins_verified": 5,
+    "target_pytest_passed": 45
+  },
+  "evidence_sha256": "8aa741aea46b48e3c425ae332742a1a83aca68369cf6d20a8b962fabb0ff0d57",
+  "flags": {
+    "all_b_f0_obstruction_holds": true,
+    "c2_dispersion_arc_qualification": true,
+    "cut_shift_invariance_holds": true,
+    "disc_alone_fails_pole": true,
+    "eikonal_disc_crossing_qualification": true,
+    "regulators_distinct": true,
+    "target_mirror_parity": true,
+    "target_proof_semantic_gap": true,
+    "target_replay_pass": true,
+    "target_scope_flags_accurate": true,
+    "upper_dual_ir_basis_qualification": true
+  },
+  "metrics": {
+    "black_disc_pole_max_pct": 0.8780977999766774,
+    "black_disc_pole_min_pct": 0.5940019356892989,
+    "cut_j0_optical_rel_error": 1.5779233113926657e-57,
+    "cut_log_coeff": 3.99267404449054,
+    "cut_max_rel_error": 7.821917130836718e-15,
+    "cut_nonuniversal_u": -0.24616047481474185,
+    "finite_grid_g4_lower": 0.5758762107113,
+    "finite_grid_g4_upper": 65.24286873424197,
+    "friedrichs_w1": 0.20538270619937277,
+    "friedrichs_w2": 2.4366976613424094,
+    "friedrichs_w3": 5.149460669541315,
+    "heavy_arc_2500": 6.899560022842205,
+    "heavy_arc_6000": 7.420255509501777,
+    "j_le_2_ratio_upper": 1.4169428869700273,
+    "mp_kernel_max_error": 3.2862601528904634e-14,
+    "negative_r4_slack": -1.0,
+    "required_pole_ratio": 2.074074074074074,
+    "vs_g4": 2.4041138063191885,
+    "vs_g5_over_g4": 5.910491310896182e-14
+  },
+  "regulators": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "schema_version": 1,
+  "tamper": [
+    {
+      "accepted": true,
+      "case": "verdict_b3_huge_cut_error_still_allowed",
+      "stage": "verdict"
+    },
+    {
+      "accepted": true,
+      "case": "verdict_b3_unmatched_c2_still_allowed",
+      "stage": "verdict"
+    },
+    {
+      "accepted": true,
+      "case": "verdict_b3_huge_cut_error_still_obstructed",
+      "stage": "verdict"
+    },
+    {
+      "accepted": true,
+      "case": "verdict_b2_subthreshold_sep_with_witness",
+      "stage": "verdict"
+    },
+    {
+      "accepted": true,
+      "case": "verdict_b2_negative_sep_accepted",
+      "stage": "verdict"
+    },
+    {
+      "accepted": true,
+      "case": "verdict_b1_negative_vs_margin_accepted",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_schema_bool_true",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_wrong_baseline",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_wrong_species_w",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_duplicate_regulator",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_odd_spin_cap",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_low_mp_digits",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_inf_vs_margin",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_nan_null_residual",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_nonzero_paid_spend",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_nonzero_vbm_writes",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_extra_key_b1",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_witness_with_poles",
+      "stage": "verdict"
+    },
+    {
+      "accepted": false,
+      "case": "verdict_c2_unique_wide_bounds",
+      "stage": "verdict"
+    },
+    {
+      "accepted": true,
+      "case": "schema_duplicate_key_silent_accept",
+      "stage": "schema"
+    },
+    {
+      "accepted": true,
+      "case": "pins_duplicate_records",
+      "stage": "pins"
+    },
+    {
+      "accepted": true,
+      "case": "pins_zero_declarations",
+      "stage": "pins"
+    },
+    {
+      "accepted": true,
+      "case": "pins_mutable_branch_url",
+      "stage": "pins"
+    },
+    {
+      "accepted": true,
+      "case": "pins_missing_digests",
+      "stage": "pins"
+    },
+    {
+      "accepted": true,
+      "case": "pins_nonzero_failed_list",
+      "stage": "pins"
+    },
+    {
+      "accepted": false,
+      "case": "pins_vbm_writes_nonzero",
+      "stage": "pins"
+    },
+    {
+      "accepted": false,
+      "case": "pins_wrong_http_method",
+      "stage": "pins"
+    },
+    {
+      "accepted": false,
+      "case": "pins_non_gigalean_host",
+      "stage": "pins"
+    },
+    {
+      "accepted": true,
+      "case": "lean_alias_conclusion_assumed",
+      "stage": "lean"
+    },
+    {
+      "accepted": false,
+      "case": "lean_sorry_injected",
+      "stage": "lean"
+    },
+    {
+      "accepted": false,
+      "case": "lean_axiom_injected",
+      "stage": "lean"
+    },
+    {
+      "accepted": false,
+      "case": "lean_native_decide_injected",
+      "stage": "lean"
+    },
+    {
+      "accepted": false,
+      "case": "lean_vacuous_false_premise",
+      "stage": "lean"
+    },
+    {
+      "accepted": false,
+      "case": "custody_mirror_drift",
+      "stage": "custody"
+    },
+    {
+      "accepted": false,
+      "case": "custody_frozen_verdict_edit",
+      "stage": "custody"
+    },
+    {
+      "accepted": false,
+      "case": "reproduce_unsealed_evidence_edit",
+      "stage": "reproduce"
+    },
+    {
+      "accepted": true,
+      "case": "custody_resealed_dirty_report_edit",
+      "stage": "custody"
+    },
+    {
+      "accepted": true,
+      "case": "reproduce_resealed_spoofed_pins",
+      "stage": "reproduce"
+    },
+    {
+      "accepted": true,
+      "case": "reproduce_resealed_float_perturbation",
+      "stage": "reproduce"
+    },
+    {
+      "accepted": true,
+      "case": "reproduce_resealed_lean_alias_gap",
+      "stage": "reproduce"
+    },
+    {
+      "accepted": false,
+      "case": "reproduce_missing_manifest_key",
+      "stage": "reproduce"
+    }
+  ],
+  "target_verdict": "CONCEPT_B_PARTIALLY_CONSTRAINED",
+  "track": "W59-XCONCEPT-B-4D-POSITIVITY"
+}

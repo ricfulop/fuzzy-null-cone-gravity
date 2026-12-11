@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "track": "W59-XCONCEPT-B-4D-POSITIVITY",
+  "baseline": "d0d3c7865657a8f517787b8b214d5a475ef354f7",
+  "target": {
+    "pr": 157,
+    "lane": "exploratory/wave59_concept_b_4d_graviton_positivity",
+    "mirror": "artifacts/wave59-concept-b-4d-graviton-positivity-2026-12-10",
+    "verdict": "CONCEPT_B_PARTIALLY_CONSTRAINED",
+    "pytest_passed": 45,
+    "files_per_copy": 25,
+    "lean_theorems": 27,
+    "pins": 5,
+    "pin_declarations": 295,
+    "black_disc_controls": 60
+  },
+  "owned": {
+    "lane": "exploratory/wave59_audit_x_concept_b_4d_positivity",
+    "mirror": "artifacts/wave59-audit-x-concept-b-4d-positivity-2026-12-10",
+    "frozen_files": [
+      "design_gate.json",
+      "verdict.py",
+      "tests/test_gate.py"
+    ]
+  },
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "regulators": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "budget": {
+    "paid_usd": 0,
+    "spark": 0,
+    "cloud_gpu": 0,
+    "paid_api": 0,
+    "vbm_writes": 0
+  },
+  "minima": {
+    "tamper_cases": 30,
+    "audit_lean_theorems": 24,
+    "figures_rendered": 2
+  },
+  "ranges": {
+    "vs_g4": [2.404113806, 2.404113807],
+    "vs_g5_over_g4": [-1e-12, 1e-12],
+    "negative_r4_slack": [-1.000001, -0.999999],
+    "j_le_2_ratio_upper": [1.416942886, 1.416942888],
+    "required_pole_ratio": [2.074074073, 2.074074075],
+    "black_disc_pole_min_pct": [0.593, 0.595],
+    "black_disc_pole_max_pct": [0.877, 0.879],
+    "finite_grid_g4_lower": [0.575, 0.577],
+    "finite_grid_g4_upper": [65.1, 65.4],
+    "mp_kernel_max_error": [0.0, 1e-11],
+    "cut_log_coeff": [3.992673, 3.992675],
+    "cut_nonuniversal_u": [-0.246161, -0.246160],
+    "cut_max_rel_error": [0.0, 1e-10],
+    "cut_j0_optical_rel_error": [0.0, 1e-30],
+    "friedrichs_w1": [0.20538, 0.20539],
+    "friedrichs_w2": [2.43669, 2.43671],
+    "friedrichs_w3": [5.14945, 5.14947],
+    "heavy_arc_2500": [6.895, 6.905],
+    "heavy_arc_6000": [7.415, 7.425]
+  },
+  "verdicts": {
+    "CONFIRMED": "All scoped replay, numerical, formal, and pin checks pass with zero verifier bypasses and no required physics scope qualifications.",
+    "AMENDED": "All scoped core checks pass, and at least one live verifier tamper bypass, formal semantic gap, or independent physics scope qualification is witnessed.",
+    "REFUTED": "Evidence is malformed, or any core replay, numerical benchmark, formal theorem/mutation, live pin, regulator, or core physical invariance check fails."
+  }
+}

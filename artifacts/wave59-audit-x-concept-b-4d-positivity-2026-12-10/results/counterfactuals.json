@@ -1,0 +1,51 @@
+{
+  "F0_measured_audit_baseline": {
+    "description": "Measured audit evidence unchanged",
+    "details_count": 21,
+    "expected": "AMENDED",
+    "reason": "verifier or scope qualification",
+    "verdict": "AMENDED"
+  },
+  "F1_hardened_verifier_and_closed_scope": {
+    "description": "Zero tamper bypasses and zero scope qualifications",
+    "details_count": 0,
+    "expected": "CONFIRMED",
+    "reason": "all scoped gates passed without qualification",
+    "verdict": "CONFIRMED"
+  },
+  "F2_single_verifier_bypass_only": {
+    "description": "Closed scope with one live verdict bypass",
+    "details_count": 1,
+    "expected": "AMENDED",
+    "reason": "verifier or scope qualification",
+    "verdict": "AMENDED"
+  },
+  "F3_physics_qualification_only": {
+    "description": "Zero tamper bypasses with disc+eikonal qualification",
+    "details_count": 1,
+    "expected": "AMENDED",
+    "reason": "verifier or scope qualification",
+    "verdict": "AMENDED"
+  },
+  "F4_core_numerical_drift_vs_g4": {
+    "description": "Virasoro-Shapiro g4 perturbed outside tolerance",
+    "details_count": 1,
+    "expected": "REFUTED",
+    "reason": "scoped gates failed",
+    "verdict": "REFUTED"
+  },
+  "F5_fresh_clone_replay_failure": {
+    "description": "Target fresh-clone replay failed",
+    "details_count": 1,
+    "expected": "REFUTED",
+    "reason": "scoped gates failed",
+    "verdict": "REFUTED"
+  },
+  "F6_malformed_evidence_bool_count": {
+    "description": "Boolean substituted for audit Lean theorem count",
+    "details_count": 1,
+    "expected": "REFUTED",
+    "reason": "invalid evidence",
+    "verdict": "REFUTED"
+  }
+}
