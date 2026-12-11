@@ -1,0 +1,90 @@
+{
+  "artifact_digests": {
+    "figures/01_audit_rebuild_and_reconciliation.pdf": "c192e729eefcd1d61eed6054e6772dea7dc1b2a26a5abf037a7d48318b907c1c",
+    "figures/02_escape_hatches_dispersion_ews.pdf": "aefb0d2882755090ec02393180c0603b8b30441c01970eb5c4a72fdc0b601ea6",
+    "lean/Wave56XB3Audit.lean": "fff48142a33d1d5e28ff1c488429b49205e9d98fbbd116cc7c4e71f1939805eb",
+    "results/probe1.json": "76e3d86631913d033eefad7fcab92bf2d6994d72c5f5fd7b50717cb50f5ce74a",
+    "results/probe2.json": "c19315f8c83e7cdd9ab8ff2cac799a53dc31f523155f687d128954df1b55b05a",
+    "results/probe3.json": "39da1f82be3ebe4c74813aa21dcffaf0351b710f62b6b35eb5993dc451823e8a",
+    "results/probe4.json": "97cb667d09e17eba57437f2a3bfb086390d6ff06dfc2ddca6460aed149bb5670",
+    "results/probe5.json": "7c9ca5a6d9553c16023fe6674b222939b8152eee12dd17b6db06768951723846"
+  },
+  "counterfactuals": {
+    "F0": "INVALID_FAIL_CLOSED",
+    "F1": "INVALID_FAIL_CLOSED",
+    "F123": "INVALID_FAIL_CLOSED",
+    "F2": "INVALID_FAIL_CLOSED",
+    "F3": "INVALID_FAIL_CLOSED"
+  },
+  "counts": {
+    "anchors_rebuilt": 220,
+    "audit_lean_axioms": 0,
+    "audit_lean_imports": 0,
+    "audit_lean_mutations_killed": 25,
+    "audit_lean_sorry": 0,
+    "audit_lean_theorems": 25,
+    "audit_lean_warnings": 0,
+    "blocks_rebuilt": 517,
+    "figures_rendered": 2,
+    "gamma_reflection_probes": 26,
+    "gigalean_pins_checked": 3,
+    "gigalean_vbm_writes": 0,
+    "paid_spend_usd": 0,
+    "tamper_bypasses_found": 5,
+    "tamper_fixtures_rejected": 21,
+    "tamper_fixtures_total": 26,
+    "target_lean_mutations_killed": 26,
+    "target_lean_theorems": 26,
+    "target_pytest_passed": 32
+  },
+  "custody": {
+    "base_anchored": "pass",
+    "forbidden_ancestors_absent": "pass",
+    "hygiene_clean": "pass",
+    "independent_rebuild_zero_target_imports": "pass",
+    "local_cpu_zero_spend": "pass",
+    "scope_and_mirror": "pass",
+    "task0_freeze_immutable": "pass"
+  },
+  "decisive": {
+    "counterfactual_verdict_flip": "clear",
+    "fresh_replay_failure": "clear",
+    "lean_or_pin_contradiction": "clear",
+    "physics_or_control_contradiction": "clear"
+  },
+  "flags": {
+    "scope_amendment_required": true,
+    "verifier_hardening_gap": true
+  },
+  "metrics": {
+    "cayley_max_gram_err": 7.10544025103493e-15,
+    "cayley_max_optical_err": 5.479286750475604e-16,
+    "cayley_max_unitarity_err": 1.1117212091134829e-15,
+    "deficit_reconciliation_rel_diff": 1.9095836023552692e-14,
+    "ews_max_gauge_shift": 20.299867570399734,
+    "forward_cut_transverse_max_rel_diff": 3.844654394846714e-08,
+    "fourier_2pm_rel_err": 5.000444502911705e-13,
+    "gamma_reflection_max_rel_err": 3.6415315207705135e-14,
+    "probe3a_heavy_strip_max_quad_drift": 2.9631158637855037e-13,
+    "probe3b_causal_bw_ews_shift": 11.495142641515018,
+    "retained_2j12_fraction_max": 1.5443996124432595e-05,
+    "retained_2j12_fraction_min": 3.483400594802054e-11,
+    "schwarzschild_2pm_rel_err": 2.220446049250313e-16,
+    "symmetric_toy_max_drift": 7.314374532316976e-09,
+    "tree_anchor_max_drift": 5.70250459039075e-10
+  },
+  "schema_version": 1,
+  "verification": {
+    "probe1_fresh_replay": "pass",
+    "probe1_tamper_audit": "pass",
+    "probe2_independent_rebuild": "pass",
+    "probe3a_ir_subtracted_dispersion": "pass",
+    "probe3b_convolution_and_causal_ews": "pass",
+    "probe4_audit_lean_cert": "pass",
+    "probe4_gigalean_pins": "pass",
+    "probe4_target_lean_replay": "pass",
+    "probe5_counterfactuals": "pass",
+    "probe5_figures": "pass",
+    "probe5_sibling_squash_portability": "pass"
+  }
+}

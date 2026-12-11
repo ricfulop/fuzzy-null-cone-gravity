@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "track": "W56-XB3-1LOOP-CROSSED-INELASTIC",
+  "audit_model_family": "gemini-4-neon-xhigh",
+  "target": {
+    "pr": 139,
+    "commit": "8c06633efdd9e9850d80b80a9e7e0f14db56069e",
+    "lane": "exploratory/wave56_b3_1loop_crossed_inelastic_cuts",
+    "mirror": "artifacts/wave56-b3-1loop-crossed-inelastic-cuts-2026-12-10",
+    "builder_family": "gpt-6.2-sol",
+    "verdict": "INVALID_FAIL_CLOSED"
+  },
+  "custody": {
+    "base_commit": "8c06633efdd9e9850d80b80a9e7e0f14db56069e",
+    "lane": "exploratory/wave56_audit_x_b3_1loop_crossed_inelastic",
+    "mirror": "artifacts/wave56-audit-x-b3-1loop-crossed-inelastic-2026-12-10",
+    "forbidden_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a28f50eb7ae417347029945",
+      "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+    ],
+    "frozen_files": [
+      "design_gate.json",
+      "verdict.py",
+      "tests/test_gate.py"
+    ]
+  },
+  "verdicts": [
+    "VERIFIED",
+    "AMENDED",
+    "REFUTED",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "custody_keys": [
+    "base_anchored",
+    "forbidden_ancestors_absent",
+    "scope_and_mirror",
+    "task0_freeze_immutable",
+    "hygiene_clean",
+    "local_cpu_zero_spend",
+    "independent_rebuild_zero_target_imports"
+  ],
+  "verification_keys": [
+    "probe1_fresh_replay",
+    "probe1_tamper_audit",
+    "probe2_independent_rebuild",
+    "probe3a_ir_subtracted_dispersion",
+    "probe3b_convolution_and_causal_ews",
+    "probe4_target_lean_replay",
+    "probe4_audit_lean_cert",
+    "probe4_gigalean_pins",
+    "probe5_counterfactuals",
+    "probe5_figures",
+    "probe5_sibling_squash_portability"
+  ],
+  "decisive_keys": [
+    "fresh_replay_failure",
+    "physics_or_control_contradiction",
+    "counterfactual_verdict_flip",
+    "lean_or_pin_contradiction"
+  ],
+  "counterfactual_keys": [
+    "F0",
+    "F1",
+    "F2",
+    "F3",
+    "F123"
+  ],
+  "allowed_target_verdicts": [
+    "INVALID_FAIL_CLOSED",
+    "BOUNDARY3_1LOOP_CAUSAL_UNITARY_CLOSED",
+    "BOUNDARY3_1LOOP_PARTIALLY_CLOSED",
+    "BOUNDARY3_1LOOP_OBSTRUCTED"
+  ],
+  "flag_keys": [
+    "verifier_hardening_gap",
+    "scope_amendment_required"
+  ],
+  "count_keys": [
+    "target_pytest_passed",
+    "tamper_fixtures_total",
+    "tamper_fixtures_rejected",
+    "tamper_bypasses_found",
+    "gamma_reflection_probes",
+    "anchors_rebuilt",
+    "blocks_rebuilt",
+    "target_lean_theorems",
+    "target_lean_mutations_killed",
+    "audit_lean_theorems",
+    "audit_lean_mutations_killed",
+    "audit_lean_axioms",
+    "audit_lean_imports",
+    "audit_lean_sorry",
+    "audit_lean_warnings",
+    "gigalean_pins_checked",
+    "gigalean_vbm_writes",
+    "figures_rendered",
+    "paid_spend_usd"
+  ],
+  "metric_keys": [
+    "gamma_reflection_max_rel_err",
+    "tree_anchor_max_drift",
+    "symmetric_toy_max_drift",
+    "forward_cut_transverse_max_rel_diff",
+    "retained_2j12_fraction_min",
+    "retained_2j12_fraction_max",
+    "schwarzschild_2pm_rel_err",
+    "fourier_2pm_rel_err",
+    "cayley_max_unitarity_err",
+    "cayley_max_optical_err",
+    "cayley_max_gram_err",
+    "ews_max_gauge_shift",
+    "deficit_reconciliation_rel_diff",
+    "probe3a_heavy_strip_max_quad_drift",
+    "probe3b_causal_bw_ews_shift"
+  ],
+  "required_artifact_digests": [
+    "results/probe1.json",
+    "results/probe2.json",
+    "results/probe3.json",
+    "results/probe4.json",
+    "results/probe5.json",
+    "lean/Wave56XB3Audit.lean",
+    "figures/01_audit_rebuild_and_reconciliation.pdf",
+    "figures/02_escape_hatches_dispersion_ews.pdf"
+  ],
+  "minimum_counts": {
+    "target_pytest_passed": 32,
+    "tamper_fixtures_total": 20,
+    "gamma_reflection_probes": 26,
+    "anchors_rebuilt": 220,
+    "blocks_rebuilt": 517,
+    "target_lean_theorems": 26,
+    "audit_lean_theorems": 20,
+    "gigalean_pins_checked": 3,
+    "figures_rendered": 2
+  },
+  "tolerances": {
+    "gamma_reflection_rel_tol": 1e-12,
+    "anchor_drift_tol": 1e-8,
+    "triangle_rel_tol": 1e-5,
+    "optical_tol": 1e-10
+  },
+  "counterfactual_rules": {
+    "F0": "Replay PR #139 archived results/evidence.json unchanged through PR #139 unchanged verdict.py; expect INVALID_FAIL_CLOSED.",
+    "F1": "Substitute independently rebuilt Probe 2 anchor tree_drift and toy_delay rows into PR #139 evidence.json and classify through PR #139 unchanged verdict.py; expect INVALID_FAIL_CLOSED.",
+    "F2": "Substitute independently rebuilt Probe 2 partial-wave tree_min and control_deficit rows into PR #139 evidence.json and classify through PR #139 unchanged verdict.py; expect INVALID_FAIL_CLOSED.",
+    "F3": "Substitute independently verified Probe 4 Lean theorem/mutation counts, GigaLean pin count, and Probe 1 tamper-kill count into PR #139 evidence.json and classify through PR #139 unchanged verdict.py; expect INVALID_FAIL_CLOSED.",
+    "F123": "Simultaneously substitute all three independent pillars (F1 + F2 + F3) into PR #139 evidence.json and classify through PR #139 unchanged verdict.py; expect INVALID_FAIL_CLOSED."
+  },
+  "verdict_rules": {
+    "INVALID_FAIL_CLOSED": "Evidence fails Schema v5 v4 parsing or type/finiteness/nonnegativity/key/digest guards, counts violate invariants, paid_spend_usd or gigalean_vbm_writes is nonzero, or any custody gate fails or remains unresolved.",
+    "REFUTED": "Custody and Schema v5 v4 checks pass, and at least one decisive contradiction witness falsifies PR #139 fresh-clone replay, C1/C2/C3 numerical controls, counterfactual verdict stability (F0..F123), Lean 26/26 proof/mutation integrity, or live GigaLean pin integrity.",
+    "AMENDED": "Custody and Schema v5 v4 checks pass, no decisive contradiction is established, and all F0..F123 counterfactuals yield INVALID_FAIL_CLOSED, but at least one verification check fails/remains unresolved, a decisive key remains unresolved, hostile tampering exposes a verifier/receipt hardening gap, or independent physics/escape-hatch analysis requires a scope amendment without contradicting PR #139's stated massless fixed-t premise.",
+    "VERIFIED": "Custody and every verification probe pass, every decisive key is clear, all F0..F123 counterfactuals yield INVALID_FAIL_CLOSED, zero verifier hardening gaps exist, and no scope amendment is required."
+  }
+}
