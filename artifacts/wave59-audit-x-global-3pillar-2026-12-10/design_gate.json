@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "baseline": "da887bc83992d6abdea8715dc00328cbd439f77b",
+  "target_pr": 160,
+  "target_verdict": "THREE_PILLAR_INTERSECTION_TENSIONED",
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "requirements": {
+    "target_tests": 58,
+    "target_files_per_tree": 33,
+    "target_tamper_cases": 30,
+    "sobol_points": 65536,
+    "rg_corners": 27,
+    "anomaly_rows": 65,
+    "forecast_rows": 10,
+    "comparison_cells": 48,
+    "target_lean_kills": 26,
+    "audit_lean_kills": 24,
+    "live_pins": 5,
+    "figures": 2,
+    "audit_replays": 3
+  },
+  "criteria": {
+    "core_reproduced": "Independent frozen-domain Sobol and RG results sustain a nonempty conditional sampled core and the three scoped wall exclusions.",
+    "tensions_reproduced": "At least one scientific tension survives independent checking at the scope of the target verdict.",
+    "census_reproduced": "The exact anomaly enumeration and mass-moment claims survive independent checking at their stated scope.",
+    "forecast_supported": "Primary sources and a defensible likelihood support the quoted sigma interpretations and the framework scoring.",
+    "verifier_sound": "Live tampering reveals no material false acceptance.",
+    "sensitivity_robust": "The squeeze interpretation survives boundary and matching sensitivity checks at the claimed scope."
+  },
+  "decision": {
+    "REFUTED": "The central core or the coexistence of a core and unresolved tensions fails independent reconstruction.",
+    "AMENDED": "The tensioned central conclusion survives with at least one material amendment in census, forecast, verifier or sensitivity.",
+    "CONFIRMED": "All six criteria pass."
+  },
+  "resource_limits": {
+    "paid_compute_usd": 0,
+    "spark_launches": 0,
+    "vbm_writes": 0,
+    "threads": 1
+  }
+}
