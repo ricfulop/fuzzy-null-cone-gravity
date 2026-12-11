@@ -1,0 +1,73 @@
+{
+  "schema": "ncqg_wave56_b2_edge_mode_lorentz_v1",
+  "schema_version": 1,
+  "track": "W56-B2-EDGE-MODE-LORENTZ",
+  "baseline_commit": "7cadd47d194db240cd3fbf5269311d3fa31ad5a0",
+  "branch": "research/wave56-b2-edge-mode-lorentz-2026-12-10",
+  "lane": "exploratory/wave56_b2_edge_mode_lorentz",
+  "mirror": "artifacts/wave56-b2-edge-mode-lorentz-2026-12-10",
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "frozen_files": [
+    "design_gate.json",
+    "verdict.py",
+    "tests/test_gate.py"
+  ],
+  "custody_keys": [
+    "baseline_anchored",
+    "forbidden_ancestors_absent",
+    "scope_and_mirror_clean",
+    "task0_freeze_immutable",
+    "hygiene_clean",
+    "zero_paid_spend_local_cpu"
+  ],
+  "pillar_keys": [
+    "E1_edge_modes",
+    "E2_matter_covariant",
+    "E3a_clock_1d",
+    "E3b_clock_3d_covariant",
+    "E4_proofs_pins_figures"
+  ],
+  "digest_files": {
+    "e1_results_sha256": "results/e1_edge_modes.json",
+    "e2_results_sha256": "results/e2_matter_covariant.json",
+    "e3_results_sha256": "results/e3_observer_clock.json",
+    "lean_source_sha256": "lean/Wave56B2EdgeModeLorentz.lean",
+    "lean_audit_sha256": "results/lean_audit.json",
+    "gigalean_pins_sha256": "results/gigalean_pins.json",
+    "figure_audit_sha256": "results/figure_audit.json"
+  },
+  "thresholds": {
+    "escape_rel_tol": 1e-6,
+    "exact_symmetry_tol": 1e-12,
+    "exp_decay_ratio_max": 1e-4,
+    "inv1_stress_norm_target": 8.788626737872,
+    "inv1_stress_norm_abs_tol": 1e-9,
+    "commutator_interior_tol": 1e-12,
+    "commutator_spike_ratio_tol": 1e-9
+  },
+  "minimum_counts": {
+    "inv1_dimension": 480,
+    "lean_theorems": 24,
+    "gigalean_pins_checked": 3,
+    "figures_rendered_min": 2,
+    "figures_rendered_max": 3,
+    "gate_tamper_fixtures_total": 15
+  },
+  "allowed_verdicts": [
+    "EDGE_MODE_LORENTZ_ESCAPE_VERIFIED",
+    "PARTIAL_ESCAPE_WITH_BOUNDARY_COST",
+    "OBSTRUCTED_NONFACTORIZED_NO_GO",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "verdict_rules": {
+    "EDGE_MODE_LORENTZ_ESCAPE_VERIFIED": "All custody, pillar, Lean, GigaLean, figure, digest, and tamper checks pass, AND an explicit mechanism simultaneously closes all 15 Lorentz relations (< 1e-6 relative to lambda_eff * ||T||_2), preserves Hermiticity and exact SO(3) closure (< 1e-12), exponentially suppresses boundary/clock-ceiling weight (< 1e-4 decay ratio), and exhibits zero hidden algebraic blowup (full operator norm also < 1e-6 with no surviving charge-diagonal T_even, fixed-axis scalar, or finite-dim Hermitian boost-boost obstruction).",
+    "PARTIAL_ESCAPE_WITH_BOUNDARY_COST": "All custody, pillar, Lean, GigaLean, figure, digest, and tamper checks pass, and escape succeeds selectively (< 1e-6 relative on E1 covariant T_odd [L_i, K_j], E2 spin-1 covariant vector [L_i, K_j], E3a single-relation smooth-Gamma headroom, or E3b covariant 3-clock smooth-Gamma headroom all-15 state norm with exact SO(3), Hermiticity, and exponential decay), while full operator-norm boundary spikes, charge-diagonal sector obstructions, fixed-axis scalar obstructions, or finite-dim Hermitian boost-boost obstructions remain quantified.",
+    "OBSTRUCTED_NONFACTORIZED_NO_GO": "All custody, pillar, Lean, GigaLean, figure, digest, and tamper checks pass, and every tested non-factorized, matter-covariant, and observer-clock mechanism fails to reach < 1e-6 relative residual even selectively on smooth-Gamma headroom states.",
+    "INVALID_FAIL_CLOSED": "Any schema violation, bool-as-number, NaN/Inf, negative norm or count, undeclared or duplicate JSON key, non-ASCII/non-printable key, missing or mismatched SHA-256 digest, nonzero VBM writes or paid spend, or failed/unresolved custody, pillar, Lean, GigaLean, figure, or tamper gate."
+  }
+}
