@@ -1,0 +1,721 @@
+{
+  "declaration_count": 111,
+  "method": "HTTPS GET",
+  "records": [
+    {
+      "axioms": 0,
+      "count": 50,
+      "declarations": [
+        {
+          "kind": "def",
+          "line": 48,
+          "name": "LorentzGroup",
+          "signature_sha256": "26b483d2eae8e1f5203dd3985cbd8c7fd22bdce627a89ed284ae08ff3e323f27"
+        },
+        {
+          "kind": "lemma",
+          "line": 64,
+          "name": "mem_iff_self_mul_dual",
+          "signature_sha256": "501fc1c758402736ba9df05a32e045fe84f600e8bd3af820a242b13e0e3e9282"
+        },
+        {
+          "kind": "lemma",
+          "line": 67,
+          "name": "mem_iff_dual_mul_self",
+          "signature_sha256": "cbfe300226027f801ee2dabd39c3a9ee1a2058552c491690f124cc6082566a1c"
+        },
+        {
+          "kind": "lemma",
+          "line": 71,
+          "name": "mem_iff_transpose",
+          "signature_sha256": "4b575ca36df75b6671c13b00b228d86c86932abb8f3eb3513186d1540df0fe59"
+        },
+        {
+          "kind": "lemma",
+          "line": 84,
+          "name": "mem_iff_neg_mem",
+          "signature_sha256": "f95086a3d639b42e2cb887cc3db4244c63def3a34fcf2349f0c189852fda609a"
+        },
+        {
+          "kind": "lemma",
+          "line": 88,
+          "name": "mem_mul",
+          "signature_sha256": "3006b13ba6207127c96f9655c395d0edf9c35c4e354bd95f926e71d6eac558c6"
+        },
+        {
+          "kind": "lemma",
+          "line": 95,
+          "name": "one_mem",
+          "signature_sha256": "068711c582fd2ec82fb959de8188f28d86d4c777f79bc511290abc3cb7a00084"
+        },
+        {
+          "kind": "lemma",
+          "line": 99,
+          "name": "dual_mem",
+          "signature_sha256": "760cebfb919d293ce034440fb304852021203f51ae4415442df1983c382eea78"
+        },
+        {
+          "kind": "lemma",
+          "line": 106,
+          "name": "mem_iff_transpose_mul_minkowskiMatrix_mul_self",
+          "signature_sha256": "a4ec7ac4be14c73cff2f81d7ec6e42aecc9a31e43fb4f6ce48924aabcd2a0e90"
+        },
+        {
+          "kind": "instance",
+          "line": 133,
+          "name": "lorentzGroupIsGroup",
+          "signature_sha256": "cf073495e7a7caa358cd6f459bcbfed3f4cf6664c0d92a7bc0fb74756283a116"
+        },
+        {
+          "kind": "lemma",
+          "line": 157,
+          "name": "continuous_self_mul_dual",
+          "signature_sha256": "426da58258bb4bc3615b98d4d5b05f94189ad27ea2442e46d1a98b0853df95cf"
+        },
+        {
+          "kind": "lemma",
+          "line": 163,
+          "name": "isClosed",
+          "signature_sha256": "a8a405889d464022c9b7ef055f28d3ae8974f7dcf7af1ba758e3efe9a4cc0ace"
+        },
+        {
+          "kind": "lemma",
+          "line": 169,
+          "name": "isClosedEmbedding_val",
+          "signature_sha256": "6076c0d06416483ec012d44d315c4cdb66664d66c6a94bbcc549947e101d34cf"
+        },
+        {
+          "kind": "lemma",
+          "line": 179,
+          "name": "inv_eq_dual",
+          "signature_sha256": "75c1b715fc23ce95286f8b286a7046c074381fc447c8f8ec4c132cb4cf903ebf"
+        },
+        {
+          "kind": "lemma",
+          "line": 183,
+          "name": "coe_inv",
+          "signature_sha256": "4919511d56a78ff3dd3dece8cdf3da49fad25486fe056a6a560651177a27ccaa"
+        },
+        {
+          "kind": "lemma",
+          "line": 195,
+          "name": "subtype_inv_mul",
+          "signature_sha256": "bf59fb9f71edf0c28413b2d050727cc55f8edc9923926ea2193d6217dc8dd549"
+        },
+        {
+          "kind": "lemma",
+          "line": 197,
+          "name": "subtype_mul_inv",
+          "signature_sha256": "71886b81744a4c184fa5bcde10cfa64e8895d88dce3d495970947f765ab5d8d4"
+        },
+        {
+          "kind": "lemma",
+          "line": 200,
+          "name": "mul_minkowskiMatrix_mul_transpose",
+          "signature_sha256": "e25f04cc9edd6835dba7fbaeb70f060710335c443b850963752342bac9fd7bc2"
+        },
+        {
+          "kind": "lemma",
+          "line": 210,
+          "name": "transpose_mul_minkowskiMatrix_mul_self",
+          "signature_sha256": "756fde6a7a15b634629eb75f411703ea6113324ceb849ede72732ed197e77fc3"
+        },
+        {
+          "kind": "def",
+          "line": 226,
+          "name": "transpose",
+          "signature_sha256": "c0d212bfa9c628374ad48867e411a39e867fd3a8200c3252bdde4e7aceb9f33f"
+        },
+        {
+          "kind": "lemma",
+          "line": 230,
+          "name": "transpose_one",
+          "signature_sha256": "e654051c629876af389c94e228b8747ba2240ca9d31b4daa3d08b283b245594a"
+        },
+        {
+          "kind": "lemma",
+          "line": 233,
+          "name": "transpose_mul",
+          "signature_sha256": "7acb7934ab6542b40002a537cd654e6d7b3252b7e0c8bf38eb46af0f33573a47"
+        },
+        {
+          "kind": "lemma",
+          "line": 236,
+          "name": "transpose_val",
+          "signature_sha256": "fc92956f60ea4d47dcfc76821aa523decab9d00c8b83208a91918d45dc4edaa8"
+        },
+        {
+          "kind": "lemma",
+          "line": 238,
+          "name": "transpose_inv",
+          "signature_sha256": "8fbd7cd6b6d5388592e6f9725c32477c3273fb55a7e827d0eca71c395dfa749c"
+        },
+        {
+          "kind": "lemma",
+          "line": 242,
+          "name": "comm_minkowskiMatrix",
+          "signature_sha256": "95bd40fc7533ab4e69c9c90a919a15b6e679fc49cf188db76591588ae777d7e1"
+        },
+        {
+          "kind": "lemma",
+          "line": 247,
+          "name": "minkowskiMatrix_comm",
+          "signature_sha256": "6c08ece3b5a178a4fc5d90d9b98d5eb8aab8c8a0e1a9fe9892f45b2352dfed5c"
+        },
+        {
+          "kind": "lemma",
+          "line": 268,
+          "name": "coe_neg",
+          "signature_sha256": "00f75e1371520f2d5b5c072d273753d829a916d32342790fc991f24da3466849"
+        },
+        {
+          "kind": "lemma",
+          "line": 270,
+          "name": "inv_neg",
+          "signature_sha256": "26f76f99be9cd1d98a996d58573e20ce59cc115688940c2a60e0581653d0e18a"
+        },
+        {
+          "kind": "def",
+          "line": 285,
+          "name": "toGL",
+          "signature_sha256": "feefc432b9f159265f734b395d67dbb94ebf2304752957e7d3805bbeda1fe665"
+        },
+        {
+          "kind": "lemma",
+          "line": 293,
+          "name": "toGL_injective",
+          "signature_sha256": "e5e094f11a93023b8bcd834dfd8a37b306e3aa38fd467f8bd15fc87519f1aac7"
+        },
+        {
+          "kind": "def",
+          "line": 301,
+          "name": "toProd",
+          "signature_sha256": "198920c89e5e9c22e1e4cd2f86bd952f233ff88c0b2b467b34b3fcdfffeec9c3"
+        },
+        {
+          "kind": "lemma",
+          "line": 305,
+          "name": "toProd_eq_transpose_",
+          "signature_sha256": "fe80f0c18504472485fce0d12721d73b85db157bda6b29d95ee28133c0e03565"
+        },
+        {
+          "kind": "lemma",
+          "line": 307,
+          "name": "toProd_injective",
+          "signature_sha256": "af5383b55e2a66268dd8d996e3c6d5b6e6aabdeb9ef51f6cfb38980fe2f7c342"
+        },
+        {
+          "kind": "lemma",
+          "line": 313,
+          "name": "toProd_continuous",
+          "signature_sha256": "b9b5c62a64fd2c324afffe744019d2d476ad12689ba14a27c9c7424b1ea905f8"
+        },
+        {
+          "kind": "lemma",
+          "line": 322,
+          "name": "toProd_embedding",
+          "signature_sha256": "90da6576003bfde1312b648b4bed550ecd55b3fc9d0e06d3a9c8a1c4d1d9f73f"
+        },
+        {
+          "kind": "lemma",
+          "line": 329,
+          "name": "toGL_embedding",
+          "signature_sha256": "e9ed85bb0c8c6f9d6501b4a47714648f5ba826bbde53e55eecf45145f838156f"
+        },
+        {
+          "kind": "lemma",
+          "line": 364,
+          "name": "range_toGL",
+          "signature_sha256": "103ab2f25e679f8257a8b0afa77a1d8ac88e249fc94a99076e8a9c583da143c2"
+        },
+        {
+          "kind": "lemma",
+          "line": 378,
+          "name": "toGL_isClosedEmbedding",
+          "signature_sha256": "ed9966c5a44b5da33ee4cfbe161a23e43d40c8f253356f74322f97a282f4d330"
+        },
+        {
+          "kind": "def",
+          "line": 386,
+          "name": "toGLSubgroup",
+          "signature_sha256": "14584f3fe9e63cf950ed4efbf992f311ee146690f16d51b56e0695f528048752"
+        },
+        {
+          "kind": "lemma",
+          "line": 389,
+          "name": "mem_toGLSubgroup",
+          "signature_sha256": "104aea5a82e4a03326dfef8b42a3f89964b8fc065a9032ab401d1e1ce8346cf5"
+        },
+        {
+          "kind": "lemma",
+          "line": 398,
+          "name": "coe_toGLSubgroup",
+          "signature_sha256": "fe56e71c997fc46bf019f0b4577e61d8b96b697782ecde1a9163004061eeede8"
+        },
+        {
+          "kind": "def",
+          "line": 406,
+          "name": "toClosedSubgroup",
+          "signature_sha256": "8fce98533c7483e3487b6172fc430fe7cf6f00fcb76636dfb40715f678b3936a"
+        },
+        {
+          "kind": "def",
+          "line": 421,
+          "name": "toComplex",
+          "signature_sha256": "80e636a58c4937996dc5d1230ea70320e06de58008f6e3d4150d3723461859fe"
+        },
+        {
+          "kind": "lemma",
+          "line": 447,
+          "name": "toComplex_inv",
+          "signature_sha256": "f9e54ee5ad487f37aa2d8b1e698b71faa21c5391a95eeff842875291b0894b43"
+        },
+        {
+          "kind": "lemma",
+          "line": 454,
+          "name": "star_toComplex_apply",
+          "signature_sha256": "9db88866b7ddd03230e792c3307a15ee2bf97c701874172f2950cead4d2ca240"
+        },
+        {
+          "kind": "lemma",
+          "line": 459,
+          "name": "toComplex_mul_minkowskiMatrix_mul_transpose",
+          "signature_sha256": "85fc4ddd01facd33364fc7cb0e538232ad7a753b05344769deb6e5303b6d1f6b"
+        },
+        {
+          "kind": "lemma",
+          "line": 470,
+          "name": "toComplex_transpose_mul_minkowskiMatrix_mul_self",
+          "signature_sha256": "213261abac2b515e5dd101de377c2c30ea17a0c26a6683d2940fe25016591a78"
+        },
+        {
+          "kind": "lemma",
+          "line": 480,
+          "name": "toComplex_mulVec_ofReal",
+          "signature_sha256": "4cd3f058f1d5ddb485cbe2a69432d2ef66ff6d8bc5f3d870a9b5fcd4db1799bc"
+        },
+        {
+          "kind": "def",
+          "line": 488,
+          "name": "parity",
+          "signature_sha256": "5e3039efa907b690e5b29bb485e6130a21bae21fc06341b8a33ed4a309d139e8"
+        },
+        {
+          "kind": "lemma",
+          "line": 498,
+          "name": "eq_of_mulVec_eq",
+          "signature_sha256": "46eda3cee768ac5a31ff473b9e4cb56a442337cf0a068ff78b6b91155fcd53ce"
+        }
+      ],
+      "head": "75b21373e4186e9ba004fcd09d7dc6b23001565c",
+      "path": "Physlib/Relativity/LorentzGroup/Basic.lean",
+      "read_only_url": "https://github.com/leanprover-community/physlib/blob/75b21373e4186e9ba004fcd09d7dc6b23001565c/Physlib/Relativity/LorentzGroup/Basic.lean",
+      "repo": "leanprover-community/physlib",
+      "sha256": "b5d1018ae233b1a6fa0d81a41e1018ab5ea40d081008c66555a5dffc2e1ce52d",
+      "sorries": 0
+    },
+    {
+      "axioms": 0,
+      "count": 8,
+      "declarations": [
+        {
+          "kind": "def",
+          "line": 23,
+          "name": "Rotations",
+          "signature_sha256": "1cf0d2c204f3de877173cf5daeea3944bbdb41410a7914ec0e145def158774cd"
+        },
+        {
+          "kind": "lemma",
+          "line": 51,
+          "name": "mem_rotations_iff",
+          "signature_sha256": "d142b0e50b90ce7243958dba67b721de221133afec77bb61803d854a5e4d4b01"
+        },
+        {
+          "kind": "lemma",
+          "line": 56,
+          "name": "transpose_mem_rotations",
+          "signature_sha256": "f254101e5371512603f8e3101a8d17f046387fc7d295f850adea3ba7a746e206"
+        },
+        {
+          "kind": "def",
+          "line": 62,
+          "name": "ofSpecialOrthogonal",
+          "signature_sha256": "f9949a5e0b2d0a687013348dea0e1786767dca7dd51052f9f326f29c4a4e1ffd"
+        },
+        {
+          "kind": "lemma",
+          "line": 167,
+          "name": "ofSpecialOrthogonal_continuous",
+          "signature_sha256": "d40054ad420bcff2d61088ad616cf7c763e6984384b50b58376104a1810b103f"
+        },
+        {
+          "kind": "lemma",
+          "line": 173,
+          "name": "ofSpecialOrthogonal_symm_continuous",
+          "signature_sha256": "a2888fe6b9c29f7465c181a2ce9a1b48c05be08711199e0084442e19a206980f"
+        },
+        {
+          "kind": "lemma",
+          "line": 181,
+          "name": "rotations_subset_restricted",
+          "signature_sha256": "3d07c6994d263652d9827da48b58ca997751341a2dcb2596918b734a1f317de3"
+        },
+        {
+          "kind": "lemma",
+          "line": 189,
+          "name": "toVector_rotation",
+          "signature_sha256": "ff8e688f50721ae5043b847949382d828e8197e3850e2aa085bd68dc16982eb7"
+        }
+      ],
+      "head": "75b21373e4186e9ba004fcd09d7dc6b23001565c",
+      "path": "Physlib/Relativity/LorentzGroup/Rotations.lean",
+      "read_only_url": "https://github.com/leanprover-community/physlib/blob/75b21373e4186e9ba004fcd09d7dc6b23001565c/Physlib/Relativity/LorentzGroup/Rotations.lean",
+      "repo": "leanprover-community/physlib",
+      "sha256": "2c81d61b1139b2d72d66f30e2764aebbcd3f2621c1532a9e8f46546af6518bdb",
+      "sorries": 0
+    },
+    {
+      "axioms": 0,
+      "count": 12,
+      "declarations": [
+        {
+          "kind": "def",
+          "line": 51,
+          "name": "IsEssentiallySelfAdjoint",
+          "signature_sha256": "996adfca28ee40382f98efac9112992de14a8673f222ad75373ae3e488b60a84"
+        },
+        {
+          "kind": "lemma",
+          "line": 55,
+          "name": "isEssentiallySelfAdjoint_def",
+          "signature_sha256": "0d681c81223049ac9570d32ec783253c30ad4f291b60403d0143c12d1c25b28f"
+        },
+        {
+          "kind": "lemma",
+          "line": 64,
+          "name": "IsSymmetric.isEssentiallySelfAdjoint_iff",
+          "signature_sha256": "258c1d7c973d8783dd80ff687bc8153cb77b116e157d4611532b9b16c03bf862"
+        },
+        {
+          "kind": "lemma",
+          "line": 73,
+          "name": "IsSelfAdjoint.isEssentiallySelfAdjoint",
+          "signature_sha256": "b6ae010001548bcd9d49e9f4f0b9a439f2b7c1df9337f2298c1b92c4e541ba3b"
+        },
+        {
+          "kind": "lemma",
+          "line": 87,
+          "name": "hasDenseDomain",
+          "signature_sha256": "5a0a947f5264703c98bdf1db4d21f4453c3b4fd65a3cdfe01648ab46af64ea2e"
+        },
+        {
+          "kind": "lemma",
+          "line": 91,
+          "name": "isSymmetric",
+          "signature_sha256": "662dfeb3c25f7fa9f8d8099440fc98853ffd24632d01311edcf91996fe7baa7f"
+        },
+        {
+          "kind": "lemma",
+          "line": 94,
+          "name": "isClosable",
+          "signature_sha256": "570033de92c93fab2a3f8eee454f0a618c8e513137c2dca91aac3863192036fe"
+        },
+        {
+          "kind": "lemma",
+          "line": 97,
+          "name": "isUnbounded",
+          "signature_sha256": "8f238a67b00ef768c3dfeb5c0a042f1b0568762c154f9eaddaa1bbdf71c980aa"
+        },
+        {
+          "kind": "lemma",
+          "line": 106,
+          "name": "smul",
+          "signature_sha256": "1dfb79445321746ca479211143d6b2836f6ed36592258b37af46732c621d2d5a"
+        },
+        {
+          "kind": "lemma",
+          "line": 111,
+          "name": "real_smul",
+          "signature_sha256": "42de2281cca9afd4f3c41a09be05e136ccf7f927b3a05b6055d4f35dc6a16b20"
+        },
+        {
+          "kind": "lemma",
+          "line": 115,
+          "name": "neg",
+          "signature_sha256": "130c61d9dfe5860ba4fc0f6471f13c0c2838284ce8178164befc61309e4140de"
+        },
+        {
+          "kind": "lemma",
+          "line": 123,
+          "name": "unique_self_adjoint_extension",
+          "signature_sha256": "0640554aef036d6034bc57d5fd16475f11458b164d6a17174a87de2d7386a09a"
+        }
+      ],
+      "head": "75b21373e4186e9ba004fcd09d7dc6b23001565c",
+      "path": "Physlib/QuantumMechanics/Operators/EssentiallySelfAdjoint.lean",
+      "read_only_url": "https://github.com/leanprover-community/physlib/blob/75b21373e4186e9ba004fcd09d7dc6b23001565c/Physlib/QuantumMechanics/Operators/EssentiallySelfAdjoint.lean",
+      "repo": "leanprover-community/physlib",
+      "sha256": "bebef30cba189521edf090b34d63aa1138bbb79654986fa02cd3d5aed3220531",
+      "sorries": 0
+    },
+    {
+      "axioms": 0,
+      "count": 41,
+      "declarations": [
+        {
+          "kind": "def",
+          "line": 119,
+          "name": "spectralMeasure",
+          "signature_sha256": "42a85e69b5c24ae13e30531392f4a6a2d111298f2b1fbfe1ae52303c3b47c1ea"
+        },
+        {
+          "kind": "theorem",
+          "line": 123,
+          "name": "spectralMeasure_def",
+          "signature_sha256": "b91b03f75071e52b51b06180aac856c8952888b03eb988c4daed793af8aca64d"
+        },
+        {
+          "kind": "theorem",
+          "line": 128,
+          "name": "spectralMeasure_eq_empiricalMeasureOfFintype_eigenvalues",
+          "signature_sha256": "b6fcdceebb0690c36e3e4d4cce8a1e1ab0adcb0e08039b13db49298a313b3a6e"
+        },
+        {
+          "kind": "theorem",
+          "line": 135,
+          "name": "IsHermitian.spectralMeasure_pos_iff",
+          "signature_sha256": "a3ca274ec6f44ff655a6ba88ca82c9a6b87169b27eb9013e49c2b6e4806f2be0"
+        },
+        {
+          "kind": "theorem",
+          "line": 145,
+          "name": "spectralMeasure_map",
+          "signature_sha256": "429a71662f9664cfd6cbd6a86bac954bb62c4c970a8fc142922d135bd902ddf0"
+        },
+        {
+          "kind": "theorem",
+          "line": 162,
+          "name": "spectralMeasure_map_algebraMap",
+          "signature_sha256": "e1fe6775c05d305466bc6225360243b3eebea7f56c18068cbcf2d0b988e65474"
+        },
+        {
+          "kind": "theorem",
+          "line": 172,
+          "name": "spectralMeasure_map_ofReal",
+          "signature_sha256": "55447d7fcd299c5819d32f6caa3ce1c7387b18e3c9c9d39a4a0859af1ea4773d"
+        },
+        {
+          "kind": "theorem",
+          "line": 182,
+          "name": "continuous_spectralMeasure",
+          "signature_sha256": "f508c8b1d7005645afa736cf6b218da1bdc503b9206e944d8fcd13c78fa6e931"
+        },
+        {
+          "kind": "theorem",
+          "line": 191,
+          "name": "measurable_spectralMeasure",
+          "signature_sha256": "fd4636b4ac5daa242f7550bf41be18c0bd4a1ddeaa461c9666c2d431326945d9"
+        },
+        {
+          "kind": "theorem",
+          "line": 199,
+          "name": "spectralMeasure_apply",
+          "signature_sha256": "34bb1ce59fd473d184bf4cf9828ea98b9deed423a85a3ebb6133166933d68f3d"
+        },
+        {
+          "kind": "theorem",
+          "line": 208,
+          "name": "IsHermitian.spectralMeasure_real_Iic",
+          "signature_sha256": "a258ae9441774b40ecee7e706633fa496f89230d5b9f8ff0ac7bc74f95a656f7"
+        },
+        {
+          "kind": "theorem",
+          "line": 219,
+          "name": "spectralMeasure_apply_singleton_zero",
+          "signature_sha256": "08090acd802564ea5c5d7ab91cf2dd2ebd30d7973086acdc0a895ed2d62ea994"
+        },
+        {
+          "kind": "theorem",
+          "line": 236,
+          "name": "PosSemidef.ae_mem_Ici_spectralMeasure",
+          "signature_sha256": "4b6b812a4295d04b66fc84150bfab61bbe8de084a4292f2a1db05eace0c08f34"
+        },
+        {
+          "kind": "theorem",
+          "line": 252,
+          "name": "integral_spectralMeasure",
+          "signature_sha256": "d77284345b46b92605c32f279e1a6102a627deab0a7e10a41b2bb14a38bb2536"
+        },
+        {
+          "kind": "theorem",
+          "line": 262,
+          "name": "integral_spectralMeasure_eq_sum_eigenvalues",
+          "signature_sha256": "f90c51f262bf5cbc87bc21a731145351cd66a08b59cbf1926a645c6bbbe5a775"
+        },
+        {
+          "kind": "theorem",
+          "line": 283,
+          "name": "spectralMeasure_eq_of_charpoly_eq",
+          "signature_sha256": "70564b76da8a072421695c527605772aaf919692555d3b5c222f01fe99d0404b"
+        },
+        {
+          "kind": "theorem",
+          "line": 291,
+          "name": "spectralMeasure_diagonal",
+          "signature_sha256": "933c4657cd847d140658d511a1045a05e8c8bd54c9a0ae0b7549a48690f99237"
+        },
+        {
+          "kind": "theorem",
+          "line": 306,
+          "name": "spectralMeasure_units_conj",
+          "signature_sha256": "e64a80378ec515c2bb735b946da5a11a3c76134e96e3935f16f836d71e05ecd3"
+        },
+        {
+          "kind": "theorem",
+          "line": 312,
+          "name": "lintegral_spectralMeasure",
+          "signature_sha256": "77d2e7df434054a238aceebd1c11fb22ff733ed6a658588f32d43dbabad2d4c6"
+        },
+        {
+          "kind": "theorem",
+          "line": 319,
+          "name": "lintegral_ofReal_norm_pow_spectralMeasure_le",
+          "signature_sha256": "1a8dd7bc36aa109ac05c9e4b4bf338ca5ab1dbb88a2197faf717498fb6aef102"
+        },
+        {
+          "kind": "def",
+          "line": 349,
+          "name": "eigenvalueMeasure",
+          "signature_sha256": "738d919e6fd4bb2af8654130862393a2d03ad17e0cb65b9563517e18c64d7dec"
+        },
+        {
+          "kind": "theorem",
+          "line": 354,
+          "name": "eigenvalueMeasure_def",
+          "signature_sha256": "401d039f6911bd83233755461052113edadad372b243a8c738817fc4e60692ba"
+        },
+        {
+          "kind": "theorem",
+          "line": 360,
+          "name": "eigenvalueMeasure_toMeasure",
+          "signature_sha256": "87eb05a9e7cd2a8e0fadd17269da21b30776635ce349ac0984629d8c9e63fce1"
+        },
+        {
+          "kind": "theorem",
+          "line": 369,
+          "name": "eigenvalueMeasure_apply",
+          "signature_sha256": "aafaab85eae043bd0378a1153faecee0e368d810bcd82cc694d64766f5f053a8"
+        },
+        {
+          "kind": "theorem",
+          "line": 377,
+          "name": "integral_eigenvalueMeasure",
+          "signature_sha256": "5acd7901fa0e434b51fba744a0e97c1adc466eecae1065c6b42fbc2ad8c8c81a"
+        },
+        {
+          "kind": "theorem",
+          "line": 390,
+          "name": "eigenvalueMeasure_diagonal",
+          "signature_sha256": "8a90d65e15fb645cca58e2b6991dfcae2ea696cb9acfdae245f5a07bd47f80d6"
+        },
+        {
+          "kind": "theorem",
+          "line": 398,
+          "name": "eigenvalueMeasure_toMeasure_diagonal",
+          "signature_sha256": "a76510ffd24ccdcffcfc57816e55ba6bf6a81637b9ec474f8486d11c69345580"
+        },
+        {
+          "kind": "theorem",
+          "line": 405,
+          "name": "integral_eigenvalueMeasure_diagonal",
+          "signature_sha256": "ce42089442b9f3c6f31c156a9c05d7f4ad7e6e14f71c05857c63edd2dd5180e8"
+        },
+        {
+          "kind": "theorem",
+          "line": 414,
+          "name": "eigenvalueMeasure_of_subsingleton",
+          "signature_sha256": "ec3326df60e079017cd55bcab06dc43c46978591b383fd18092649b81b4c953e"
+        },
+        {
+          "kind": "theorem",
+          "line": 427,
+          "name": "eigenvalueMeasure_units_conj",
+          "signature_sha256": "0f930d4bb2e32f2319ee48cdf9012f40e2a200213262b3ff932e45e0a3bf638f"
+        },
+        {
+          "kind": "theorem",
+          "line": 434,
+          "name": "map_spectralMeasure_ofReal",
+          "signature_sha256": "7a9847bc732effc9e283a9134e573df2fc23dba92eb2e15c9b7964e06d95df1c"
+        },
+        {
+          "kind": "theorem",
+          "line": 443,
+          "name": "eigenvalueMeasure_toMeasure_of_isNilpotent",
+          "signature_sha256": "089f5a0a26d630b6acbd41730e0ea71c55b151087c24b606d019b1be4f4be2d1"
+        },
+        {
+          "kind": "theorem",
+          "line": 453,
+          "name": "integral_pow_spectralMeasure",
+          "signature_sha256": "76ec9df6116fc958aa5721d7ec57b7a853d4435dd858311f654fb06e8c8337b7"
+        },
+        {
+          "kind": "theorem",
+          "line": 461,
+          "name": "ofReal_integral_pow_spectralMeasure",
+          "signature_sha256": "2e48c7f0d434d63940f62c7639c2394e41e33aaa512d2353f4bde60fe74191aa"
+        },
+        {
+          "kind": "theorem",
+          "line": 468,
+          "name": "gram_spectralMeasure_moments_mul_card_eq",
+          "signature_sha256": "4f4289f0779ef4c520a08550ca96b52497cb7c42807a5f1980b07b516840a62e"
+        },
+        {
+          "kind": "theorem",
+          "line": 487,
+          "name": "resolventTransform_spectralMeasure",
+          "signature_sha256": "9a80b822cc1c3d1e5913a6e2de7218af3c193fca397e8b00a152a2f2804c4448"
+        },
+        {
+          "kind": "theorem",
+          "line": 502,
+          "name": "spectralMeasure_toMeasure_of_charpoly_eq_X_pow_mul",
+          "signature_sha256": "9b83b7c0d526c29e40fdc292de555e5d30fd87c7c8450e4c17813f4bf45bba5e"
+        },
+        {
+          "kind": "theorem",
+          "line": 520,
+          "name": "integral_spectralMeasure_of_charpoly_eq_X_pow_mul",
+          "signature_sha256": "e3e75cab9d2f00b35c9ed5233f1d3d02d9fec2a7048331807a1b6b6a54e299a7"
+        },
+        {
+          "kind": "theorem",
+          "line": 536,
+          "name": "resolventTransform_spectralMeasure_of_charpoly_eq_X_pow_mul",
+          "signature_sha256": "f47d17720df1b465f56cb95a2d7afa9cd79f46dda1880bbaf163c9db44cdb603"
+        },
+        {
+          "kind": "theorem",
+          "line": 551,
+          "name": "spectralMeasure_conjTranspose_mul_self",
+          "signature_sha256": "211d5758d6dbf2c163c64e1614556826f9015fc8b7024c12128a155516a4cb69"
+        },
+        {
+          "kind": "theorem",
+          "line": 563,
+          "name": "spectralMeasure_mul_conjTranspose_self",
+          "signature_sha256": "742805ecdb91beed947e0ddb568eb8d0c658664b154d1376cefcf698a803b0bc"
+        }
+      ],
+      "head": "fd6b18ab4dabd8983d8c8e1adfd7fe974cef65e1",
+      "path": "TauCeti/Analysis/Matrix/SpectralMeasure/Basic.lean",
+      "read_only_url": "https://github.com/TauCetiProject/TauCeti/blob/fd6b18ab4dabd8983d8c8e1adfd7fe974cef65e1/TauCeti/Analysis/Matrix/SpectralMeasure/Basic.lean",
+      "repo": "TauCetiProject/TauCeti",
+      "sha256": "04637df82cbe1a14f484c451d4febb61a255ab0fb2ae84811f2312ce19ae459b",
+      "sorries": 0
+    }
+  ],
+  "vbm_writes": 0
+}
