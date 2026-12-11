@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "track": "W57-XB1-SEQUESTERED-DIAMOND-CC",
+  "audit_model_family": "gemini-4-neon-xhigh",
+  "target": {
+    "pr": 141,
+    "commit": "061503cf851400874321e38560697e05b385cc2e",
+    "lane": "exploratory/wave57_b1_sequestered_diamond_cc",
+    "mirror": "artifacts/wave57-b1-sequestered-diamond-cc-2026-12-10",
+    "verdict": "BOUNDARY1_PARTIALLY_RESOLVED"
+  },
+  "custody": {
+    "base_commit": "061503cf851400874321e38560697e05b385cc2e",
+    "lane": "exploratory/wave57_audit_x_b1_sequestered_diamond_cc",
+    "mirror": "artifacts/wave57-audit-x-b1-sequestered-diamond-cc-2026-12-10",
+    "forbidden_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a2850eb7ae417347029945",
+      "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+    ],
+    "frozen_files": [
+      "design_gate.json",
+      "verdict.py",
+      "tests/test_gate.py"
+    ]
+  },
+  "custody_keys": [
+    "base_anchored",
+    "forbidden_ancestors_absent",
+    "scope_and_mirror",
+    "task0_freeze_immutable",
+    "hygiene_clean",
+    "local_zero_spend_custody",
+    "independent_zero_import_rebuild"
+  ],
+  "verification_keys": [
+    "probe1_fresh_replay",
+    "probe1_tamper_suite",
+    "probe2_s1_sequestering_diamond",
+    "probe2_s2_modular_and_asymmetric",
+    "probe3_s3_likelihood_rebuild",
+    "probe3_s3_physical_stress_tests",
+    "probe4_lean_and_live_pins",
+    "probe5_counterfactuals",
+    "probe5_figures",
+    "probe5_triple_replay"
+  ],
+  "decisive_keys": [
+    "fresh_replay_failure",
+    "s1_s2_physics_contradiction",
+    "s3_likelihood_contradiction",
+    "counterfactual_verdict_flip",
+    "lean_or_pin_contradiction"
+  ],
+  "counterfactual_keys": [
+    "F0",
+    "F1",
+    "F2",
+    "F3",
+    "F123"
+  ],
+  "allowed_target_verdicts": [
+    "BOUNDARY1_SEQUESTERED_CC_VIABLE",
+    "BOUNDARY1_PARTIALLY_RESOLVED",
+    "BOUNDARY1_OBSTRUCTED",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "verdict_taxonomy": [
+    "VERIFIED",
+    "AMENDED",
+    "REFUTED",
+    "INVALID_FAIL_CLOSED"
+  ],
+  "counterfactual_rules": {
+    "F0": "Replay PR 141 archived evidence unchanged through PR 141 unchanged verdict.py; expect BOUNDARY1_PARTIALLY_RESOLVED.",
+    "F1": "Substitute independently rebuilt Probe 2 S1 metrics into PR 141 unchanged verdict.py; expect BOUNDARY1_PARTIALLY_RESOLVED.",
+    "F2": "Substitute independently rebuilt Probe 2 S2 metrics into PR 141 unchanged verdict.py; expect BOUNDARY1_PARTIALLY_RESOLVED.",
+    "F3": "Substitute independently rebuilt Probe 3 S3 metrics into PR 141 unchanged verdict.py; expect BOUNDARY1_PARTIALLY_RESOLVED.",
+    "F123": "Simultaneously substitute independently rebuilt S1, S2, and S3 metrics into PR 141 unchanged verdict.py; expect BOUNDARY1_PARTIALLY_RESOLVED."
+  },
+  "verdict_rules": {
+    "INVALID_FAIL_CLOSED": "Evidence schema is malformed, counts or certificates contradict invariants, VBM writes are nonzero, audit Lean certificates fail, or any custody check fails or remains unresolved.",
+    "REFUTED": "Custody passes and at least one decisive key has a reproducible witness falsifying PR 141 fresh replay, S1/S2 physics claims, S3 likelihood claims, counterfactual stability (F0..F123), Lean 26/26 proof/mutation integrity, or live GigaLean pin integrity.",
+    "AMENDED": "Custody passes, zero decisive contradictions are established, and all F0..F123 counterfactuals hold, but at least one verification check fails/remains unresolved, a decisive key remains unresolved, an adversarial tamper exposes a verifier hardening gap, or physical stress tests require a scope amendment.",
+    "VERIFIED": "Custody and every verification check pass, every decisive key is clear, all F0..F123 counterfactuals yield BOUNDARY1_PARTIALLY_RESOLVED, zero verifier hardening gaps are found, and no scope amendment is required."
+  },
+  "tolerances": {
+    "s1_ratio_rel_tol": 0.0001,
+    "s1_radiation_rel_tol": 1e-12,
+    "s2_modular_abs_tol": 1e-40,
+    "s2_schwinger_dex_abs_tol": 0.0001,
+    "s3_chi2_abs_tol": 0.005,
+    "s3_param_abs_tol": 0.002,
+    "s3_pvalue_abs_tol": 0.0005
+  },
+  "minimum_counts": {
+    "target_pytest_passed": 37,
+    "tamper_fixtures_total": 24,
+    "target_lean_theorems": 26,
+    "audit_lean_theorems": 20,
+    "gigalean_pins_checked": 5,
+    "figures_rendered": 2,
+    "sobol_posterior_draws": 2048
+  }
+}
