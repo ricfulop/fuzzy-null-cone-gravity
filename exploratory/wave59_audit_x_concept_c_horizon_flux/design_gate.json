@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "track": "W59-XCONCEPT-C-HORIZON-FLUX",
+  "audit_model": "gemini-4-neon-xhigh",
+  "baseline": "0a9f436c0fc95a47e1457c5ef081d0466b3b4a5b",
+  "target": {
+    "pr": 158,
+    "lane": "exploratory/wave59_concept_c_horizon_flux_de",
+    "mirror": "artifacts/wave59-concept-c-horizon-flux-de-2026-12-10",
+    "verdict": "CONCEPT_C_PARTIALLY_VIABLE"
+  },
+  "owned": {
+    "lane": "exploratory/wave59_audit_x_concept_c_horizon_flux",
+    "mirror": "artifacts/wave59-audit-x-concept-c-horizon-flux-2026-12-10",
+    "frozen_files": [
+      "design_gate.json",
+      "verdict.py",
+      "tests/test_gate.py"
+    ]
+  },
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "regulators_distinct": {
+    "R1": "Paper I angular coefficient Galerkin band cutoff",
+    "R2": "Paper II projected binary Gaunt product cutoff",
+    "R3": "Dimensionful FRG/EFT renormalization scale",
+    "R4": "Discrete cavity representation level"
+  },
+  "budget": {
+    "paid_usd": 0,
+    "spark_jobs": 0,
+    "cloud_gpu": 0,
+    "paid_api": 0,
+    "vbm_writes": 0
+  },
+  "counts": {
+    "target_pytest_passed": 59,
+    "target_mirror_files": 57,
+    "tamper_cases_min": 30,
+    "target_lean_theorems": 28,
+    "audit_lean_theorems_min": 24,
+    "gigalean_pins_expected": 5,
+    "figures_min": 2
+  },
+  "thresholds": {
+    "max_chi2_abs_diff": 0.005,
+    "max_aic_abs_diff": 0.005,
+    "max_bic_abs_diff": 0.005,
+    "desy5_bg_ci_dchi2_range": [-10.02, -9.99],
+    "desy5_joint_ci_dchi2_range": [-3.67, -3.64],
+    "desy5_joint_min_dchi2_vs_cpl_range": [11.9, 12.0],
+    "desy5_joint_max_dchi2_vs_cpl_range": [13.93, 14.02],
+    "desy5_pp_joint_dbic_min_range": [3.85, 3.9],
+    "desy5_pp_joint_dbic_max_range": [7.01, 7.06],
+    "all_joint_dbic_vs_lcdm_min_range": [2.25, 2.35],
+    "c3_unboxed_beta_min_max": -2.0,
+    "c3_unboxed_dchi2_upper": 0.001,
+    "c3_unboxed_material_dchi2_min": 1.0,
+    "c2p_closes_gap_max_dchi2": 6.0,
+    "newtonian_constraint_max": 1e-06,
+    "gauge_rel_diff_max": 0.0001,
+    "phi_rel_diff_max": 0.0001,
+    "doom_analytic_exponent_range": [194.5, 195.5],
+    "doom_finite_k_exponent_range": [193.5, 195.0],
+    "doom_metric_log_gain_min": 50.0,
+    "doom_flipped_sign_log_gain_max": 5.0,
+    "rsd_fsigma8_min_range": [0.37, 0.4],
+    "rsd_fsigma8_max_range": [0.47, 0.5],
+    "rsd_chi2_min_range": [5.9, 6.05],
+    "rsd_chi2_max_range": [6.1, 6.25],
+    "rsd_max_abs_diff_max": 0.0001,
+    "isw_ratio_min_range": [0.91, 0.94],
+    "isw_ratio_max_range": [0.97, 0.99],
+    "isw_ratio_max_abs_diff_max": 0.0001,
+    "cold_interior_tau_crit_range": [0.45, 0.65],
+    "perturbation_scope_rel_shift_min": 0.01
+  },
+  "counterfactual_keys": [
+    "F0_archived_replay",
+    "F1_independent_likelihood",
+    "F2_independent_perturbations",
+    "F3_combined_independent"
+  ],
+  "verdicts": {
+    "CONFIRMED": "All custody, budget, formal, replay, likelihood, perturbation, and counterfactual checks pass with zero verifier tamper bypasses and zero triggered physics or scope amendments.",
+    "AMENDED": "All custody, budget, formal, replay, core likelihood, core perturbation, and counterfactual checks pass, confirming PR 158 on its stated specification, while one or more quantitative audit triggers require a verifier-hardening or physics/scope amendment.",
+    "REFUTED": "Either evidence/custody/budget/schema validation fails (fail-closed, reason invalid_evidence) or a core PR 158 replay, likelihood, perturbation, gauge, formal, pin, or counterfactual claim is contradicted (reason core_refutation)."
+  }
+}
